@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { inquirySchema } from "@/lib/inquiry";
+import { leadDbWarning } from "@/lib/lead-db";
 import { sendLeadAlert } from "@/lib/lead-alert";
 import { sendLeadEmail } from "@/lib/lead-email";
 
@@ -84,15 +85,25 @@ export async function POST(request: Request) {
   // They run together rather than one after the other because the visitor is
   // waiting on this response — sequential third-party calls would make them
   // wait out two timeouts instead of one.
+  // If the lead went into the wrong Supabase project it is not in the Partner
+  // Portal, and the only place that will be noticed is the alert itself — see
+  // lib/lead-db.ts for the two months this went unnoticed in Vercel's logs.
+  // It rides on `message` rather than a new parameter so it reaches all three
+  // channels at once; the row already written to the database is untouched.
+  const warning = leadDbWarning();
+  const alertData = warning
+    ? { ...data, message: [warning, data.message].filter(Boolean).join("\n\n") }
+    : data;
+
   await Promise.allSettled([
-    sendLeadEmail(data).catch((e) =>
+    sendLeadEmail(alertData).catch((e) =>
       console.error("[inquiry] email alert failed:", e),
     ),
     // Every configured notification channel, each reporting its own
     // outcome. A channel that is down is logged by name rather than taking
     // the others with it — "the alert failed" is useless at 2am when three
     // are configured and one has a stale token.
-    sendLeadAlert(data)
+    sendLeadAlert(alertData)
       .then((outcomes) => {
         for (const o of outcomes) {
           if (!o.ok) {

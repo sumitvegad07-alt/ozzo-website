@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { quoteSchema } from "@/lib/inquiry";
+import { leadDbWarning } from "@/lib/lead-db";
 import { sendLeadAlert } from "@/lib/lead-alert";
 import { sendLeadEmail } from "@/lib/lead-email";
 import { planById } from "@/lib/plans";
@@ -109,11 +110,16 @@ export async function POST(request: Request) {
    * and a stale Resend key or WhatsApp token must never show an error for
    * something that worked.
    */
+  // The same wrong-database guard as /api/inquiry, for the same reason: the
+  // alert is the only thing anybody reads when a lead arrives. See
+  // lib/lead-db.ts.
+  const warning = leadDbWarning();
+
   const lead: LeadFields = {
     name: data.name,
     phone: data.phone,
     teamSize: `${data.users} users (${teamSizeBucket(data.users)})`,
-    message: summary,
+    message: warning ? `${warning}\n\n${summary}` : summary,
     pagePath: data.pagePath || "/plans",
   };
 
