@@ -17,7 +17,11 @@ import {
   Eyebrow,
 } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
-import { comparisonsForSector, guidesForSector } from "@/lib/industry-links";
+import {
+  comparisonsForSector,
+  guidesForSector,
+  readingForSector,
+} from "@/lib/industry-links";
 import { comparisons } from "@/lib/comparisons";
 import { sectorForIndustry } from "@/lib/sectors";
 import { Icon } from "@/components/icon";
@@ -593,6 +597,31 @@ export function IndustryPage({
               Plans from ₹100 / user / month
               <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
             </Link>
+          </div>
+
+          {/*
+            Further reading — the third link direction, across to the articles.
+            See readingForSector for why this exists: the 2026-12-15 crawl found
+            the best post on the site sitting on a single inbound link while the
+            cookie policy had 84. Three per sector, varied by trade, so this
+            stays a recommendation rather than a second footer.
+          */}
+          <div className="mt-12 border-t border-border pt-10">
+            <p className="ozzo-eyebrow mb-6 text-center text-muted-foreground">
+              Further reading
+            </p>
+            <div className="mx-auto flex max-w-3xl flex-col gap-2">
+              {readingForSector(data.sector).map((post) => (
+                <Link
+                  key={post.href}
+                  href={post.href}
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-muted"
+                >
+                  {post.anchor}
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              ))}
+            </div>
           </div>
         </Container>
       </section>

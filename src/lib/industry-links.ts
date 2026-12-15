@@ -86,3 +86,85 @@ export const guidesForSector = (sector: string): CategoryGuide[] => [
   ...(SECTOR_ONLY_GUIDES[sector] ?? []),
   ...UNIVERSAL_GUIDES,
 ];
+
+/* ────────────────────────────────────────────────────────────────────────── */
+
+/**
+ * Which blog posts to surface on each industry and sector page.
+ *
+ * The third direction, after sideways (comparisons) and upwards (category
+ * guides): across, to the articles.
+ *
+ * WHY: the 2026-12-15 audit crawled all 85 pages and found the blog effectively
+ * orphaned. `how-to-track-field-sales-reps-without-micromanaging` is 1,715 words
+ * — the best-written asset on the site — and had **one** inbound link.
+ * `signs-field-sales-team-outgrown-spreadsheets-whatsapp` also had one, and
+ * `crm-or-sfa-which-does-your-field-team-need` had two. For comparison,
+ * /cookie-policy had 84, because it is in the footer. The site had navigation,
+ * not internal linking, and the articles were on the wrong side of that line.
+ *
+ * Keyed by sector rather than given to every page, for two reasons. The honest
+ * one: a distributor-stock article belongs on a trade that carries distributor
+ * stock, not on all 34 pages. The practical one: 34 pages emitting one
+ * identical block of links is just another footer, and a footer is precisely
+ * what already fails to pass topical signal. Varying the mix keeps each link
+ * contextual and spreads inbound links across the library instead of piling
+ * them on three posts.
+ *
+ * Anchors are the post's actual subject, not its headline and never "read more"
+ * — an anchor is the strongest on-page hint about what sits on the other end.
+ *
+ * Launch announcements are deliberately excluded. The iOS and DMS launch posts
+ * are news with a short shelf life; linking 34 pages at them would age badly.
+ */
+export type ReadingLink = { href: string; anchor: string };
+
+const POST = (slug: string, anchor: string): ReadingLink => ({
+  href: `/blog/${slug}`,
+  anchor,
+});
+
+/** Evergreen and true of every field-sales trade. */
+const TRACKING = POST(
+  "how-to-track-field-sales-reps-without-micromanaging",
+  "How to track field reps without micromanaging them",
+);
+const OUTGROWN = POST(
+  "signs-field-sales-team-outgrown-spreadsheets-whatsapp",
+  "Signs your team has outgrown spreadsheets and WhatsApp",
+);
+const CRM_OR_SFA = POST(
+  "crm-or-sfa-which-does-your-field-team-need",
+  "CRM or SFA: which does your field team need?",
+);
+/** Only for trades that genuinely sell through distributors and dealers. */
+const WHAT_IS_DMS = POST(
+  "what-is-a-distributor-management-system-dms",
+  "What is a Distributor Management System?",
+);
+const WA_ORDERS = POST(
+  "distributor-orders-on-whatsapp-what-it-costs",
+  "What a WhatsApp order from a distributor really costs",
+);
+
+/**
+ * Three per sector. Enough to matter, few enough to stay a recommendation
+ * rather than a link farm.
+ */
+const SECTOR_READING: Record<string, ReadingLink[]> = {
+  // Deep distributor and dealer chains: the DMS pair earns its place.
+  "FMCG & Consumer Goods": [WHAT_IS_DMS, WA_ORDERS, TRACKING],
+  Agriculture: [WHAT_IS_DMS, WA_ORDERS, OUTGROWN],
+  // Dealer-led trades, where ordering and outstanding dominate.
+  "Building Materials": [WA_ORDERS, WHAT_IS_DMS, CRM_OR_SFA],
+  "Pipes & Fittings": [WA_ORDERS, OUTGROWN, WHAT_IS_DMS],
+  "Auto, Lubricants & Electricals": [WHAT_IS_DMS, CRM_OR_SFA, TRACKING],
+  // Pharma runs an MR-reporting motion: visit discipline over distributor stock.
+  "Pharma & Healthcare": [TRACKING, CRM_OR_SFA, OUTGROWN],
+};
+
+/** The evergreen three when a sector has no explicit mapping. */
+const DEFAULT_READING: ReadingLink[] = [TRACKING, CRM_OR_SFA, OUTGROWN];
+
+export const readingForSector = (sector: string): ReadingLink[] =>
+  SECTOR_READING[sector] ?? DEFAULT_READING;

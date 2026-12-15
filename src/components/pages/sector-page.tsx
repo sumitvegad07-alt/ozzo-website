@@ -13,7 +13,7 @@ import { Icon } from "@/components/icon";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { brand } from "@/lib/site";
-import { guidesForSector } from "@/lib/industry-links";
+import { guidesForSector, readingForSector } from "@/lib/industry-links";
 import type { Sector } from "@/lib/sectors";
 import type { Industry } from "@/lib/industries";
 
@@ -286,6 +286,25 @@ export function SectorPage({
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
               </Link>
             ))}
+          </div>
+
+          {/* Further reading — see readingForSector. */}
+          <div className="mt-10 border-t border-border pt-8">
+            <p className="ozzo-eyebrow mb-5 text-center text-muted-foreground">
+              Further reading
+            </p>
+            <div className="mx-auto flex max-w-3xl flex-col gap-2">
+              {readingForSector(data.name).map((post) => (
+                <Link
+                  key={post.href}
+                  href={post.href}
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground transition-all hover:border-primary/30 hover:bg-muted"
+                >
+                  {post.anchor}
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              ))}
+            </div>
           </div>
         </Container>
       </section>

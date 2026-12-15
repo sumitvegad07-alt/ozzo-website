@@ -40,6 +40,14 @@ const policies = [
 const products = [
   { label: "Sales Force Automation", href: "/products/sfa" },
   { label: "Customer Relationship Management", href: "/products/crm" },
+  // DMS was missing, and the footer is the only product navigation a crawler
+  // can see — the navbar's Products dropdown renders behind `productsOpen &&`,
+  // so its links exist only after a human clicks. That left the third priced
+  // product line on 13 inbound links while CRM and SFA had 84, and the
+  // commercial landing page on 7. Exactly the accident the comment below
+  // describes, one product later.
+  { label: "Distributor Management System", href: "/products/dms" },
+  { label: "Distributor management software", href: "/distributor-management-software" },
   { label: "Plans & packages", href: "/plans" },
   { label: "Industries", href: "/industries" },
   { label: "Compare alternatives", href: "/compare" },
