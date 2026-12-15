@@ -40,6 +40,16 @@ const SCHEMA_CURRENCIES: Currency[] = ["INR", "USD"];
 export const ORG_ID = SITE_URL + "/#organization";
 export const WEBSITE_ID = SITE_URL + "/#website";
 export const SOFTWARE_ID = SITE_URL + "/#software";
+/**
+ * The founder, as one identified node rather than two descriptions of him.
+ *
+ * Before this existed, `organizationSchema` named a Person inline and
+ * `founderSchema` emitted a second, separate Person with the same name — two
+ * anonymous nodes an engine has no reason to merge. The 2026-12-15 audit found
+ * the founder entity therefore resolved to nothing, which is the whole point of
+ * publishing it. One @id, referenced from both, is what makes them the same man.
+ */
+export const FOUNDER_ID = SITE_URL + "/#founder";
 
 /**
  * The social share card, stated explicitly.
@@ -179,14 +189,24 @@ export function organizationSchema() {
     // A named human attached to the company is one of the strongest entity
     // signals there is — it is the difference between "a website" and "a
     // company someone runs".
-    founder: { "@type": "Person", name: founder.name, jobTitle: founder.jobTitle },
+    founder: {
+      "@type": "Person",
+      "@id": FOUNDER_ID,
+      name: founder.name,
+      jobTitle: founder.jobTitle,
+    },
     // Both store listings belong here too: a store page carrying the same
     // name, logo and developer is independent evidence that this company ships a
     // real product, and it is the one profile an engine can verify in a click.
     // Two stores under one developer name is a stronger signal than one — and
     // it is how an engine learns the app is not Android-only.
+    // `filter(Boolean)` kept an empty string out, but would happily pass a
+    // half-filled value like "linkedin.com/in/…" with no scheme. sameAs is a
+    // list of resolvable URLs or it is noise, so require the scheme itself.
     sameAs: [
-      ...Object.values(contact.social).filter(Boolean),
+      ...Object.values(contact.social).filter(
+        (u) => typeof u === "string" && u.startsWith("https://"),
+      ),
       brand.playStoreUrl,
       brand.appStoreUrl,
     ],
@@ -208,15 +228,24 @@ export function founderSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": FOUNDER_ID,
     name: founder.name,
     jobTitle: founder.jobTitle,
     description: founder.bio,
     url: `${SITE_URL}/about`,
-    worksFor: {
-      "@type": "Organization",
-      name: brand.legalName,
-      url: SITE_URL,
-    },
+    // A reference, not a re-description. Naming the company again here created
+    // a third anonymous Organization node competing with the real one at ORG_ID.
+    worksFor: { "@id": ORG_ID },
+    /**
+     * The founder's own profiles, and the reason this is still empty.
+     *
+     * A Person with no sameAs is a name, not an entity — an engine cannot
+     * confirm he exists outside this domain. The fix is one real URL (his
+     * personal LinkedIn), and it is deliberately not guessed: a sameAs
+     * pointing at the wrong human is worse than none. Fill
+     * `founder.sameAs` in site.ts and this starts emitting.
+     */
+    ...(founder.sameAs?.length ? { sameAs: founder.sameAs } : {}),
     knowsAbout: [
       "Sales force automation",
       "Customer relationship management",
@@ -347,6 +376,9 @@ export function productSchema(slug: string) {
     return {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
+      // Identified, so `isPartOf` below resolves to a real node instead of
+      // pointing at a #software id that is only defined on / and /plans.
+      "@id": `${SITE_URL}/products/${line.slug}#software`,
       name: `${brand.name} ${line.name}`,
       alternateName: `${brand.name} ${line.fullName}`,
       applicationCategory: "BusinessApplication",
@@ -385,6 +417,8 @@ export function productSchema(slug: string) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    // Same reason as the DMS branch: give the node an identity of its own.
+    "@id": `${SITE_URL}/products/${line.slug}#software`,
     name: `${brand.name} ${line.name}`,
     alternateName: `${brand.name} ${line.fullName}`,
     applicationCategory: "BusinessApplication",
@@ -518,12 +552,19 @@ export function blogPostingSchema(
     ...(images.length ? { image: images.map((src) => `${SITE_URL}${src}`) } : {}),
     datePublished: post.date,
     dateModified: post.date,
-    author: { "@type": "Organization", name: post.author },
-    publisher: {
-      "@type": "Organization",
-      name: brand.legalName,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/icon.png` },
-    },
+    /**
+     * Both point at the company node rather than re-describing it.
+     *
+     * `post.author` is "Team OZZO", which is not an entity an engine can
+     * resolve — it was emitting a fourth anonymous Organization alongside the
+     * real one. Pointing at ORG_ID says "the company published this", which is
+     * true and checkable. When a post is genuinely written by a named person,
+     * point its author at FOUNDER_ID instead; that is the stronger signal and
+     * the one E-E-A-T rewards.
+     */
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     url,
   };

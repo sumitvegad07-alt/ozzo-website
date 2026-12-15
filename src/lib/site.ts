@@ -219,6 +219,20 @@ export const founder = {
   buildStarted: "January 2026",
   /** One line, used in Person schema and the about-page hero. */
   bio: "Sumit Vegad spent ten years selling SaaS tools — CRMs above all — to Indian businesses, then built the system those years convinced him was missing.",
+  /**
+   * The founder's own public profiles, for `sameAs` on his Person schema.
+   *
+   * Empty on purpose until he supplies the real URLs. The 2026-12-15 SEO audit
+   * found his Person node had no sameAs at all, so search engines and AI
+   * assistants had no way to confirm the named founder is a real person —
+   * which is the first of E-E-A-T's four letters. His personal LinkedIn is the
+   * one that matters; the company page already sits in `contact.social`.
+   *
+   * Add the full https URL and the schema picks it up with no other change.
+   * Do not put a guessed or pattern-built URL here: a sameAs resolving to the
+   * wrong person is a worse signal than an absent one.
+   */
+  sameAs: [] as string[],
 };
 
 export const nav = [
