@@ -13,6 +13,7 @@ import {
   softwareApplicationSchema,
 } from "@/lib/seo";
 import { alternativesPages, getAlternativesPage } from "@/lib/alternatives";
+import { formatRate, fromRate } from "@/lib/plans";
 import { CurrencyScript } from "@/components/pricing-shell";
 import { cn } from "@/lib/utils";
 
@@ -197,13 +198,17 @@ export default async function AlternativesPage({
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
               Tell us how your team sells in the field and we will show you exactly how
-              OZZO runs it — then you decide.{" "}
-              <span data-cur-only data-c="INR">
-                Rates are published: from ₹100 per user per month, plus GST.
-              </span>
-              <span data-cur-only data-c="USD">
-                Rates are published: from $3 per user per month.
-              </span>
+              OZZO runs it — then you decide. Rates are published:{" "}
+              {/*
+                One currency in the markup, not two behind CSS. Both sentences
+                used to render, so a crawler read "from ₹100 per user per month"
+                and "from $3 per user per month" as one paragraph — the same
+                mistake `plan-price.tsx` documents, which got the pricing
+                reported as inconsistent. /plans is where both currencies live.
+                Derived from PLAN_RATE so it cannot drift.
+              */}
+              from {formatRate("INR", fromRate("INR"))} per user per month, plus
+              18% GST.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <PrimaryCTA href="/book-demo">Book a demo</PrimaryCTA>

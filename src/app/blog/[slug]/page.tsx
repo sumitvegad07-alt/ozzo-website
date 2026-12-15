@@ -33,7 +33,23 @@ export async function generateMetadata({
   });
 }
 
-function Block({ block }: { block: BlogBlock }) {
+function Block({
+  block,
+  eager = false,
+}: {
+  block: BlogBlock;
+  /**
+   * True for the post's first image only.
+   *
+   * Every image here was `loading="lazy"`, including the one at the top of the
+   * article — which is usually the largest thing on screen and therefore the
+   * LCP element. Lazy-loading the LCP image tells the browser to wait before
+   * fetching the very thing the metric is timing. The 2026-12-15 audit caught
+   * it on the DMS post; it affected every post, because this renderer is
+   * shared.
+   */
+  eager?: boolean;
+}) {
   switch (block.type) {
     case "h2":
       return (
@@ -86,7 +102,8 @@ function Block({ block }: { block: BlogBlock }) {
             alt={block.alt}
             width={size?.w}
             height={size?.h}
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             decoding="async"
             className="w-full rounded-2xl border border-border bg-card shadow-sm"
           />
@@ -232,9 +249,15 @@ export default async function BlogPostPage({
             {post.description}
           </p>
           <div className="mt-2">
-            {post.body.map((block, i) => (
-              <Block key={i} block={block} />
-            ))}
+            {(() => {
+              // The first image in the body is the LCP candidate; it alone
+              // loads eagerly. Found by index rather than assuming block 0,
+              // because posts usually open with a paragraph.
+              const firstImage = post.body.findIndex((b) => b.type === "image");
+              return post.body.map((block, i) => (
+                <Block key={i} block={block} eager={i === firstImage} />
+              ));
+            })()}
           </div>
 
           {/* In-article CTA */}

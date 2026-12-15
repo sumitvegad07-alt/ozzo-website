@@ -458,7 +458,7 @@ export const comparisons: Comparison[] = [
       "FieldSense offers a free tier for small teams and simple tracking — genuinely useful if that's all you need. OZZO is a paid, per-user platform because it includes the CRM, orders, collections and WhatsApp layer. The honest question isn't which is cheaper, but whether you need a tracking app or a full field-sales system.",
     faqs: [
       { q: "Is OZZO a good FieldSense alternative?", a: "Yes, when you outgrow simple tracking. FieldSense is easy and has a free tier for basic field-force management; OZZO adds a full CRM, offline orders, collections and a WhatsApp inbox in one platform." },
-      { q: "Does OZZO have a free plan like FieldSense?", a: "OZZO doesn't publish a free tier — it's a full platform quoted per user on a demo call. FieldSense's free-for-10 tier is a fair option if you only need lightweight tracking." },
+      { q: "Does OZZO have a free plan like FieldSense?", a: "No — OZZO has no free tier. It is a paid platform, and the rates are published: from ₹100 per user per month, billed yearly, excluding 18% GST. FieldSense's free-for-10 tier is a fair option if you only need lightweight tracking." },
       { q: "When is FieldSense the better choice?", a: "If you want the simplest, most affordable way to track attendance and visits for a small team and don't need CRM, orders or collections, FieldSense is a clean fit." },
     ],
   },

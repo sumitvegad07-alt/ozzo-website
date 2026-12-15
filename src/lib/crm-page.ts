@@ -363,7 +363,7 @@ export const crmFaqs: { q: string; a: string }[] = [
   },
   {
     q: "How much does OZZO CRM cost?",
-    a: "OZZO doesn't publish per-user rates publicly — pricing is matched to your team size and the plan you choose (CRM on its own, or CRM plus the field team). Book a demo or request a callback and our team will put together a package for you.",
+    a: "Yes — every rate is published at /plans. CRM on its own is ₹100 per user per month; CRM plus the field team is ₹200. Rates are billed yearly and exclude 18% GST. You do not need a demo call to find out what it costs — book one when you want to see the product, not the price list.",
   },
   {
     q: "How do I get started?",

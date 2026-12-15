@@ -264,7 +264,7 @@ export const sfaFaqs: { q: string; a: string }[] = [
   },
   {
     q: "How much does OZZO SFA cost?",
-    a: "OZZO doesn't publish per-user rates publicly. SFA comes as two lines — WFA (workforce visibility) and the full SFA sell-collect-distribute flow — and pricing is matched to your team size and the plan you choose. Book a demo or request a callback and our team will put together a package for you.",
+    a: "Every rate is published at /plans. SFA comes as two lines: the Field tier (workforce visibility — attendance, GPS and visits) at ₹150 per user per month, and the full sell-collect-distribute SFA at ₹300. Add CRM alongside it for ₹400. Rates are billed yearly and exclude 18% GST. You do not need a demo call to find out what it costs.",
   },
   {
     q: "How do I get started?",

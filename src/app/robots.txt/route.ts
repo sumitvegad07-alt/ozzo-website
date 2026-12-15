@@ -30,7 +30,12 @@ export function GET() {
     "Disallow: /card-editor",
     "Disallow: /sumit-vegad.vcf",
     "",
-    `Host: ${SITE_URL}`,
+    // `Host:` was here. It is a Yandex-only directive that Google and Bing
+    // ignore, and Yandex itself deprecated it in 2018 in favour of a 301 to
+    // the canonical host — which this site already does. Removed in the
+    // 2026-12-15 audit: a line no major crawler reads is a line that can only
+    // confuse one. Canonical host is asserted by the redirect and by
+    // rel=canonical, which is where it belongs.
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     "",
   ].join("\n");

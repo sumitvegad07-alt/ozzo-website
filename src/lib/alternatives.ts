@@ -72,7 +72,12 @@ const OZZO_PICK: AltPick = {
   strength:
     "Attendance, GPS, visits, beat routes, offline orders, collections and auto-outstanding, plus a CRM and a shared WhatsApp inbox on the same customer record. An optional DMS add-on gives distributors and dealers their own browser login to order on their own price list and see their outstanding. Rates are published: from ₹100 per user per month, and ₹10,000 a year per 100 distributor logins.",
   watchOut:
-    "No AI shelf-image recognition, no planogram scoring and no demand forecasting. The DMS add-on covers ordering and visibility only — no distributor stock, no auto-replenishment and no claims. (Platform is no longer a watch-out: the app ships on both Android and iPhone.)",
+    // The trailing "(Platform is no longer a watch-out: the app ships on both
+    // Android and iPhone.)" was an editor's note to themselves when the iOS app
+    // shipped on 2026-11-10. It was published live on all 8 alternatives pages
+    // until the 2026-12-15 audit found it. A reader has no idea what it was
+    // once a watch-out for; the fact it states is already in `strength`.
+    "No AI shelf-image recognition, no planogram scoring and no demand forecasting. The DMS add-on covers ordering and visibility only — no distributor stock, no auto-replenishment and no claims.",
   isOzzo: true,
 };
 

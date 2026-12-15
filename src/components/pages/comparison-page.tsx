@@ -11,6 +11,7 @@ import { Reveal } from "@/components/reveal";
 import { FaqSection } from "@/components/faq-section";
 import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { brand } from "@/lib/site";
+import { pricingIsPublic } from "@/lib/plans";
 import type { Comparison, CompareValue } from "@/lib/comparisons";
 
 function Cell({ value }: { value: CompareValue }) {
@@ -275,10 +276,16 @@ export function ComparisonPage({ data }: { data: Comparison }) {
               <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                 {data.pricingNote}
               </p>
+              {/*
+                One currency, not both. `plan-price.tsx` learned this the hard
+                way: a crawler reads the markup and ignores the CSS, so emitting
+                the INR and USD sentences together put two different "from"
+                prices on the page and Perplexity called the pricing
+                inconsistent. INR is the published rate for the market this
+                page serves; /plans carries both.
+              */}
               <p className="mt-4 text-sm text-muted-foreground/80">
-                OZZO doesn&apos;t publish per-user prices publicly — you get a
-                straightforward quote on a short demo call, matched to your team
-                size and the plan you choose.
+                {pricingIsPublic("INR")}
               </p>
               <div className="mt-6">
                 <SecondaryCTA href="/plans">Compare OZZO plans</SecondaryCTA>

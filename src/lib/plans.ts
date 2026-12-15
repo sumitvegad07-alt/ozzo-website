@@ -111,6 +111,25 @@ export const formatRate = (currency: Currency, amount: number): string =>
 export const startingFrom = (currency: Currency): string =>
   `Plans from ${formatRate(currency, fromRate(currency))} per user / month`;
 
+/**
+ * One sentence saying the rates are public, with the number in it.
+ *
+ * Exists because the 2026-12-15 audit found the opposite claim — "OZZO doesn't
+ * publish per-user prices publicly, you get a quote on a demo call" — still
+ * live on all 16 comparison pages and in three product FAQs, months after
+ * /plans began publishing every rate. Published pricing is the one thing no
+ * Indian SFA or DMS competitor matches, and the site was busy denying it.
+ *
+ * Worse, the denial is what a crawler met first: the comparison pages are
+ * where a buyer lands from "ozzo vs <vendor>", which is exactly the moment
+ * pricing decides the shortlist.
+ *
+ * Derived from PLAN_RATE for the same reason as `startingFrom`: a price
+ * written out in prose is a price that goes stale.
+ */
+export const pricingIsPublic = (currency: Currency): string =>
+  `OZZO publishes every rate: from ${formatRate(currency, fromRate(currency))} per user / month, billed yearly, excluding 18% GST. No demo call needed to see what it costs.`;
+
 export type Plan = {
   id: PlanId;
   /** Short header name (also the comparison column label). */
