@@ -12,6 +12,7 @@ import { FaqSection } from "@/components/faq-section";
 import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { brand } from "@/lib/site";
 import { pricingIsPublic } from "@/lib/plans";
+import { siblingComparisons } from "@/lib/comparisons";
 import type { Comparison, CompareValue } from "@/lib/comparisons";
 
 function Cell({ value }: { value: CompareValue }) {
@@ -298,6 +299,40 @@ export function ComparisonPage({ data }: { data: Comparison }) {
       <FaqSection
         items={data.faqs}
       />
+
+      {/*
+        ─────────── Also compared ───────────
+        See siblingComparisons: the same template was producing 36 inbound links
+        for one page and 2 for another, purely by which ones industry pages
+        happened to reference. A rotating window gives every comparison the same
+        four siblings in and out.
+      */}
+      <section className="border-t border-border py-16">
+        <Container>
+          <p className="ozzo-eyebrow mb-6 text-center text-muted-foreground">
+            Also compared
+          </p>
+          <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
+            {siblingComparisons(data.slug).map((sib) => (
+              <Link
+                key={sib.slug}
+                href={`/compare/${sib.slug}`}
+                className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30"
+              >
+                {brand.name} vs {sib.competitor}
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ))}
+            <Link
+              href="/alternatives"
+              className="group inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card px-4 py-2.5 text-sm font-bold text-primary shadow-sm transition-all hover:-translate-y-0.5"
+            >
+              All alternatives
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </Container>
+      </section>
 
       {/* ─────────── CTA ─────────── */}
       <section className="pb-24">

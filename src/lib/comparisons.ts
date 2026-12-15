@@ -988,3 +988,28 @@ export const comparisons: Comparison[] = [
 export function getComparison(slug: string): Comparison | undefined {
   return comparisons.find((c) => c.slug === slug);
 }
+
+/**
+ * The next few comparisons after this one, wrapping round the list.
+ *
+ * WHY a rotating window rather than a hand-picked "related" list: the
+ * 2026-12-15 crawl found the same template producing an 18x spread in inbound
+ * links — /compare/ozzo-vs-delta-sales-app had 36 while ozzo-vs-creatio,
+ * ozzo-vs-salesdiary and ozzo-vs-bizom-dms had 2 each. The cause was that a few
+ * comparisons are referenced from industry pages and the rest are referenced
+ * from nothing. Walking the list gives every page exactly `count` sibling links
+ * and receives exactly `count` back, so no page can be orphaned by an accident
+ * of which one shipped first — the same failure the footer comment records for
+ * the alternatives round-ups.
+ *
+ * Buyers also genuinely shop sideways here: someone reading "OZZO vs Bizom" is
+ * usually still deciding which incumbents to shortlist at all.
+ */
+export function siblingComparisons(slug: string, count = 4): Comparison[] {
+  const i = comparisons.findIndex((c) => c.slug === slug);
+  if (i === -1) return comparisons.slice(0, count);
+  return Array.from(
+    { length: Math.min(count, comparisons.length - 1) },
+    (_, n) => comparisons[(i + n + 1) % comparisons.length],
+  );
+}
