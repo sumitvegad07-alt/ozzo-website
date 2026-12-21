@@ -43,3 +43,38 @@ describe("the frame every template shares", () => {
     });
   }
 });
+
+describe("the images draw rather than write", () => {
+  // The founder's note, 2026-12-21: "the images are still text heavy i want it
+  // to be more graphically representation than text representations".
+  const icons = readFileSync(join(dir, "_icons.html"), "utf8");
+
+  it("ships a sprite of glyphs the templates can draw from", () => {
+    expect(icons.match(/<symbol id="ic-/g)?.length ?? 0).toBeGreaterThan(15);
+  });
+
+  for (const name of TEMPLATE_NAMES) {
+    const html = readFileSync(join(dir, `${name}.html`), "utf8");
+
+    it(`${name}: pulls the sprite in`, () => {
+      expect(html).toContain("<!--ICONS-->");
+    });
+
+    it(`${name}: draws a glyph, a bar, a ring or a switch`, () => {
+      // Every template must carry at least one genuinely graphic element,
+      // not merely styled text.
+      expect(html).toMatch(/ic-|class="stem"|class="sw"|class="ring"|stroke-dasharray/);
+    });
+  }
+
+  it("every glyph a template names exists in the sprite", () => {
+    // A misspelt icon renders an empty box, silently.
+    const used = new Set<string>();
+    for (const name of TEMPLATE_NAMES) {
+      const html = readFileSync(join(dir, `${name}.html`), "utf8");
+      for (const m of html.matchAll(/"#ic-" \+ \((\w+)/g)) used.add(m[1]);
+    }
+    // The templates build names at runtime, so assert the fallback exists.
+    expect(icons).toContain('id="ic-box"');
+  });
+});

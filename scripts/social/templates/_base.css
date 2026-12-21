@@ -40,6 +40,12 @@ h1{position:relative;margin-top:18px;color:#0B0C16;font-size:68px;line-height:1.
 .cast .ch{position:absolute;bottom:0;display:block}
 .cast .salesman{right:0;width:300px;z-index:3}
 .cast .owner{right:216px;width:276px;z-index:2}
+.cast.compact{width:380px;height:520px;right:8px}
+.cast.compact .salesman{width:224px}
+.cast.compact .owner{right:166px;width:206px}
+.cast.compact .tagname{bottom:112px;right:2px;padding:9px 14px}
+.cast.compact .tagname b{font-size:19px}
+.cast.compact .tagname span{font-size:16px}
 .tagname{position:absolute;right:8px;bottom:150px;z-index:5;background:#fff;border:1px solid #E2E2EE;border-radius:14px;
          padding:11px 18px;box-shadow:0 12px 30px rgba(11,12,22,.12)}
 .tagname b{display:block;color:#0B0C16;font-size:22px;font-weight:800}
@@ -57,36 +63,112 @@ h1{position:relative;margin-top:18px;color:#0B0C16;font-size:68px;line-height:1.
 .legend span{color:#6B7290;font-size:16px;font-weight:700;display:flex;align-items:center;gap:7px}
 .legend i{width:12px;height:12px;border-radius:50%;display:block}
 
-/* ---- per-template ---- */
-.report{width:100%;border-collapse:collapse;font-size:24px}
-.report th{text-align:left;font-size:19px;text-transform:uppercase;letter-spacing:.06em;color:#8E97B4;padding-bottom:14px;font-weight:800}
-.report td{padding:12px 0;border-top:1px solid #EFEFF7;font-weight:700;color:#2A3142}
-.report td:not(:first-child),.report th:not(:first-child){text-align:right}
+/* ---- per-template: GRAPHIC, not prose ----
 
-/* Stacked, not side by side. Two columns inside the ~540px the cast leaves
-   wrap their headings and start their lists at different heights, which stops
-   the comparison reading as like-for-like. */
-.two-col{display:grid;grid-template-columns:1fr;gap:20px}
-.colcard{background:#fff;border:1px solid #E8E8F2;border-radius:22px;padding:24px;box-shadow:0 18px 44px rgba(11,12,22,.09)}
-.colcard.good{background:linear-gradient(160deg,#F2ECFF,#fff)}
-.col-h{font-size:24px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.col-h i{width:12px;height:12px;border-radius:50%;display:block;background:#AEB4C8}
-.colcard.good .col-h i{background:#1E57FC}
-.colcard li{font-size:20px;line-height:1.4;margin-bottom:13px;list-style:none;color:#2A3142;display:block}
+   The founder's note, 2026-12-21: "the images are still text heavy i want it
+   to be more graphically representation than text representations". So the
+   content blocks below draw rather than write — a bar chart instead of a
+   table, icon tiles instead of bullet lists, real toggles instead of the
+   words On and Off, a phone frame instead of a plain list of lines.
+   Words that survive are labels (two to four), never sentences.
+*/
 
-.question{position:relative;color:#5B22C4;font-size:34px;font-weight:800;margin-bottom:10px;max-width:22ch}
-.point{font-size:21px;line-height:1.4;padding:13px 0;color:#2A3142;display:flex;gap:12px}
-.point + .point{border-top:1px solid #EFEFF7}
-.point b{color:#1E57FC;font-weight:800;flex:none}
+/* icon tiles */
+.tile{display:flex;align-items:center;gap:16px}
+.tile .ico{width:68px;height:68px;border-radius:20px;flex:none;display:flex;align-items:center;justify-content:center}
+.tile .ico svg{width:36px;height:36px}
+.tile .lab{font-size:22px;font-weight:800;color:#0B0C16;line-height:1.2}
+.ico.dim{background:#ECECF4;color:#9AA1B8}
+.ico.brand{background:#E6EDFF;color:#1E57FC}
+.ico.vio{background:#EFE6FF;color:#7935E8}
+.ico.good{background:#E3F7EC;color:#12A150}
 
-.toggles li{display:flex;align-items:center;justify-content:space-between;font-size:23px;font-weight:700;padding:15px 0;
-            border-top:1px solid #EFEFF7;list-style:none}
-.toggles li:first-child{border-top:none}
-.toggles li.on{color:#0B0C16}
-.toggles li:not(.on){color:#AEB4C8}
-.toggles .tag{font-size:19px;font-weight:800;padding:5px 14px;border-radius:999px}
-.toggles li.on .tag{background:#E4F0FF;color:#1E57FC}
-.toggles li:not(.on) .tag{background:#F1F1F7;color:#AEB4C8}
+/* a row of tiles with arrows between: a flow, not a list */
+.flowrow{display:flex;align-items:center;gap:8px}
+.flowrow .step{display:flex;flex-direction:column;align-items:center;gap:9px;width:104px;flex:none}
+.flowrow .step .ico{width:66px;height:66px;border-radius:21px;display:flex;align-items:center;justify-content:center}
+.flowrow .step .ico svg{width:34px;height:34px}
+.flowrow .step .lab{font-size:16px;font-weight:700;color:#2A3142;text-align:center;line-height:1.2}
+.flowrow .arw{color:#C3C8DA;flex:none}
+.flowrow .arw svg{width:20px;height:20px}
+.band{border-radius:24px;padding:22px 24px}
+.band.old{background:#fff;border:1px solid #E8E8F2}
+.band.new{background:linear-gradient(150deg,#F1EAFF,#E8F0FF);border:1px solid #DCD2F7}
+.band .bt{font-size:19px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+.band.old .bt{color:#9AA1B8}
+.band.new .bt{color:#5B22C4}
+
+/* bar chart */
+.chart{display:flex;align-items:flex-end;gap:18px;height:300px}
+.chart .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;height:100%}
+.chart .amt{font-size:19px;font-weight:800;color:#0B0C16}
+.chart .stem{width:100%;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#7935E8,#1E57FC)}
+.chart .who{width:46px;height:46px;border-radius:50%;background:#E6EDFF;color:#1E57FC;font-size:17px;font-weight:800;
+            display:flex;align-items:center;justify-content:center}
+.stats{display:flex;gap:34px;margin-bottom:22px}
+.stats .s{display:flex;align-items:center;gap:12px}
+.stats .v{display:flex;flex-direction:column}
+.stats .s .ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.stats .s .ico svg{width:28px;height:28px}
+.stats .n{font-size:34px;font-weight:800;line-height:1}
+.stats .t{font-size:16px;font-weight:700;color:#6B7290;margin-top:3px}
+
+/* toggles drawn as switches */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat{background:#fff;border:1px solid #E8E8F2;border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px}
+.feat .ico{width:54px;height:54px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center}
+.feat .nm{font-size:19px;font-weight:800;line-height:1.2;flex:1}
+.feat .sw{width:62px;height:34px;border-radius:999px;flex:none;position:relative}
+.feat .sw b{position:absolute;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;display:block;
+            box-shadow:0 2px 6px rgba(11,12,22,.25)}
+.feat.on .sw{background:#1E57FC}
+.feat.on .sw b{right:4px}
+.feat.off .sw{background:#D7DAE6}
+.feat.off .sw b{left:4px}
+.feat.off .nm{color:#AEB4C8}
+.feat.off .ico{background:#F1F1F7;color:#B6BCCD}
+
+/* progress ring */
+.ring{position:absolute;width:168px;height:168px}
+.ring .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .big{font-size:44px;font-weight:800;line-height:1;color:#0B0C16}
+.ring .sm{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6B7290;margin-top:4px}
+
+/* phone frame: the product surface, redrawn */
+.fone{position:absolute;width:396px;background:#171923;border-radius:44px;padding:14px}
+.fone .scr{background:#fff;border-radius:32px;overflow:hidden}
+.fone .bar{background:linear-gradient(100deg,#7935E8,#1E57FC);color:#fff;padding:18px 20px;font-size:21px;font-weight:800}
+.fone .ln{display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid #F0F0F6}
+.fone .ln .ico{width:46px;height:46px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;
+               background:#EFF3FF;color:#1E57FC}
+.fone .ln .ico svg{width:24px;height:24px}
+.fone .ln .nm{flex:1;font-size:18px;font-weight:700;color:#2A3142;line-height:1.2}
+.fone .ln .q{font-size:15px;font-weight:800;color:#7935E8;background:#F2EAFF;border-radius:999px;padding:3px 10px}
+.fone .ln .am{font-size:18px;font-weight:800;color:#0B0C16}
+.fone .tot{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:#0B0C16;color:#fff}
+.fone .tot span{font-size:17px;font-weight:700;color:#AEB4C8}
+.fone .tot b{font-size:29px;font-weight:800}
+
+/* the question, as a bubble */
+.bubble{position:relative;background:#fff;border:1px solid #E8E8F2;border-radius:24px;padding:22px 26px;
+        box-shadow:0 18px 44px rgba(11,12,22,.09);display:flex;align-items:center;gap:18px}
+.bubble .ico{width:64px;height:64px;border-radius:20px;flex:none;background:#EFE6FF;color:#7935E8;
+             display:flex;align-items:center;justify-content:center}
+.bubble .ico svg{width:34px;height:34px}
+.bubble p{font-size:27px;font-weight:800;color:#5B22C4;line-height:1.22}
+.bubble::after{content:"";position:absolute;left:52px;bottom:-13px;width:26px;height:26px;background:#fff;
+               border-right:1px solid #E8E8F2;border-bottom:1px solid #E8E8F2;transform:rotate(45deg)}
+
+/* a compact order chip, so the map can dominate */
+.chip{position:absolute;background:#fff;border:1px solid #E8E8F2;border-radius:22px;padding:18px 22px;
+      box-shadow:0 18px 44px rgba(11,12,22,.10);display:flex;align-items:center;gap:16px}
+.chip .ico{width:58px;height:58px;border-radius:18px;flex:none;background:#EFF3FF;color:#1E57FC;
+           display:flex;align-items:center;justify-content:center}
+.chip .ico svg{width:30px;height:30px}
+.chip .v{display:flex;flex-direction:column}
+.chip .nm{font-size:21px;font-weight:800;color:#0B0C16;line-height:1.2}
+.chip .sb{font-size:16px;font-weight:700;color:#6B7290;margin-top:3px}
+.chip .am{margin-left:auto;font-size:28px;font-weight:800;color:#0B0C16}
 
 /* ---- the CTA band: on every post, never optional ---- */
 .cta{flex:none;background:linear-gradient(100deg,#7935E8,#1E57FC 58%,#00CFFD 140%);color:#fff;

@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   CAPTION_MAX,
@@ -29,6 +29,14 @@ export function checkBank(
   const problems: string[] = [];
   const seen = new Set<string>();
 
+  // Read once, and say so if it is missing: without the sprite every glyph in
+  // every post draws as nothing, so a silent skip would hide the worst case.
+  const spritePath = join(opts.templateDir, "_icons.html");
+  const sprite = existsSync(spritePath) ? readFileSync(spritePath, "utf8") : null;
+  if (sprite === null) {
+    problems.push("templates/_icons.html is missing, so no glyph would draw at all");
+  }
+
   bank.forEach((raw, i) => {
     const parsed = socialTopicSchema.safeParse(raw);
     if (!parsed.success) {
@@ -58,6 +66,28 @@ export function checkBank(
         problems.push(
           `${at}: ${t.line} has no product page, so the link must not be a /products/ route`,
         );
+      }
+    }
+
+    // A glyph name that is not in the sprite draws an EMPTY BOX, and says
+    // nothing while it does it. Walk the topic's data for every icon it names.
+    if (sprite !== null) {
+      const have = sprite;
+      const named: string[] = [];
+      const walk = (v: unknown): void => {
+        if (Array.isArray(v)) {
+          v.forEach(walk);
+        } else if (v && typeof v === "object") {
+          const o = v as Record<string, unknown>;
+          if (typeof o.icon === "string") named.push(o.icon);
+          Object.values(o).forEach(walk);
+        }
+      };
+      walk(t.data);
+      for (const n of named) {
+        if (!have.includes(`id="ic-${n}"`)) {
+          problems.push(`${at}: icon "${n}" is not in _icons.html, so it would draw an empty box`);
+        }
       }
     }
 

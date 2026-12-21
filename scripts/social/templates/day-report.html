@@ -2,6 +2,7 @@
 <html>
 <head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
 <body>
+  <!--ICONS-->
   <div class="page">
     <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
     <img class="logo" src="BRAND/logo-light.png" alt="OZZO" />
@@ -10,7 +11,7 @@
       <h1>{{headline}}</h1>
       <div class="sub">{{subhead}}</div>
     </div>
-    <div class="card flow" id="rep" style="left:56px;top:400px;width:556px"></div>
+    <div class="card flow" id="rep" style="left:56px;width:580px"></div>
     <div class="pill" id="money" style="left:56px;bottom:34px"></div>
     <div class="cast">
       <!--OWNER--><!--SALESMAN-->
@@ -24,28 +25,71 @@
     // at a hard-coded pixel top. A headline that runs to three lines pushes the
     // cards down instead of colliding with them.
     function layOut() {
-      var y = document.querySelector(".head").getBoundingClientRect().bottom + 30;
-      Array.prototype.forEach.call(document.querySelectorAll(".flow"), function (el) {
+      var page = document.querySelector(".page").getBoundingClientRect();
+      var top = document.querySelector(".head").getBoundingClientRect().bottom + 30;
+      var pill = document.querySelector(".pill");
+      // The money pill is pinned to the bottom, so the stack stops above it.
+      var floor = pill ? pill.getBoundingClientRect().top - 24 : page.bottom - 30;
+
+      var items = Array.prototype.slice.call(document.querySelectorAll(".flow"));
+      var total = items.reduce(function (s, el) {
+        return s + el.getBoundingClientRect().height;
+      }, 0) + 24 * Math.max(0, items.length - 1);
+
+      // Centred in what is left, not hugging the header. Short content pinned
+      // to the top leaves a dead band above the CTA that reads as unfinished.
+      var y = top + Math.max(0, (floor - top - total) / 2);
+      items.forEach(function (el) {
         el.style.top = y + "px";
         y += el.getBoundingClientRect().height + 24;
       });
     }
 
     const d = JSON.parse(document.getElementById("data").textContent);
+    // Without this guard an absent repName leaves the name tag drawn and empty:
+    // a small white box floating beside the cast.
     if (d.repName) {
       document.getElementById("tagn").textContent = d.repName;
       document.getElementById("tagr").textContent = d.repNote || "";
     } else { document.getElementById("tag").remove(); }
+    // One helper, used by every block below: an icon glyph by name.
+    function glyph(name) {
+      return '<svg viewBox="0 0 24 24"><use href="#ic-' + (name || "box") + '"></use></svg>';
+    }
+
+    var rows = d.rows;
+    var peak = Math.max.apply(null, rows.map(function (r) { return r.collected; }));
+
     document.getElementById("rep").innerHTML =
-      `<table class="report"><thead><tr><th>Salesman</th><th>Visits</th><th>Orders</th><th>Collected</th></tr></thead><tbody id="rows"></tbody></table>`;
-    document.getElementById("rows").innerHTML = d.rows.map((r) =>
-      `<tr><td>${r.name}</td><td>${r.visits}</td><td>${r.orders}</td><td>₹${r.collected.toLocaleString("en-IN")}</td></tr>`).join("");
-    const rows = Array.from(document.querySelectorAll("#rows tr"));
-    const num = (tr, i) => Number(tr.children[i].textContent.replace(/[^0-9.]/g, ""));
-    const sum = (i) => rows.reduce((s, tr) => s + num(tr, i), 0);
+      '<div class="stats">' +
+        '<div class="s"><span class="ico vio">' + glyph("users") + '</span>' +
+          '<span class="v"><span class="n" id="n-reps"></span><span class="t">salesmen</span></span></div>' +
+        '<div class="s"><span class="ico brand">' + glyph("pin") + '</span>' +
+          '<span class="v"><span class="n" id="n-visits"></span><span class="t">visits</span></span></div>' +
+        '<div class="s"><span class="ico good">' + glyph("check") + '</span>' +
+          '<span class="v"><span class="n" id="n-orders"></span><span class="t">orders</span></span></div>' +
+      '</div>' +
+      '<div class="chart">' + rows.map(function (r) {
+        var h = Math.round(14 + (r.collected / peak) * 86);
+        var initials = r.name.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2);
+        return '<div class="bar"><span class="amt">\u20b9' + Math.round(r.collected / 1000) + 'k</span>' +
+          '<span class="stem" style="height:' + h + '%"></span>' +
+          '<span class="who">' + initials + '</span></div>';
+      }).join("") + '</div>';
+
+    // Totalled from the bars actually drawn, not from the topic's own summary.
+    var visits = rows.reduce(function (s, r) { return s + r.visits; }, 0);
+    var orders = rows.reduce(function (s, r) { return s + r.orders; }, 0);
+    var collected = rows.reduce(function (s, r) { return s + r.collected; }, 0);
+    document.getElementById("n-reps").textContent = String(rows.length);
+    document.getElementById("n-visits").textContent = String(visits);
+    document.getElementById("n-orders").textContent = String(orders);
     if (d.moneyLine) { document.getElementById("money").textContent = d.moneyLine; }
     else { document.getElementById("money").remove(); }
-    window.__counts = { reps: rows.length, visits: sum(1), orders: sum(2), collected: sum(3) };
+    window.__counts = {
+      reps: document.querySelectorAll(".chart .bar").length,
+      visits: visits, orders: orders, collected: collected,
+    };
     layOut();
   </script>
 </body>

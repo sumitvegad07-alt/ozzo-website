@@ -15,6 +15,11 @@ beforeAll(() => {
   mkdirSync(templateDir);
   mkdirSync(join(scriptDir, "C6-plan-a-beat"), { recursive: true });
   writeFileSync(join(templateDir, "live-beat.html"), "<html></html>");
+  // The real sprite holds 25 glyphs; the harness needs only the ones it names.
+  writeFileSync(
+    join(templateDir, "_icons.html"),
+    '<svg><symbol id="ic-box"></symbol><symbol id="ic-pin"></symbol></svg>',
+  );
 });
 
 function base(): SocialTopic {
@@ -110,5 +115,19 @@ describe("checkBank", () => {
     const t = base();
     t.caption.lead = "A beat plan in a field sales app";
     expect(checkBank([t], opts()).join()).toMatch(/lead/i);
+  });
+});
+
+describe("glyph names", () => {
+  it("catches an icon that is not in the sprite, which would draw an empty box", () => {
+    const t = base();
+    t.data = { ...t.data, items: [{ icon: "unicorn", name: "x", qty: 1, amount: 1 }] };
+    expect(checkBank([t], opts()).join()).toMatch(/unicorn/);
+  });
+
+  it("accepts an icon that is in the sprite", () => {
+    const t = base();
+    t.data = { ...t.data, items: [{ icon: "box", name: "x", qty: 1, amount: 1 }] };
+    expect(checkBank([t], opts()).join()).not.toMatch(/empty box/);
   });
 });

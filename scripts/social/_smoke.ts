@@ -9,11 +9,13 @@ const stub = {
   altText: "a",
 };
 
+// Every list carries a glyph name: the templates DRAW these, they do not
+// print sentences. Icon names come from templates/_icons.html.
 const items = [
-  { name: "Pipe clamp 2in", qty: 24, amount: 1680 },
-  { name: "PVC elbow 1in", qty: 50, amount: 1250 },
-  { name: "Teflon tape", qty: 60, amount: 900 },
-  { name: "Brass nipple", qty: 18, amount: 666 },
+  { icon: "box", name: "Pipe clamp 2in", qty: 24, amount: 1680 },
+  { icon: "box", name: "PVC elbow 1in", qty: 50, amount: 1250 },
+  { icon: "box", name: "Teflon tape", qty: 60, amount: 900 },
+  { icon: "box", name: "Brass nipple", qty: 18, amount: 666 },
 ];
 
 const cases: SocialTopic[] = [
@@ -51,8 +53,18 @@ const cases: SocialTopic[] = [
     headline: "WhatsApp and Excel, or one app.",
     subhead: "How an order reaches your office today.",
     data: { beforeTitle: "WhatsApp + Excel", afterTitle: "OZZO",
-      before: ["Order photographed at the counter","Typed again at night","Rate looked up by phone call","Stock guessed"],
-      after: ["Order punched at the counter","Already in the system","Customer rate applied","Stock shown live"],
+      before: [
+        { icon: "camera", text: "Photo of the order" },
+        { icon: "note", text: "Typed again at night" },
+        { icon: "call", text: "Rate by phone call" },
+        { icon: "question", text: "Stock guessed" },
+      ],
+      after: [
+        { icon: "phone", text: "Punched at the counter" },
+        { icon: "cloud", text: "In the system" },
+        { icon: "tag", text: "His own rate" },
+        { icon: "check", text: "Stock shown live" },
+      ],
       beforePoints: 4, afterPoints: 4, columnsEqual: 1,
       repName: "Rajesh Patel", repNote: "Rajkot beat · Tuesday" },
     expect: { beforePoints: 4, afterPoints: 4, columnsEqual: 1 } },
@@ -62,7 +74,11 @@ const cases: SocialTopic[] = [
     headline: "His rights decide it, not the app.",
     subhead: "Rights · Territory · Hierarchy",
     data: { question: "Why can't my rep see this customer?",
-      answerPoints: ["The customer sits in an area he is not assigned to","His role has no 'all customers' right","He is below the owner in the hierarchy"],
+      answerPoints: [
+        { icon: "pin", text: "Not his assigned area" },
+        { icon: "key", text: "Right not held by his role" },
+        { icon: "users", text: "Below the owner in hierarchy" },
+      ],
       answerPointsCount: 3, repName: "Rajesh Patel", repNote: "Field sales rep" },
     expect: { answerPointsCount: 3 } },
 
@@ -72,9 +88,12 @@ const cases: SocialTopic[] = [
     subhead: "Settings · Plan features",
     data: { featureCount: 6, on: 4,
       features: [
-        { name: "Order punching", on: true }, { name: "Live tracking", on: true },
-        { name: "Payment collection", on: true }, { name: "Beat plans", on: true },
-        { name: "Expense claims", on: false }, { name: "Price lists", on: false },
+        { icon: "phone", name: "Order punching", on: true },
+        { icon: "pin", name: "Live tracking", on: true },
+        { icon: "wallet", name: "Payment collection", on: true },
+        { icon: "map", name: "Beat plans", on: true },
+        { icon: "file", name: "Expense claims", on: false },
+        { icon: "tag", name: "Price lists", on: false },
       ], repName: "Rajesh Patel", repNote: "Rajkot beat" },
     expect: { featureCount: 6, on: 4 } },
 ];

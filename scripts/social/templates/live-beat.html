@@ -2,6 +2,7 @@
 <html>
 <head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
 <body>
+  <!--ICONS-->
   <div class="page">
     <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
     <img class="logo" src="BRAND/logo-light.png" alt="OZZO" />
@@ -10,8 +11,9 @@
       <h1>{{headline}}</h1>
       <div class="sub">{{subhead}}</div>
     </div>
-    <div class="map flow" id="map" style="left:56px;top:382px;width:540px;height:342px"></div>
-    <div class="card flow" id="order" style="left:56px;top:752px;width:508px"></div>
+    <div class="map flow" id="map" style="left:56px;width:560px;height:382px"></div>
+    <div class="ring" id="ring" style="left:452px;top:372px;z-index:5"></div>
+    <div class="chip flow" id="chip" style="left:56px;width:560px"></div>
     <div class="pill" id="money" style="left:56px;bottom:34px"></div>
     <div class="cast">
       <!--OWNER--><!--SALESMAN-->
@@ -25,40 +27,85 @@
     // at a hard-coded pixel top. A headline that runs to three lines pushes the
     // cards down instead of colliding with them.
     function layOut() {
-      var y = document.querySelector(".head").getBoundingClientRect().bottom + 30;
-      Array.prototype.forEach.call(document.querySelectorAll(".flow"), function (el) {
+      var page = document.querySelector(".page").getBoundingClientRect();
+      var top = document.querySelector(".head").getBoundingClientRect().bottom + 30;
+      var pill = document.querySelector(".pill");
+      // The money pill is pinned to the bottom, so the stack stops above it.
+      var floor = pill ? pill.getBoundingClientRect().top - 24 : page.bottom - 30;
+
+      var items = Array.prototype.slice.call(document.querySelectorAll(".flow"));
+      var total = items.reduce(function (s, el) {
+        return s + el.getBoundingClientRect().height;
+      }, 0) + 24 * Math.max(0, items.length - 1);
+
+      // Centred in what is left, not hugging the header. Short content pinned
+      // to the top leaves a dead band above the CTA that reads as unfinished.
+      var y = top + Math.max(0, (floor - top - total) / 2);
+      items.forEach(function (el) {
         el.style.top = y + "px";
         y += el.getBoundingClientRect().height + 24;
       });
     }
 
     const d = JSON.parse(document.getElementById("data").textContent);
+    // Without this guard an absent repName leaves the name tag drawn and empty:
+    // a small white box floating beside the cast.
     if (d.repName) {
       document.getElementById("tagn").textContent = d.repName;
       document.getElementById("tagr").textContent = d.repNote || "";
     } else { document.getElementById("tag").remove(); }
-    const blocks = [[24,74,130,86],[176,74,160,86],[358,74,114,86],[24,190,160,98],[206,190,130,98],[358,190,114,98]];
-    const route = "M60 244 L166 244 L166 174 L346 174 L346 118 L450 118";
+    function glyph(name) {
+      return '<svg viewBox="0 0 24 24"><use href="#ic-' + (name || "box") + '"></use></svg>';
+    }
+
+    var blocks = [[24,74,150,96],[196,74,180,96],[398,74,124,96],[24,208,180,108],[226,208,150,108],[398,208,124,108]];
     document.getElementById("map").innerHTML =
-      `<div class="mh">Today's beat · ${d.town}</div>` +
-      blocks.map((b,i) => `<div class="blk" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></div>` +
-        (d.streets[i] ? `<div class="st" style="left:${b[0]+10}px;top:${b[1]+10}px">${d.streets[i]}</div>` : "")).join("") +
-      `<svg width="540" height="340" viewBox="0 0 540 340" style="position:absolute;left:0;top:0;z-index:2">
-         <path d="${route}" fill="none" stroke="#1E57FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-         <path d="M450 118 L450 62" fill="none" stroke="#AEB4C8" stroke-width="7" stroke-dasharray="3 14" stroke-linecap="round"/>
-       </svg>` +
-      [[48,232,1],[154,162,1],[334,162,1],[438,106,1],[438,50,0]].map((p) =>
-        `<div class="pin ${p[2] ? "done" : "todo"}" style="left:${p[0]}px;top:${p[1]}px"></div>`).join("") +
-      `<div class="legend"><span><i style="background:#1E57FC"></i>${d.done} done</span>
-       <span><i style="background:#AEB4C8"></i>${d.stops - d.done} to go</span></div>`;
-    document.getElementById("order").innerHTML =
-      `<h4>${d.shopName}</h4><ul>` +
-      d.items.map((it) => `<li><span>${it.name} × ${it.qty}</span><span>₹${it.amount.toLocaleString("en-IN")}</span></li>`).join("") +
-      `</ul><div class="tot">Total ₹${d.items.reduce((s,i)=>s+i.amount,0).toLocaleString("en-IN")}</div>`;
+      '<div class="mh">Today\u2019s beat \u00b7 ' + d.town + '</div>' +
+      blocks.map(function (b, i) {
+        return '<div class="blk" style="left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px"></div>' +
+          (d.streets[i] ? '<div class="st" style="left:' + (b[0] + 12) + 'px;top:' + (b[1] + 12) + 'px">' + d.streets[i] + '</div>' : "");
+      }).join("") +
+      '<svg width="560" height="380" viewBox="0 0 560 380" style="position:absolute;left:0;top:0;z-index:2">' +
+        '<path d="M64 268 L186 268 L186 180 L384 180 L384 120 L486 120" fill="none" stroke="#1E57FC" ' +
+          'stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M486 120 L486 58" fill="none" stroke="#AEB4C8" stroke-width="8" stroke-dasharray="2 16" stroke-linecap="round"/>' +
+      '</svg>' +
+      [[52,256,1],[174,168,1],[372,168,1],[474,108,1],[474,46,0]].map(function (p) {
+        return '<div class="pin ' + (p[2] ? "done" : "todo") + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px"></div>';
+      }).join("");
+
+    // The ring IS the number: four of nine, drawn, not written in a sentence.
+    var frac = d.done / d.stops;
+    var C = 2 * Math.PI * 72;
+    document.getElementById("ring").innerHTML =
+      '<svg width="168" height="168" viewBox="0 0 168 168">' +
+        '<circle cx="84" cy="84" r="72" fill="#fff" stroke="#E8E8F2" stroke-width="18"/>' +
+        '<circle cx="84" cy="84" r="72" fill="none" stroke="#1E57FC" stroke-width="18" stroke-linecap="round" ' +
+          'stroke-dasharray="' + (frac * C) + ' ' + C + '" transform="rotate(-90 84 84)"/>' +
+      '</svg>' +
+      '<div class="cap"><span class="big" id="ringn"></span><span class="sm">of ' + d.stops + ' done</span></div>';
+    document.getElementById("ringn").textContent = String(d.done);
+
+    var total = d.items.reduce(function (s, it) { return s + it.amount; }, 0);
+    document.getElementById("chip").innerHTML =
+      '<span class="ico">' + glyph("box") + '</span>' +
+      '<span class="v"><span class="nm">' + d.shopName + '</span>' +
+      '<span class="sb">' + d.items.length + ' items \u00b7 just now</span></span>' +
+      '<span class="am">\u20b9' + total.toLocaleString("en-IN") + '</span>';
+
     if (d.moneyLine) { document.getElementById("money").textContent = d.moneyLine; }
     else { document.getElementById("money").remove(); }
+
     window.__counts = { stops: d.stops, done: document.querySelectorAll(".pin.done").length };
     layOut();
+    // The ring straddles the map's bottom-right corner, so it has to be placed
+    // AFTER layOut has decided where the map sits.
+    (function () {
+      var m = document.getElementById("map").getBoundingClientRect();
+      var ring = document.getElementById("ring");
+      ring.style.left = (m.right - 184) + "px";
+      ring.style.top = (m.bottom - 184) + "px";
+    })();
   </script>
 </body>
 </html>

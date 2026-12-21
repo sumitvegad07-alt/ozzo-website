@@ -45,6 +45,7 @@ function fill(template: string, topic: SocialTopic): string {
   const owner = people.slice(people.indexOf('<svg class="ch owner"'));
 
   let html = template
+    .replace("<!--ICONS-->", part("_icons.html"))
     .replace("<!--CTA-->", part("_cta.html"))
     .replace("<!--SALESMAN-->", salesman)
     .replace("<!--OWNER-->", owner)
@@ -137,7 +138,7 @@ export async function renderTopic(
         // is the fault class that is easiest to introduce by changing one
         // headline from two lines to three.
         const boxes = Array.from(
-          document.querySelectorAll<HTMLElement>(".card, .map, .pill, .colcard"),
+          document.querySelectorAll<HTMLElement>(".card, .pill, .colcard, .band, .fone, .chip, .bubble, .ring"),
         );
         for (let i = 0; i < boxes.length; i++) {
           for (let j = i + 1; j < boxes.length; j++) {
@@ -145,6 +146,24 @@ export async function renderTopic(
             const b = boxes[j].getBoundingClientRect();
             if (a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1) {
               out.push(`boxes overlap: ${boxes[i].className} and ${boxes[j].className}`);
+            }
+          }
+        }
+
+        // The cast may stand IN FRONT OF a card — that is what gives the
+        // picture depth — but it must never cover TEXT. A generous threshold,
+        // because a few pixels of overlap at a card's edge is the depth, and
+        // only a real covering hides a word.
+        const figures = Array.from(document.querySelectorAll<HTMLElement>(".cast .ch"));
+        for (const el of measurable) {
+          if (el.closest(".cast")) continue;
+          const r = el.getBoundingClientRect();
+          for (const fig of figures) {
+            const c = fig.getBoundingClientRect();
+            const over = Math.min(r.right, c.right) - Math.max(r.left, c.left);
+            const down = Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top);
+            if (over > 40 && down > 10) {
+              out.push(`the cast covers text: "${(el.textContent ?? "").trim().slice(0, 30)}"`);
             }
           }
         }

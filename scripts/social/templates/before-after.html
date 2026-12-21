@@ -2,6 +2,7 @@
 <html>
 <head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
 <body>
+  <!--ICONS-->
   <div class="page">
     <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
     <img class="logo" src="BRAND/logo-light.png" alt="OZZO" />
@@ -10,8 +11,8 @@
       <h1>{{headline}}</h1>
       <div class="sub">{{subhead}}</div>
     </div>
-    <div class="two-col flow" id="cols" style="position:absolute;left:56px;top:392px;width:540px"></div>
-    <div class="cast">
+    <div class="two-col flow" id="cols" style="position:absolute;left:56px;width:620px"></div>
+    <div class="cast compact">
       <!--OWNER--><!--SALESMAN-->
       <div class="tagname" id="tag"><b id="tagn"></b><span id="tagr"></span></div>
     </div>
@@ -23,30 +24,59 @@
     // at a hard-coded pixel top. A headline that runs to three lines pushes the
     // cards down instead of colliding with them.
     function layOut() {
-      var y = document.querySelector(".head").getBoundingClientRect().bottom + 30;
-      Array.prototype.forEach.call(document.querySelectorAll(".flow"), function (el) {
+      var page = document.querySelector(".page").getBoundingClientRect();
+      var top = document.querySelector(".head").getBoundingClientRect().bottom + 30;
+      var pill = document.querySelector(".pill");
+      // The money pill is pinned to the bottom, so the stack stops above it.
+      var floor = pill ? pill.getBoundingClientRect().top - 24 : page.bottom - 30;
+
+      var items = Array.prototype.slice.call(document.querySelectorAll(".flow"));
+      var total = items.reduce(function (s, el) {
+        return s + el.getBoundingClientRect().height;
+      }, 0) + 24 * Math.max(0, items.length - 1);
+
+      // Centred in what is left, not hugging the header. Short content pinned
+      // to the top leaves a dead band above the CTA that reads as unfinished.
+      var y = top + Math.max(0, (floor - top - total) / 2);
+      items.forEach(function (el) {
         el.style.top = y + "px";
         y += el.getBoundingClientRect().height + 24;
       });
     }
 
     const d = JSON.parse(document.getElementById("data").textContent);
+    // Without this guard an absent repName leaves the name tag drawn and empty:
+    // a small white box floating beside the cast.
     if (d.repName) {
       document.getElementById("tagn").textContent = d.repName;
       document.getElementById("tagr").textContent = d.repNote || "";
     } else { document.getElementById("tag").remove(); }
-    const li = (xs) => xs.map((x) => `<li>${x}</li>`).join("");
+    function glyph(name) {
+      return '<svg viewBox="0 0 24 24"><use href="#ic-' + (name || "box") + '"></use></svg>';
+    }
+    var ARROW = '<span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M5 12h12M13 7l5 5-5 5"/></svg></span>';
+
+    function steps(list, tone) {
+      return list.map(function (p) {
+        return '<span class="step"><span class="ico ' + tone + '">' + glyph(p.icon) +
+          '</span><span class="lab">' + p.text + '</span></span>';
+      }).join(ARROW);
+    }
     document.getElementById("cols").innerHTML =
-      `<div class="colcard"><div class="col-h"><i></i>${d.beforeTitle}</div><ul id="before">${li(d.before)}</ul></div>` +
-      `<div class="colcard good"><div class="col-h"><i></i>${d.afterTitle}</div><ul id="after">${li(d.after)}</ul></div>`;
-    const [a, b] = Array.from(document.querySelectorAll(".colcard"));
+      '<div class="band old"><div class="bt">' + d.beforeTitle + '</div>' +
+        '<div class="flowrow" id="before">' + steps(d.before, "dim") + '</div></div>' +
+      '<div class="band new"><div class="bt">' + d.afterTitle + '</div>' +
+        '<div class="flowrow" id="after">' + steps(d.after, "brand") + '</div></div>';
+
+    var bands = Array.prototype.slice.call(document.querySelectorAll(".band"));
     window.__counts = {
-      beforePoints: document.querySelectorAll("#before li").length,
-      afterPoints: document.querySelectorAll("#after li").length,
-      // A before/after only reads as like-for-like if both sides get the same
-      // room. Measured, not assumed: an override placed above the rule it
-      // overrode is what broke the October layout.
-      columnsEqual: Math.abs(a.getBoundingClientRect().width - b.getBoundingClientRect().width) < 2 ? 1 : 0,
+      beforePoints: document.querySelectorAll("#before .step").length,
+      afterPoints: document.querySelectorAll("#after .step").length,
+      // Both sides must get the same room, or the comparison is not like-for-like.
+      columnsEqual: Math.abs(bands[0].getBoundingClientRect().width -
+                             bands[1].getBoundingClientRect().width) < 2 ? 1 : 0,
     };
     layOut();
   </script>
