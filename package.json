@@ -2,7 +2,7 @@
   "name": "ozzo-site",
   "version": "1.0.0",
   "private": true,
-  "description": "OZZO marketing website \u2014 CRM, Workforce & Field Sales in one platform.",
+  "description": "OZZO marketing website — CRM, Workforce & Field Sales in one platform.",
   "engines": {
     "node": ">=20.0.0"
   },
@@ -16,7 +16,11 @@
     "blog:write": "tsx scripts/write-weekly-post.ts",
     "blog:preview": "tsx scripts/write-weekly-post.ts --dry-run",
     "blog:images": "node scripts/build-blog-images.mjs",
-    "blog:check-images": "node scripts/check-blog-images.mjs"
+    "blog:check-images": "node scripts/check-blog-images.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "social:check": "tsx scripts/social/check.ts",
+    "social:sheet": "tsx scripts/social/contact-sheet.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.107.0",
@@ -32,8 +36,10 @@
     "@types/node": "^25.9.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4",
     "tsx": "^4.20.3",
-    "typescript": "^6"
+    "typescript": "^6",
+    "vitest": "^4.1.12"
   }
 }
