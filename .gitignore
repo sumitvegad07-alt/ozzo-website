@@ -8,3 +8,6 @@
 next-env.d.ts
 .DS_Store
 .vercel
+
+# Local-only render preview for the founder review gate.
+.social-preview/

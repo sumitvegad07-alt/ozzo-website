@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
+<body>
+  <div class="page">
+    <div class="headline">{{headline}}</div>
+    <div class="subhead">{{subhead}}</div>
+    <div class="body">
+      <!-- A REDRAWN app surface, never a screenshot, and a named person with a
+           drawn face. Both are required by the 2026-10-12 ruling. -->
+      <div class="phone" id="surface">
+        <div class="phone-top" id="shop"></div>
+        <ul class="lines" id="lines"></ul>
+        <div class="total">Total ₹<span id="total"></span></div>
+      </div>
+      <figure class="rep">
+        <svg viewBox="0 0 96 96" class="face" aria-hidden="true">
+          <circle cx="48" cy="34" r="17" fill="#A4AAbd" />
+          <path d="M14 92a34 34 0 0 1 68 0z" fill="#A4AAbd" />
+        </svg>
+        <figcaption id="rep"></figcaption>
+      </figure>
+    </div>
+  </div>
+  <!--STRIP-->
+  <script type="application/json" id="data">{{dataJson}}</script>
+  <script>
+    const d = JSON.parse(document.getElementById("data").textContent);
+
+    document.getElementById("shop").textContent = d.shopName;
+    document.getElementById("rep").textContent = d.repName;
+    document.getElementById("lines").innerHTML = d.items
+      .map((it) => `<li><span>${it.name} × ${it.qty}</span><span>₹${it.amount}</span></li>`)
+      .join("");
+
+    // The total is SUMMED from the lines, never read from d.total — even though
+    // the topic also states d.total. That duplication is deliberate: the topic
+    // CLAIMS a figure, the page COMPUTES it, and the renderer's gate compares
+    // the two. A figure that disagrees with the rows it sits under is the bug
+    // worth automating against, so the page is never allowed to state one.
+    const total = d.items.reduce((s, it) => s + it.amount, 0);
+    document.getElementById("total").textContent = String(total);
+
+    // Read by the renderer's assertion gate: measured from the DOM.
+    window.__counts = {
+      items: document.querySelectorAll("#lines li").length,
+      total,
+    };
+  </script>
+</body>
+</html>
