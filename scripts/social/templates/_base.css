@@ -55,7 +55,11 @@ h1{position:relative;margin-top:18px;color:#0B0C16;font-size:68px;line-height:1.
 .map{position:absolute;background:#fff;border:1px solid #E2E2EE;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(11,12,22,.10)}
 .map .mh{position:absolute;left:24px;top:18px;color:#8E97B4;font-size:17px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;z-index:3}
 .map .blk{position:absolute;background:#EFEFF7;border-radius:5px}
-.map .st{position:absolute;color:#B3B8CC;font-size:14px;font-weight:700;z-index:3}
+/* A street name sits under whatever the route does, so it carries its own
+   halo — the same trick a paper map uses. Without it the route line and the
+   pins cut straight through the words. */
+.map .st{position:absolute;color:#A2A8BD;font-size:14px;font-weight:700;z-index:3;
+         background:rgba(255,255,255,.94);padding:2px 7px;border-radius:7px}
 .pin{position:absolute;width:24px;height:24px;border-radius:50%;border:5px solid #fff;z-index:4}
 .pin.done{background:#1E57FC;box-shadow:0 0 0 6px rgba(30,87,252,.16)}
 .pin.todo{background:#AEB4C8}

@@ -59,20 +59,38 @@
     }
 
     var blocks = [[24,74,150,96],[196,74,180,96],[398,74,124,96],[24,208,180,108],[226,208,150,108],[398,208,124,108]];
+    var ROUTE = "M64 300 L160 300 L160 232 L300 232 L300 160 L420 160 L420 92 L498 92";
+
     document.getElementById("map").innerHTML =
       '<div class="mh">Today\u2019s beat \u00b7 ' + d.town + '</div>' +
       blocks.map(function (b, i) {
         return '<div class="blk" style="left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px"></div>' +
           (d.streets[i] ? '<div class="st" style="left:' + (b[0] + 12) + 'px;top:' + (b[1] + 12) + 'px">' + d.streets[i] + '</div>' : "");
       }).join("") +
-      '<svg width="560" height="380" viewBox="0 0 560 380" style="position:absolute;left:0;top:0;z-index:2">' +
-        '<path d="M64 268 L186 268 L186 180 L384 180 L384 120 L486 120" fill="none" stroke="#1E57FC" ' +
-          'stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M486 120 L486 58" fill="none" stroke="#AEB4C8" stroke-width="8" stroke-dasharray="2 16" stroke-linecap="round"/>' +
-      '</svg>' +
-      [[52,256,1],[174,168,1],[372,168,1],[474,108,1],[474,46,0]].map(function (p) {
-        return '<div class="pin ' + (p[2] ? "done" : "todo") + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px"></div>';
-      }).join("");
+      '<svg width="560" height="382" viewBox="0 0 560 382" style="position:absolute;left:0;top:0;z-index:2">' +
+        '<path id="route" d="' + ROUTE + '" fill="none" stroke="#DDE1EC" stroke-width="8" ' +
+          'stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path id="routeDone" d="' + ROUTE + '" fill="none" stroke="#1E57FC" stroke-width="8" ' +
+          'stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+
+    // Pins are PLACED ALONG the route, not written down one by one. Hard-coded
+    // pins locked every beat topic to the same "four done out of five drawn":
+    // the picture could not follow its own data.
+    var route = document.getElementById("route");
+    var L = route.getTotalLength();
+    var span = d.stops > 1 ? d.stops - 1 : 1;
+    document.getElementById("routeDone").setAttribute(
+      "stroke-dasharray", (L * Math.max(0, d.done - 1) / span) + " " + L,
+    );
+
+    var pins = "";
+    for (var i = 0; i < d.stops; i++) {
+      var pt = route.getPointAtLength((i / span) * L);
+      pins += '<div class="pin ' + (i < d.done ? "done" : "todo") +
+        '" style="left:' + (pt.x - 12) + 'px;top:' + (pt.y - 12) + 'px"></div>';
+    }
+    document.getElementById("map").insertAdjacentHTML("beforeend", pins);
 
     // The ring IS the number: four of nine, drawn, not written in a sentence.
     var frac = d.done / d.stops;
