@@ -3,34 +3,47 @@
 <head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
 <body>
   <div class="page">
-    <div class="headline">{{headline}}</div>
-    <div class="subhead">{{subhead}}</div>
-    <div class="body">
-      <div class="beat" id="beat"></div>
-      <figure class="rep">
-        <svg viewBox="0 0 96 96" class="face" aria-hidden="true">
-          <circle cx="48" cy="34" r="17" fill="#A4AAbd" />
-          <path d="M14 92a34 34 0 0 1 68 0z" fill="#A4AAbd" />
-        </svg>
-        <figcaption id="rep"></figcaption>
-      </figure>
+    <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+    <img class="logo" src="BRAND/logo-light.png" alt="OZZO" />
+    <div class="kicker">{{kicker}}</div>
+    <h1>{{headline}}</h1>
+    <div class="sub">{{subhead}}</div>
+    <div class="map" id="map" style="left:56px;top:382px;width:540px;height:340px"></div>
+    <div class="card" id="order" style="left:56px;top:752px;width:508px"></div>
+    <div class="pill" id="money" style="left:56px;bottom:34px"></div>
+    <div class="cast">
+      <!--OWNER--><!--SALESMAN-->
+      <div class="tagname" id="tag"><b id="tagn"></b><span id="tagr"></span></div>
     </div>
   </div>
-  <!--STRIP-->
+  <!--CTA-->
   <script type="application/json" id="data">{{dataJson}}</script>
   <script>
     const d = JSON.parse(document.getElementById("data").textContent);
-    document.getElementById("rep").textContent = d.repName;
-
-    // stopNames drives the picture; `done` marks how many are complete.
-    document.getElementById("beat").innerHTML = d.stopNames
-      .map((name, i) => `<div class="stop${i < d.done ? " done" : ""}">${name}</div>`)
-      .join("");
-
-    window.__counts = {
-      stops: document.querySelectorAll("#beat .stop").length,
-      done: document.querySelectorAll("#beat .stop.done").length,
-    };
+    if (d.repName) {
+      document.getElementById("tagn").textContent = d.repName;
+      document.getElementById("tagr").textContent = d.repNote || "";
+    } else { document.getElementById("tag").remove(); }
+    const blocks = [[24,74,130,86],[176,74,160,86],[358,74,114,86],[24,190,160,98],[206,190,130,98],[358,190,114,98]];
+    const route = "M60 244 L166 244 L166 174 L346 174 L346 118 L450 118";
+    document.getElementById("map").innerHTML =
+      `<div class="mh">Today's beat · ${d.town}</div>` +
+      blocks.map((b,i) => `<div class="blk" style="left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px"></div>` +
+        (d.streets[i] ? `<div class="st" style="left:${b[0]+10}px;top:${b[1]+10}px">${d.streets[i]}</div>` : "")).join("") +
+      `<svg width="540" height="340" viewBox="0 0 540 340" style="position:absolute;left:0;top:0;z-index:2">
+         <path d="${route}" fill="none" stroke="#1E57FC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+         <path d="M450 118 L450 62" fill="none" stroke="#AEB4C8" stroke-width="7" stroke-dasharray="3 14" stroke-linecap="round"/>
+       </svg>` +
+      [[48,232,1],[154,162,1],[334,162,1],[438,106,1],[438,50,0]].map((p) =>
+        `<div class="pin ${p[2] ? "done" : "todo"}" style="left:${p[0]}px;top:${p[1]}px"></div>`).join("") +
+      `<div class="legend"><span><i style="background:#1E57FC"></i>${d.done} done</span>
+       <span><i style="background:#AEB4C8"></i>${d.stops - d.done} to go</span></div>`;
+    document.getElementById("order").innerHTML =
+      `<h4>${d.shopName}</h4><ul>` +
+      d.items.map((it) => `<li><span>${it.name} × ${it.qty}</span><span>₹${it.amount.toLocaleString("en-IN")}</span></li>`).join("") +
+      `</ul><div class="tot">Total ₹${d.items.reduce((s,i)=>s+i.amount,0).toLocaleString("en-IN")}</div>`;
+    document.getElementById("money").textContent = d.moneyLine;
+    window.__counts = { stops: d.stops, done: document.querySelectorAll(".pin.done").length };
   </script>
 </body>
 </html>

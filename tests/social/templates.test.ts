@@ -10,8 +10,12 @@ describe.each(TEMPLATE_NAMES)("template %s", (name) => {
     expect(existsSync(join(dir, `${name}.html`))).toBe(true);
   });
 
-  it("carries the signature strip, so a stranger never has to guess", () => {
-    expect(readFileSync(join(dir, `${name}.html`), "utf8")).toContain("<!--STRIP-->");
+  it("carries the CTA band, so the phone number is on every post", () => {
+    expect(readFileSync(join(dir, `${name}.html`), "utf8")).toContain("<!--CTA-->");
+  });
+
+  it("carries the OZZO logo", () => {
+    expect(readFileSync(join(dir, `${name}.html`), "utf8")).toContain("logo-light.png");
   });
 
   it("reports counts so the picture can be checked against the headline", () => {

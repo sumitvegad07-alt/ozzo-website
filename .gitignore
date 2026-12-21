@@ -11,3 +11,4 @@ next-env.d.ts
 
 # Local-only render preview for the founder review gate.
 .social-preview/
+scripts/social/_explore/

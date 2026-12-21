@@ -1,83 +1,96 @@
 /*
-  The OZZO post frame: a cream "document" page with one dark signature strip at
-  the bottom. The strip is the part a cold visitor reads — it is the only place
-  that says what OZZO is, so it is on every template without exception.
+  The OZZO post frame, v2.
+  Light page, brand-gradient glows, white cards, illustrated cast, and a
+  gradient CTA band that carries the phone number on EVERY post.
 
-  Brand hexes are fixed by docs: navy #171923, ink #0B0C16, cream #FBFAF6,
-  violet #7935E8 / #A556ED, electric blue #1E57FC, cyan #00CFFD.
+  Replaces the cream "document" frame. The founder rejected that on 2026-12-21:
+  "these level of images will not work in social media nowadays" — no background
+  colour, no people, no call to action.
+
+  Brand hexes: ink #0B0C16, violet #7935E8 / #A556ED, blue #1E57FC, cyan
+  #00CFFD, magenta #BD0EFD.
 */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px}
-body{
-  background:#FBFAF6;color:#0B0C16;
-  font-family:Inter,"Segoe UI",system-ui,sans-serif;
-  display:flex;flex-direction:column;
-}
-.page{flex:1;padding:72px 72px 48px;display:flex;flex-direction:column;overflow:hidden}
-.headline{font-size:68px;line-height:1.04;font-weight:800;letter-spacing:-.025em}
-.subhead{margin-top:20px;font-size:30px;font-weight:600;color:#5A6072}
-.body{
-  flex:1;margin-top:48px;min-height:0;
-  /* Centre the content in whatever space the headline leaves. Without this the
-     block sits high and the bottom third renders as dead cream, which reads as
-     an unfinished image rather than a designed one. */
-  display:flex;flex-direction:column;justify-content:center;
-}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 
-/* ---- the signature strip ---- */
-.strip{
-  background:#171923;color:#fff;padding:28px 72px;
-  display:flex;align-items:center;gap:28px;flex:none;
-}
-.strip img{height:46px;width:auto;display:block}
-.strip .rule{width:1px;height:62px;background:rgba(255,255,255,.2);flex:none}
-.strip .t1{font-size:26px;font-weight:800;letter-spacing:-.01em}
-.strip .t2{margin-top:6px;font-size:22px;font-weight:600;color:#A4AAbd}
+.page{flex:1;position:relative;background:#F4F4FA;padding:52px 56px 0;overflow:hidden}
+.glow{position:absolute;border-radius:50%}
+.g1{width:820px;height:820px;background:radial-gradient(circle,rgba(121,53,232,.26) 0%,transparent 64%);right:-280px;top:-320px}
+.g2{width:680px;height:680px;background:radial-gradient(circle,rgba(0,207,253,.30) 0%,transparent 64%);left:-280px;top:380px}
+.g3{width:560px;height:560px;background:radial-gradient(circle,rgba(189,14,253,.16) 0%,transparent 64%);right:60px;bottom:120px}
 
-/* ---- shared: the rep's face ----
-   Needed by product-surface and live-beat, so it lives in the base rather than
-   with any one template. The explicit width/height matters: an SVG with only a
-   viewBox falls back to 300x150 and pushes the figure out of the frame. */
-.rep{margin-top:36px;display:flex;align-items:center;gap:20px;flex:none}
-.rep .face{width:96px;height:96px;border-radius:50%;background:#EDEAE1;flex:none}
-.rep figcaption{font-size:28px;font-weight:700}
+.logo{position:absolute;right:56px;top:52px;height:52px;width:auto;z-index:6}
+.kicker{position:relative;display:inline-block;background:#EDE4FF;color:#5B22C4;padding:9px 20px;border-radius:999px;
+        font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h1{position:relative;margin-top:18px;color:#0B0C16;font-size:68px;line-height:1.03;font-weight:800;letter-spacing:-.032em;max-width:13.5ch}
+.sub{position:relative;margin-top:14px;color:#5A6072;font-size:25px;font-weight:600;max-width:25ch}
 
-/* ---- shared: redrawn phone surface ---- */
-.phone{background:#fff;border:1px solid #E4E2DA;border-radius:28px;padding:32px;box-shadow:0 18px 44px rgba(11,12,22,.08)}
-.phone-top{font-size:30px;font-weight:800;margin-bottom:20px}
-.phone .lines li{display:flex;justify-content:space-between;font-size:26px;padding:12px 0;list-style:none}
-.phone .total{margin-top:20px;padding-top:20px;border-top:2px solid #0B0C16;font-size:34px;font-weight:800;text-align:right}
+/* ---- cards ---- */
+.card{position:absolute;background:#fff;border:1px solid #E8E8F2;border-radius:24px;box-shadow:0 20px 50px rgba(11,12,22,.10);padding:26px 28px}
+.card h4{font-size:25px;font-weight:800;margin-bottom:14px}
+.card li{display:flex;justify-content:space-between;font-size:21px;padding:9px 0;list-style:none;color:#2A3142}
+.card .tot{margin-top:12px;padding-top:12px;border-top:2px solid #0B0C16;font-size:28px;font-weight:800;text-align:right}
+.pill{position:absolute;display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:800;
+      background:linear-gradient(100deg,#1E57FC,#BD0EFD);color:#fff;padding:17px 30px;font-size:28px;
+      box-shadow:0 18px 40px rgba(121,53,232,.30)}
 
-/* ---- live-beat ---- */
-.beat{display:flex;flex-direction:column;gap:18px}
-.stop{display:flex;align-items:center;gap:18px;font-size:30px;font-weight:600}
-.stop::before{content:"";width:22px;height:22px;border-radius:50%;background:#C7CBD6;flex:none}
-.stop.done::before{background:#1E57FC}
+/* ---- the cast ---- */
+.cast{position:absolute;right:24px;bottom:0;width:520px;height:640px;z-index:3}
+.cast .ch{position:absolute;bottom:0;display:block}
+.cast .salesman{right:0;width:300px;z-index:3}
+.cast .owner{right:216px;width:276px;z-index:2}
+.tagname{position:absolute;right:8px;bottom:150px;z-index:5;background:#fff;border:1px solid #E2E2EE;border-radius:14px;
+         padding:11px 18px;box-shadow:0 12px 30px rgba(11,12,22,.12)}
+.tagname b{display:block;color:#0B0C16;font-size:22px;font-weight:800}
+.tagname span{display:block;color:#5A6072;font-size:18px;font-weight:600;margin-top:2px}
 
-/* ---- day-report ---- */
-.report{width:100%;border-collapse:collapse;font-size:28px}
-.report th{text-align:left;font-size:22px;text-transform:uppercase;letter-spacing:.06em;color:#5A6072;padding-bottom:16px}
-.report td{padding:14px 0;border-top:1px solid #E4E2DA;font-weight:600}
+/* ---- map ---- */
+.map{position:absolute;background:#fff;border:1px solid #E2E2EE;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(11,12,22,.10)}
+.map .mh{position:absolute;left:24px;top:18px;color:#8E97B4;font-size:17px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;z-index:3}
+.map .blk{position:absolute;background:#EFEFF7;border-radius:5px}
+.map .st{position:absolute;color:#B3B8CC;font-size:14px;font-weight:700;z-index:3}
+.pin{position:absolute;width:24px;height:24px;border-radius:50%;border:5px solid #fff;z-index:4}
+.pin.done{background:#1E57FC;box-shadow:0 0 0 6px rgba(30,87,252,.16)}
+.pin.todo{background:#AEB4C8}
+.legend{position:absolute;right:20px;bottom:16px;display:flex;gap:16px;z-index:4}
+.legend span{color:#6B7290;font-size:16px;font-weight:700;display:flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:50%;display:block}
+
+/* ---- per-template ---- */
+.report{width:100%;border-collapse:collapse;font-size:24px}
+.report th{text-align:left;font-size:19px;text-transform:uppercase;letter-spacing:.06em;color:#8E97B4;padding-bottom:14px;font-weight:800}
+.report td{padding:12px 0;border-top:1px solid #EFEFF7;font-weight:700;color:#2A3142}
 .report td:not(:first-child),.report th:not(:first-child){text-align:right}
 
-/* ---- before-after ---- */
-.two-col{
-  display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;
-  /* display:grid replaces .body's flex centring, so the grid must centre its
-     own rows or the page bottoms out as dead cream. */
-  align-content:center;
-}
-.col{display:flex;flex-direction:column;min-width:0}
-.col-h{font-size:28px;font-weight:800;margin-bottom:22px}
-.col li{font-size:26px;line-height:1.45;margin-bottom:14px;list-style:none}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.colcard{background:#fff;border:1px solid #E8E8F2;border-radius:22px;padding:24px;box-shadow:0 18px 44px rgba(11,12,22,.09)}
+.colcard.good{background:linear-gradient(160deg,#F2ECFF,#fff)}
+.col-h{font-size:24px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.col-h i{width:12px;height:12px;border-radius:50%;display:block;background:#AEB4C8}
+.colcard.good .col-h i{background:#1E57FC}
+.colcard li{font-size:20px;line-height:1.4;margin-bottom:13px;list-style:none;color:#2A3142;display:block}
 
-/* ---- question-card ---- */
-.question{font-size:38px;font-weight:700;color:#7935E8;margin-bottom:24px}
-.answer{font-size:58px}
-.phone .point{font-size:28px;line-height:1.4;padding:14px 0}
-.phone .point + .point{border-top:1px solid #E4E2DA}
+.question{position:relative;color:#5B22C4;font-size:34px;font-weight:800;margin-bottom:10px;max-width:22ch}
+.point{font-size:21px;line-height:1.4;padding:13px 0;color:#2A3142;display:flex;gap:12px}
+.point + .point{border-top:1px solid #EFEFF7}
+.point b{color:#1E57FC;font-weight:800;flex:none}
 
-/* ---- switch-on ---- */
-.toggles li{display:flex;align-items:center;justify-content:space-between;font-size:30px;font-weight:600;padding:20px 0;border-top:1px solid #E4E2DA;list-style:none}
+.toggles li{display:flex;align-items:center;justify-content:space-between;font-size:23px;font-weight:700;padding:15px 0;
+            border-top:1px solid #EFEFF7;list-style:none}
+.toggles li:first-child{border-top:none}
 .toggles li.on{color:#0B0C16}
-.toggles li:not(.on){color:#9AA0AE}
+.toggles li:not(.on){color:#AEB4C8}
+.toggles .tag{font-size:19px;font-weight:800;padding:5px 14px;border-radius:999px}
+.toggles li.on .tag{background:#E4F0FF;color:#1E57FC}
+.toggles li:not(.on) .tag{background:#F1F1F7;color:#AEB4C8}
+
+/* ---- the CTA band: on every post, never optional ---- */
+.cta{flex:none;background:linear-gradient(100deg,#7935E8,#1E57FC 58%,#00CFFD 140%);color:#fff;
+     padding:22px 56px;display:flex;align-items:center;gap:18px}
+.cta .ic{width:56px;height:56px;flex:none;display:block}
+.cta .num{font-size:40px;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin-left:6px}
+.cta .small{font-size:20px;font-weight:700;color:#DCE8FF;margin-top:3px}
+.cta .free{margin-left:auto;text-align:right;flex:none}
+.cta .free b{display:block;font-size:27px;font-weight:800;letter-spacing:.02em}
+.cta .free span{display:block;font-size:19px;font-weight:700;color:#DCE8FF}

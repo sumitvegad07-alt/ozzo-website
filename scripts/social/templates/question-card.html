@@ -3,25 +3,29 @@
 <head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
 <body>
   <div class="page">
-    <div class="question" id="q"></div>
-    <div class="headline answer">{{headline}}</div>
-    <div class="subhead">{{subhead}}</div>
-    <div class="body"><div class="phone" id="surface"></div></div>
+    <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+    <img class="logo" src="BRAND/logo-light.png" alt="OZZO" />
+    <div class="kicker">{{kicker}}</div>
+    <h1>{{headline}}</h1>
+    <div class="sub">{{subhead}}</div>
+    <div class="card" id="ans" style="left:56px;top:470px;width:532px"></div>
+    <div class="cast">
+      <!--OWNER--><!--SALESMAN-->
+      <div class="tagname" id="tag"><b id="tagn"></b><span id="tagr"></span></div>
+    </div>
   </div>
-  <!--STRIP-->
+  <!--CTA-->
   <script type="application/json" id="data">{{dataJson}}</script>
   <script>
     const d = JSON.parse(document.getElementById("data").textContent);
-    document.getElementById("q").textContent = `“${d.question}”`;
-    document.getElementById("surface").innerHTML = d.answerPoints
-      .map((p) => `<div class="point">${p}</div>`)
-      .join("");
-
-    // Counted key is named *Count so it never collides with the array in `data`
-    // that it was counted from.
-    window.__counts = {
-      answerPointsCount: document.querySelectorAll("#surface .point").length,
-    };
+    if (d.repName) {
+      document.getElementById("tagn").textContent = d.repName;
+      document.getElementById("tagr").textContent = d.repNote || "";
+    } else { document.getElementById("tag").remove(); }
+    document.querySelector("h1").insertAdjacentHTML("beforebegin", `<div class="question">“${d.question}”</div>`);
+    document.getElementById("ans").innerHTML =
+      d.answerPoints.map((p, i) => `<div class="point"><b>${i + 1}</b><span>${p}</span></div>`).join("");
+    window.__counts = { answerPointsCount: document.querySelectorAll("#ans .point").length };
   </script>
 </body>
 </html>

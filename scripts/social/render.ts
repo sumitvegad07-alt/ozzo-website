@@ -23,9 +23,32 @@ export function outputName(topic: SocialTopic, date: string): string {
  */
 const BRAND_DIR = resolve(__dirname, "..", "..", "public", "brand");
 
+/** Kicker label per product line. Derived, so a topic never restates it. */
+const KICKER: Record<string, string> = {
+  CRM: "CRM",
+  SFA: "Sales force automation",
+  DMS: "Distribution · DMS",
+  WFA: "Workforce",
+  FSM: "Field service",
+};
+
+function part(name: string): string {
+  return readFileSync(join(__dirname, "templates", name), "utf8");
+}
+
 function fill(template: string, topic: SocialTopic): string {
-  const strip = readFileSync(join(__dirname, "templates", "_strip.html"), "utf8");
-  let html = template.replace("<!--STRIP-->", strip);
+  const people = part("_people.html");
+  const salesman = people.slice(
+    people.indexOf('<svg class="ch salesman"'),
+    people.indexOf('<svg class="ch owner"'),
+  );
+  const owner = people.slice(people.indexOf('<svg class="ch owner"'));
+
+  let html = template
+    .replace("<!--CTA-->", part("_cta.html"))
+    .replace("<!--SALESMAN-->", salesman)
+    .replace("<!--OWNER-->", owner)
+    .replace(/\{\{kicker\}\}/g, KICKER[topic.line] ?? topic.line);
 
   // Exactly three substitutions, plus the brand path. Templates build their own
   // DOM from dataJson. `<` is escaped so a stray tag in the data cannot close
@@ -75,7 +98,14 @@ export async function renderTopic(
           if (!img.complete || img.naturalWidth === 0) out.push(`missing image: ${img.src}`);
         }
 
-        for (const el of Array.from(document.querySelectorAll<HTMLElement>("body *"))) {
+        // Elements INSIDE an <svg> are excluded: an illustration is clipped by
+        // its own viewBox, so measuring its geometry against the page frame
+        // reports artwork that is drawn correctly as "outside the frame".
+        const measurable = Array.from(
+          document.querySelectorAll<HTMLElement>("body *"),
+        ).filter((el) => !el.closest("svg"));
+
+        for (const el of measurable) {
           if (el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflow !== "visible") {
             out.push(`text overflows its box: ${el.className || el.tagName}`);
           }
