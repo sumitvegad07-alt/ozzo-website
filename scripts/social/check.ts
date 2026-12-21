@@ -47,10 +47,16 @@ export function checkBank(
       problems.push(`${at}: ${t.caption.link} is not a route on ozzo.co.in`);
     }
 
+    // WFA and FSM have no /products/ page of their own, so a post on those
+    // lines must not send people to another line's product page. Any OTHER
+    // verified route is fine: /salesman-location-tracking-software is a real
+    // page and the right destination for a tracking post. The rule used to be
+    // an allowlist of /plans and /contact, which blocked that page even though
+    // it exists — the rule, not the post, was wrong.
     if ((LINE_WITHOUT_PRODUCT_PAGE as readonly string[]).includes(t.line)) {
-      if (t.caption.link !== "/plans" && t.caption.link !== "/contact") {
+      if (t.caption.link.startsWith("/products/")) {
         problems.push(
-          `${at}: ${t.line} has no product page, so the link must be /plans or /contact`,
+          `${at}: ${t.line} has no product page, so the link must not be a /products/ route`,
         );
       }
     }

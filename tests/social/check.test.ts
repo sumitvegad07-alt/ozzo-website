@@ -60,11 +60,20 @@ describe("checkBank", () => {
     expect(checkBank([t], opts()).join()).toMatch(/not a route/i);
   });
 
-  it("forces WFA posts to /plans or /contact, since WFA has no product page", () => {
+  it("stops a WFA post sending people to another line's product page", () => {
     const t = base();
     t.line = "WFA";
     t.caption.link = "/products/sfa";
     expect(checkBank([t], opts()).join()).toMatch(/WFA/);
+  });
+
+  it("lets a WFA post link to a real page that is not a product page", () => {
+    // The tracking page exists and is the right destination for a tracking
+    // post. An allowlist of /plans and /contact used to forbid it.
+    const t = base();
+    t.line = "WFA";
+    t.caption.link = "/salesman-location-tracking-software";
+    expect(checkBank([t], opts()).join()).not.toMatch(/product page/);
   });
 
   it("catches a missing template file", () => {
