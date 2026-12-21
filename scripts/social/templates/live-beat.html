@@ -5,11 +5,13 @@
   <div class="page">
     <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
     <img class="logo" src="BRAND/logo-light.png" alt="OZZO" />
-    <div class="kicker">{{kicker}}</div>
-    <h1>{{headline}}</h1>
-    <div class="sub">{{subhead}}</div>
-    <div class="map" id="map" style="left:56px;top:382px;width:540px;height:340px"></div>
-    <div class="card" id="order" style="left:56px;top:752px;width:508px"></div>
+    <div class="head">
+      <div class="kicker">{{kicker}}</div>
+      <h1>{{headline}}</h1>
+      <div class="sub">{{subhead}}</div>
+    </div>
+    <div class="map flow" id="map" style="left:56px;top:382px;width:540px;height:342px"></div>
+    <div class="card flow" id="order" style="left:56px;top:752px;width:508px"></div>
     <div class="pill" id="money" style="left:56px;bottom:34px"></div>
     <div class="cast">
       <!--OWNER--><!--SALESMAN-->
@@ -19,6 +21,17 @@
   <!--CTA-->
   <script type="application/json" id="data">{{dataJson}}</script>
   <script>
+    // Content FLOWS from the measured bottom of the header rather than sitting
+    // at a hard-coded pixel top. A headline that runs to three lines pushes the
+    // cards down instead of colliding with them.
+    function layOut() {
+      var y = document.querySelector(".head").getBoundingClientRect().bottom + 30;
+      Array.prototype.forEach.call(document.querySelectorAll(".flow"), function (el) {
+        el.style.top = y + "px";
+        y += el.getBoundingClientRect().height + 24;
+      });
+    }
+
     const d = JSON.parse(document.getElementById("data").textContent);
     if (d.repName) {
       document.getElementById("tagn").textContent = d.repName;
@@ -42,8 +55,10 @@
       `<h4>${d.shopName}</h4><ul>` +
       d.items.map((it) => `<li><span>${it.name} × ${it.qty}</span><span>₹${it.amount.toLocaleString("en-IN")}</span></li>`).join("") +
       `</ul><div class="tot">Total ₹${d.items.reduce((s,i)=>s+i.amount,0).toLocaleString("en-IN")}</div>`;
-    document.getElementById("money").textContent = d.moneyLine;
+    if (d.moneyLine) { document.getElementById("money").textContent = d.moneyLine; }
+    else { document.getElementById("money").remove(); }
     window.__counts = { stops: d.stops, done: document.querySelectorAll(".pin.done").length };
+    layOut();
   </script>
 </body>
 </html>

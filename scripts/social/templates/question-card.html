@@ -5,10 +5,12 @@
   <div class="page">
     <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
     <img class="logo" src="BRAND/logo-light.png" alt="OZZO" />
-    <div class="kicker">{{kicker}}</div>
-    <h1>{{headline}}</h1>
-    <div class="sub">{{subhead}}</div>
-    <div class="card" id="ans" style="left:56px;top:470px;width:532px"></div>
+    <div class="head">
+      <div class="kicker">{{kicker}}</div>
+      <h1>{{headline}}</h1>
+      <div class="sub">{{subhead}}</div>
+    </div>
+    <div class="card flow" id="ans" style="left:56px;top:470px;width:532px"></div>
     <div class="cast">
       <!--OWNER--><!--SALESMAN-->
       <div class="tagname" id="tag"><b id="tagn"></b><span id="tagr"></span></div>
@@ -17,6 +19,17 @@
   <!--CTA-->
   <script type="application/json" id="data">{{dataJson}}</script>
   <script>
+    // Content FLOWS from the measured bottom of the header rather than sitting
+    // at a hard-coded pixel top. A headline that runs to three lines pushes the
+    // cards down instead of colliding with them.
+    function layOut() {
+      var y = document.querySelector(".head").getBoundingClientRect().bottom + 30;
+      Array.prototype.forEach.call(document.querySelectorAll(".flow"), function (el) {
+        el.style.top = y + "px";
+        y += el.getBoundingClientRect().height + 24;
+      });
+    }
+
     const d = JSON.parse(document.getElementById("data").textContent);
     if (d.repName) {
       document.getElementById("tagn").textContent = d.repName;
@@ -26,6 +39,7 @@
     document.getElementById("ans").innerHTML =
       d.answerPoints.map((p, i) => `<div class="point"><b>${i + 1}</b><span>${p}</span></div>`).join("");
     window.__counts = { answerPointsCount: document.querySelectorAll("#ans .point").length };
+    layOut();
   </script>
 </body>
 </html>

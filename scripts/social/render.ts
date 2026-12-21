@@ -101,9 +101,26 @@ export async function renderTopic(
         // Elements INSIDE an <svg> are excluded: an illustration is clipped by
         // its own viewBox, so measuring its geometry against the page frame
         // reports artwork that is drawn correctly as "outside the frame".
+        // Only elements that actually CARRY something measurable: a direct text
+        // node, or an image. The rule is "no text outside the frame" — purely
+        // decorative shapes (the gradient glows) are positioned past the edge
+        // on purpose and clipped by .page{overflow:hidden}, so measuring them
+        // reports deliberate design as a fault.
+        //
+        // The predicate is inlined on purpose. tsx compiles a NAMED arrow
+        // function into a __name() helper call, and that helper does not exist
+        // inside the page, so a named function here dies with
+        // "ReferenceError: __name is not defined".
         const measurable = Array.from(
           document.querySelectorAll<HTMLElement>("body *"),
-        ).filter((el) => !el.closest("svg"));
+        ).filter(
+          (el) =>
+            !el.closest("svg") &&
+            (el.tagName === "IMG" ||
+              Array.from(el.childNodes).some(
+                (n) => n.nodeType === 3 && (n.textContent ?? "").trim() !== "",
+              )),
+        );
 
         for (const el of measurable) {
           if (el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflow !== "visible") {
@@ -114,6 +131,34 @@ export async function renderTopic(
             out.push(`outside the frame: ${el.className || el.tagName}`);
           }
         }
+        // No two content boxes may overlap. The cast is excluded on purpose —
+        // the people stand in front of the cards by design, which is what gives
+        // the picture depth. Everything else touching is a layout fault, and it
+        // is the fault class that is easiest to introduce by changing one
+        // headline from two lines to three.
+        const boxes = Array.from(
+          document.querySelectorAll<HTMLElement>(".card, .map, .pill, .colcard"),
+        );
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i].getBoundingClientRect();
+            const b = boxes[j].getBoundingClientRect();
+            if (a.right > b.left + 1 && b.right > a.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1) {
+              out.push(`boxes overlap: ${boxes[i].className} and ${boxes[j].className}`);
+            }
+          }
+        }
+
+        // The header may run to three lines. Content must start below it.
+        const head = document.querySelector(".head");
+        if (head) {
+          const hb = head.getBoundingClientRect().bottom;
+          for (const el of boxes) {
+            const r = el.getBoundingClientRect();
+            if (r.top < hb + 1 && r.bottom > hb) out.push(`${el.className} runs into the headline`);
+          }
+        }
+
         return out;
       },
       { w: WIDTH, h: HEIGHT },
