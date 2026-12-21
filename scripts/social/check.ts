@@ -1,0 +1,114 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import {
+  CAPTION_MAX,
+  HASHTAG_RANGE,
+  buildCaption,
+  type Platform,
+} from "../../src/lib/social-caption";
+import {
+  LINE_WITHOUT_PRODUCT_PAGE,
+  VALID_CTA_ROUTES,
+  socialTopicSchema,
+  type SocialTopic,
+} from "../../src/lib/social-schema";
+
+const PLATFORMS: Platform[] = ["linkedin", "facebook", "instagram"];
+
+/**
+ * Validate the whole bank. Returns human-readable problems; empty means sound.
+ *
+ * Runs before anything renders, for the same reason the blog job checks its
+ * queue first: catching a topic that points at a page which no longer exists is
+ * cheaper than discovering it after the fact.
+ */
+export function checkBank(
+  bank: unknown[],
+  opts: { templateDir: string; scriptDir: string },
+): string[] {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+
+  bank.forEach((raw, i) => {
+    const parsed = socialTopicSchema.safeParse(raw);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        problems.push(`entry ${i}: ${issue.path.join(".")} — ${issue.message}`);
+      }
+      return;
+    }
+    const t: SocialTopic = parsed.data;
+    const at = `${t.id}`;
+
+    if (seen.has(t.id)) problems.push(`${at}: duplicate id`);
+    seen.add(t.id);
+
+    if (!VALID_CTA_ROUTES.includes(t.caption.link as (typeof VALID_CTA_ROUTES)[number])) {
+      problems.push(`${at}: ${t.caption.link} is not a route on ozzo.co.in`);
+    }
+
+    if ((LINE_WITHOUT_PRODUCT_PAGE as readonly string[]).includes(t.line)) {
+      if (t.caption.link !== "/plans" && t.caption.link !== "/contact") {
+        problems.push(
+          `${at}: ${t.line} has no product page, so the link must be /plans or /contact`,
+        );
+      }
+    }
+
+    if (!existsSync(join(opts.templateDir, `${t.template}.html`))) {
+      problems.push(`${at}: template file ${t.template}.html is missing`);
+    }
+
+    if (!existsSync(join(opts.scriptDir, t.sourceScript))) {
+      problems.push(`${at}: sourceScript ${t.sourceScript} is not a script folder`);
+    }
+
+    // Every asserted number must correspond to something the data actually has,
+    // so a headline can never claim a figure the picture never drew.
+    for (const key of Object.keys(t.expect)) {
+      if (!(key in t.data)) {
+        problems.push(`${at}: expect.${key} has no matching key in data`);
+      }
+    }
+
+    for (const p of PLATFORMS) {
+      const tags = t.hashtags[p].length;
+      const { min, max } = HASHTAG_RANGE[p];
+      if (tags < min || tags > max) {
+        problems.push(`${at}: ${tags} ${p} hashtags, wanted ${min}-${max}`);
+      }
+      const caption = buildCaption(t, p);
+      if (caption.length > CAPTION_MAX[p]) {
+        problems.push(
+          `${at}: ${p} caption is too long — ${caption.length} of ${CAPTION_MAX[p]}`,
+        );
+      }
+    }
+
+    if (!/[.!?]$/.test(t.caption.lead.trim())) {
+      problems.push(
+        `${at}: caption lead must be a complete sentence — Google may use it as the result title`,
+      );
+    }
+  });
+
+  return problems;
+}
+
+/** CLI. Exits 1 on any problem so CI stops before rendering. */
+async function main() {
+  const { socialTopics } = await import("../../src/lib/social-topics");
+  const problems = checkBank(socialTopics, {
+    templateDir: join(__dirname, "templates"),
+    scriptDir: join(__dirname, "..", "..", "..", "docs", "marketing", "video"),
+  });
+
+  if (problems.length > 0) {
+    console.error(`${problems.length} problem(s) in the social topic bank:\n`);
+    for (const p of problems) console.error(`  - ${p}`);
+    process.exit(1);
+  }
+  console.log(`Social topic bank is sound: ${socialTopics.length} topics.`);
+}
+
+if (require.main === module) void main();

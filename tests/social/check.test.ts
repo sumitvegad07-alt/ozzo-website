@@ -1,0 +1,105 @@
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { checkBank } from "../../scripts/social/check";
+import type { SocialTopic } from "../../src/lib/social-schema";
+
+let templateDir: string;
+let scriptDir: string;
+
+beforeAll(() => {
+  const root = mkdtempSync(join(tmpdir(), "social-check-"));
+  templateDir = join(root, "templates");
+  scriptDir = join(root, "video");
+  mkdirSync(templateDir);
+  mkdirSync(join(scriptDir, "C6-plan-a-beat"), { recursive: true });
+  writeFileSync(join(templateDir, "live-beat.html"), "<html></html>");
+});
+
+function base(): SocialTopic {
+  return {
+    id: "sfa-beat-coverage",
+    line: "SFA",
+    template: "live-beat",
+    sourceScript: "C6-plan-a-beat",
+    headline: "Nine stops planned. Four done by lunch.",
+    subhead: "Rajesh Patel, Rajkot beat",
+    data: { stops: 9, done: 4 },
+    expect: { stops: 9, done: 4 },
+    caption: {
+      lead: "A beat plan in a field sales app shows outlet coverage as it happens.",
+      body: "Rajesh had nine outlets on today's beat plan.",
+      cta: "See how beat plans work",
+      link: "/products/sfa",
+    },
+    hashtags: {
+      linkedin: ["#FieldSales", "#SFA", "#BeatPlan"],
+      facebook: ["#A", "#B", "#C", "#D", "#E"],
+      instagram: ["#A", "#B", "#C"],
+    },
+    altText: "A map of nine shop stops, four marked done.",
+  };
+}
+
+const opts = () => ({ templateDir, scriptDir });
+
+describe("checkBank", () => {
+  it("passes a sound bank", () => {
+    expect(checkBank([base()], opts())).toEqual([]);
+  });
+
+  it("catches a duplicate id", () => {
+    const problems = checkBank([base(), base()], opts());
+    expect(problems.join()).toMatch(/duplicate id/i);
+  });
+
+  it("catches a CTA route that does not exist on the site", () => {
+    const t = base();
+    t.caption.link = "/products/wfa";
+    expect(checkBank([t], opts()).join()).toMatch(/not a route/i);
+  });
+
+  it("forces WFA posts to /plans or /contact, since WFA has no product page", () => {
+    const t = base();
+    t.line = "WFA";
+    t.caption.link = "/products/sfa";
+    expect(checkBank([t], opts()).join()).toMatch(/WFA/);
+  });
+
+  it("catches a missing template file", () => {
+    const t = base();
+    t.template = "day-report";
+    expect(checkBank([t], opts()).join()).toMatch(/template file/i);
+  });
+
+  it("catches a sourceScript folder that is not there", () => {
+    const t = base();
+    t.sourceScript = "C99-does-not-exist";
+    expect(checkBank([t], opts()).join()).toMatch(/sourceScript/i);
+  });
+
+  it("catches too few facebook hashtags", () => {
+    const t = base();
+    t.hashtags.facebook = ["#A", "#B"];
+    expect(checkBank([t], opts()).join()).toMatch(/facebook hashtags/i);
+  });
+
+  it("catches an expect key that the data does not mention", () => {
+    const t = base();
+    t.expect = { stops: 9, invented: 42 };
+    expect(checkBank([t], opts()).join()).toMatch(/invented/);
+  });
+
+  it("catches a caption longer than the platform ceiling", () => {
+    const t = base();
+    t.caption.body = "x".repeat(3000);
+    expect(checkBank([t], opts()).join()).toMatch(/too long/i);
+  });
+
+  it("catches a lead that does not end as a sentence", () => {
+    const t = base();
+    t.caption.lead = "A beat plan in a field sales app";
+    expect(checkBank([t], opts()).join()).toMatch(/lead/i);
+  });
+});
