@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
+<body>
+  <div class="page">
+    <div class="question" id="q"></div>
+    <div class="headline answer">{{headline}}</div>
+    <div class="subhead">{{subhead}}</div>
+    <div class="body"><div class="phone" id="surface"></div></div>
+  </div>
+  <!--STRIP-->
+  <script type="application/json" id="data">{{dataJson}}</script>
+  <script>
+    const d = JSON.parse(document.getElementById("data").textContent);
+    document.getElementById("q").textContent = `“${d.question}”`;
+    document.getElementById("surface").innerHTML = d.answerPoints
+      .map((p) => `<div class="point">${p}</div>`)
+      .join("");
+
+    // Counted key is named *Count so it never collides with the array in `data`
+    // that it was counted from.
+    window.__counts = {
+      answerPointsCount: document.querySelectorAll("#surface .point").length,
+    };
+  </script>
+</body>
+</html>

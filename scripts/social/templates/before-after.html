@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
+<body>
+  <div class="page">
+    <div class="headline">{{headline}}</div>
+    <div class="subhead">{{subhead}}</div>
+    <div class="body two-col">
+      <section class="col"><h3 class="col-h" id="bt"></h3><ul id="before"></ul></section>
+      <section class="col"><h3 class="col-h" id="at"></h3><ul id="after"></ul></section>
+    </div>
+  </div>
+  <!--STRIP-->
+  <script type="application/json" id="data">{{dataJson}}</script>
+  <script>
+    const d = JSON.parse(document.getElementById("data").textContent);
+    document.getElementById("bt").textContent = d.beforeTitle;
+    document.getElementById("at").textContent = d.afterTitle;
+    const li = (xs) => xs.map((x) => `<li>${x}</li>`).join("");
+    document.getElementById("before").innerHTML = li(d.before);
+    document.getElementById("after").innerHTML = li(d.after);
+
+    const [a, b] = Array.from(document.querySelectorAll(".col-h"));
+    window.__counts = {
+      beforePoints: document.querySelectorAll("#before li").length,
+      afterPoints: document.querySelectorAll("#after li").length,
+      // 1 when the two column headings sit on the same line, 0 when they drift.
+      // An override placed above the rule it overrode is what broke the October
+      // layout, so this is measured rather than assumed.
+      headingsAligned:
+        Math.abs(a.getBoundingClientRect().top - b.getBoundingClientRect().top) < 2 ? 1 : 0,
+    };
+  </script>
+</body>
+</html>

@@ -47,3 +47,37 @@ body{
 .phone-top{font-size:30px;font-weight:800;margin-bottom:20px}
 .phone .lines li{display:flex;justify-content:space-between;font-size:26px;padding:12px 0;list-style:none}
 .phone .total{margin-top:20px;padding-top:20px;border-top:2px solid #0B0C16;font-size:34px;font-weight:800;text-align:right}
+
+/* ---- live-beat ---- */
+.beat{display:flex;flex-direction:column;gap:18px}
+.stop{display:flex;align-items:center;gap:18px;font-size:30px;font-weight:600}
+.stop::before{content:"";width:22px;height:22px;border-radius:50%;background:#C7CBD6;flex:none}
+.stop.done::before{background:#1E57FC}
+
+/* ---- day-report ---- */
+.report{width:100%;border-collapse:collapse;font-size:28px}
+.report th{text-align:left;font-size:22px;text-transform:uppercase;letter-spacing:.06em;color:#5A6072;padding-bottom:16px}
+.report td{padding:14px 0;border-top:1px solid #E4E2DA;font-weight:600}
+.report td:not(:first-child),.report th:not(:first-child){text-align:right}
+
+/* ---- before-after ---- */
+.two-col{
+  display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;
+  /* display:grid replaces .body's flex centring, so the grid must centre its
+     own rows or the page bottoms out as dead cream. */
+  align-content:center;
+}
+.col{display:flex;flex-direction:column;min-width:0}
+.col-h{font-size:28px;font-weight:800;margin-bottom:22px}
+.col li{font-size:26px;line-height:1.45;margin-bottom:14px;list-style:none}
+
+/* ---- question-card ---- */
+.question{font-size:38px;font-weight:700;color:#7935E8;margin-bottom:24px}
+.answer{font-size:58px}
+.phone .point{font-size:28px;line-height:1.4;padding:14px 0}
+.phone .point + .point{border-top:1px solid #E4E2DA}
+
+/* ---- switch-on ---- */
+.toggles li{display:flex;align-items:center;justify-content:space-between;font-size:30px;font-weight:600;padding:20px 0;border-top:1px solid #E4E2DA;list-style:none}
+.toggles li.on{color:#0B0C16}
+.toggles li:not(.on){color:#9AA0AE}

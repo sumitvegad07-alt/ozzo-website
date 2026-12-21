@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
+<body>
+  <div class="page">
+    <div class="headline">{{headline}}</div>
+    <div class="subhead">{{subhead}}</div>
+    <div class="body">
+      <div class="beat" id="beat"></div>
+      <figure class="rep">
+        <svg viewBox="0 0 96 96" class="face" aria-hidden="true">
+          <circle cx="48" cy="34" r="17" fill="#A4AAbd" />
+          <path d="M14 92a34 34 0 0 1 68 0z" fill="#A4AAbd" />
+        </svg>
+        <figcaption id="rep"></figcaption>
+      </figure>
+    </div>
+  </div>
+  <!--STRIP-->
+  <script type="application/json" id="data">{{dataJson}}</script>
+  <script>
+    const d = JSON.parse(document.getElementById("data").textContent);
+    document.getElementById("rep").textContent = d.repName;
+
+    // stopNames drives the picture; `done` marks how many are complete.
+    document.getElementById("beat").innerHTML = d.stopNames
+      .map((name, i) => `<div class="stop${i < d.done ? " done" : ""}">${name}</div>`)
+      .join("");
+
+    window.__counts = {
+      stops: document.querySelectorAll("#beat .stop").length,
+      done: document.querySelectorAll("#beat .stop.done").length,
+    };
+  </script>
+</body>
+</html>

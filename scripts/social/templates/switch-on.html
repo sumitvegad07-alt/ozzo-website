@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
+<body>
+  <div class="page">
+    <div class="headline">{{headline}}</div>
+    <div class="subhead">{{subhead}}</div>
+    <div class="body"><ul class="toggles" id="toggles"></ul></div>
+  </div>
+  <!--STRIP-->
+  <script type="application/json" id="data">{{dataJson}}</script>
+  <script>
+    const d = JSON.parse(document.getElementById("data").textContent);
+    document.getElementById("toggles").innerHTML = d.features
+      .map(
+        (f) =>
+          `<li class="${f.on ? "on" : "off"}"><span>${f.name}</span><span>${f.on ? "On" : "Off"}</span></li>`,
+      )
+      .join("");
+
+    window.__counts = {
+      featureCount: document.querySelectorAll("#toggles li").length,
+      on: document.querySelectorAll("#toggles li.on").length,
+    };
+  </script>
+</body>
+</html>

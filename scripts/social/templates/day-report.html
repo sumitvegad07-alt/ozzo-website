@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8" /><link rel="stylesheet" href="_base.css" /></head>
+<body>
+  <div class="page">
+    <div class="headline">{{headline}}</div>
+    <div class="subhead">{{subhead}}</div>
+    <div class="body">
+      <table class="report" id="report">
+        <thead><tr><th>Salesman</th><th>Visits</th><th>Orders</th><th>Collected</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+  <!--STRIP-->
+  <script type="application/json" id="data">{{dataJson}}</script>
+  <script>
+    const d = JSON.parse(document.getElementById("data").textContent);
+    document.getElementById("rows").innerHTML = d.rows
+      .map(
+        (r) =>
+          `<tr><td>${r.name}</td><td>${r.visits}</td><td>${r.orders}</td><td>₹${r.collected}</td></tr>`,
+      )
+      .join("");
+
+    const rows = Array.from(document.querySelectorAll("#report tbody tr"));
+    const num = (tr, i) => Number(tr.children[i].textContent.replace(/[^0-9.]/g, ""));
+    window.__counts = {
+      reps: rows.length,
+      visits: rows.reduce((s, tr) => s + num(tr, 1), 0),
+      orders: rows.reduce((s, tr) => s + num(tr, 2), 0),
+      collected: rows.reduce((s, tr) => s + num(tr, 3), 0),
+    };
+  </script>
+</body>
+</html>
