@@ -11,8 +11,15 @@
  * enforced in code, the source is named beside it.
  */
 
-/** Free trial length. Enforced by migration 20260901120000 (interval '10 days'). */
-export const TRIAL_DAYS = 10;
+/**
+ * Free trial length. Enforced by the signup trigger `handle_new_user`, last
+ * changed by wacrm-web migration 20261222140000 (interval '7 days').
+ *
+ * This number is QUOTED IN THE PUBLISHED TERMS. If the trigger and this
+ * constant ever disagree, the Terms page is making a promise the software does
+ * not keep, so the two move together or not at all.
+ */
+export const TRIAL_DAYS = 7;
 
 /** Days after expiry before access stops. Founder's decision, 27 Sep 2026. */
 export const GRACE_DAYS = 7;
