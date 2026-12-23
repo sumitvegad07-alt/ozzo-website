@@ -1,0 +1,150 @@
+name: Daily social post
+
+# Draws three OZZO posts, uploads the pictures to the private social-posts
+# bucket, and queues them for approval at partner.ozzo.co.in/social.
+#
+# IT PUBLISHES NOTHING. Approving a post on that page only records the
+# decision; Facebook and LinkedIn are not connected until Phase 3.
+#
+# Unlike weekly-blog.yml, this schedule is ON. That job calls the paid
+# Anthropic API, which is why its cron is commented out. This one calls no paid
+# API at all: the captions come from the curated bank in src/lib/social-topics.ts
+# and the pictures are drawn by Chromium here on the runner. The only cost is
+# Actions minutes — free to 2,000 a month on a private repo, and this uses
+# about 90 (three renders a day, roughly three minutes a run).
+#
+# BEFORE THE FIRST RUN, two repository secrets must exist
+# (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_URL                 https://ltigfpywdbfilsagtpyd.supabase.co
+#   SUPABASE_SERVICE_ROLE_KEY    the service_role key from the Supabase dashboard
+# and 20261224120000_social_automation.sql must have been run on the database.
+# Without the tables the job fails on its first query and opens an issue.
+#
+# ONE THING TO KNOW ABOUT GITHUB'S SCHEDULER: it switches a cron off after 60
+# days with no activity in the REPOSITORY. The job's own daily runs do not
+# count as activity — only pushes and similar do. So if nothing is pushed to
+# ozzo-website for two months the posts stop silently, with no failure and no
+# issue. If that happens, re-enable it from the Actions tab; any push restarts
+# the clock.
+
+on:
+  schedule:
+    # 02:30 UTC = 08:00 IST. Chosen so the post is waiting when he opens his
+    # phone, rather than being written while he is reviewing it. GitHub's
+    # scheduler runs a cron late under load; the job is idempotent, so a late
+    # or repeated run is harmless.
+    - cron: "30 2 * * *"
+
+  # So he can draw a post from the Actions tab instead of waiting for tomorrow.
+  # He cannot use a terminal, so a button on a web page is the only way in.
+  workflow_dispatch:
+
+# Least privilege. Nothing here commits: the pictures go to Supabase Storage,
+# not into the repo. Issues are the only way a 2am failure reaches him.
+permissions:
+  contents: read
+  issues: write
+
+# If a run is somehow still going when the next fires, let it finish rather
+# than racing it — two jobs would read the same empty day and collide on the
+# unique index.
+concurrency:
+  group: daily-social
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+
+      # Chromium only. The renderer uses no other engine, and pulling all three
+      # browsers would triple a download that runs every single morning.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Catches a topic pointing at a page that no longer exists, a missing
+      # glyph or a caption over its platform limit, before anything is drawn.
+      # It prints NOT CHECKED for sourceScript provenance here: those video
+      # scripts live outside this repo and are not on the runner.
+      - name: Check the topic bank
+        run: npm run social:check
+
+      - name: Draw today's post
+        id: draw
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set +e
+          npm run social:daily
+          code=$?
+          set -e
+          # 2 means the topic bank is spent: a message, not a fault. Any other
+          # non-zero is a real break and must stay red.
+          if [ "$code" -eq 2 ]; then
+            echo "bank_spent=true" >> "$GITHUB_OUTPUT"
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+
+      - name: Ask for more topics
+        if: steps.draw.outputs.bank_spent == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Social topic queue is empty";
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: "open",
+            });
+            // Don't pile up a new issue every morning.
+            if (open.some((i) => i.title === title)) return;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body:
+                "Every topic in `src/lib/social-topics.ts` has been posted or skipped, " +
+                "so today's post was skipped.\n\n" +
+                "Add topics to that file to start the daily post again. Each one needs " +
+                "an id, a product line, a template, a headline, the data the picture " +
+                "draws, the captions and the hashtags.\n\n" +
+                "Nothing is broken — the job stops rather than repeating a post.",
+            });
+
+      - name: Say it broke
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const day = new Date().toISOString().slice(0, 10);
+            const title = `Daily social post failed — ${day}`;
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: "open",
+            });
+            if (open.some((i) => i.title === title)) return;
+            const run =
+              `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}` +
+              `/actions/runs/${context.runId}`;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body:
+                "The 08:00 IST job did not finish, so there is no post to approve today.\n\n" +
+                "Most likely one of:\n" +
+                "- a renderer assertion — the picture contradicted its own headline, " +
+                "or something overflowed the frame\n" +
+                "- the two Supabase secrets are missing or wrong\n" +
+                "- the social_posts table has not been created yet\n\n" +
+                `Log: ${run}`,
+            });
