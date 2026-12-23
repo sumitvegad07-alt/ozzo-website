@@ -62,7 +62,15 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # 24, to match the machine package-lock.json was generated on.
+          # NOT a free choice. Run #1 died on `npm ci` under Node 20 / npm
+          # 10.8.2: tsx wants esbuild ~0.25 while vitest 4's bundled Vite
+          # peer-requires ^0.27 || ^0.28, and npm 10 and npm 11 settle that
+          # conflict differently. A lock file written by npm 11 is not one
+          # npm 10 will accept, and `npm ci` refuses to guess — correctly.
+          # @supabase/supabase-js also declares engines node >=22, which 20
+          # did not meet; that was a warning, this was the failure.
+          node-version: "24"
           cache: npm
 
       - run: npm ci
