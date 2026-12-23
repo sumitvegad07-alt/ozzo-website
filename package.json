@@ -20,7 +20,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "social:check": "tsx scripts/social/check.ts",
-    "social:sheet": "tsx scripts/social/contact-sheet.ts"
+    "social:sheet": "tsx scripts/social/contact-sheet.ts",
+    "social:daily": "tsx scripts/social/daily.ts",
+    "social:daily:dry": "tsx scripts/social/daily.ts --dry-run"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.107.0",
