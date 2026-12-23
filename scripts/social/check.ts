@@ -24,7 +24,7 @@ const PLATFORMS: Platform[] = ["linkedin", "facebook", "instagram"];
  */
 export function checkBank(
   bank: unknown[],
-  opts: { templateDir: string; scriptDir: string },
+  opts: { templateDir: string; scriptDir?: string },
 ): string[] {
   const problems: string[] = [];
   const seen = new Set<string>();
@@ -95,7 +95,12 @@ export function checkBank(
       problems.push(`${at}: template file ${t.template}.html is missing`);
     }
 
-    if (!existsSync(join(opts.scriptDir, t.sourceScript))) {
+    // Only when a scriptDir was given. The video scripts live OUTSIDE this
+    // repo (C:\Wacrm\docs\marketing\video) and nothing in it tracks them, so
+    // in GitHub Actions the folder does not exist. Checking anyway would fail
+    // every topic in the bank and the daily job would never run. The CLI
+    // decides, and says out loud when it has skipped this.
+    if (opts.scriptDir && !existsSync(join(opts.scriptDir, t.sourceScript))) {
       problems.push(`${at}: sourceScript ${t.sourceScript} is not a script folder`);
     }
 
@@ -134,9 +139,23 @@ export function checkBank(
 /** CLI. Exits 1 on any problem so CI stops before rendering. */
 async function main() {
   const { socialTopics } = await import("../../src/lib/social-topics");
+
+  // Outside this repo, and tracked by nothing in it. Present on the founder's
+  // machine, absent in CI. Announced rather than silently skipped: a check
+  // that quietly stops running is worse than one that was never written.
+  const scriptDir = join(__dirname, "..", "..", "..", "docs", "marketing", "video");
+  const haveScripts = existsSync(scriptDir);
+  if (!haveScripts) {
+    console.error(
+      `NOT CHECKED: sourceScript provenance — ${scriptDir} is not present ` +
+        `(the video scripts live outside this repo), so topic provenance was ` +
+        `not verified. Everything else was.`,
+    );
+  }
+
   const problems = checkBank(socialTopics, {
     templateDir: join(__dirname, "templates"),
-    scriptDir: join(__dirname, "..", "..", "..", "docs", "marketing", "video"),
+    ...(haveScripts ? { scriptDir } : {}),
   });
 
   if (problems.length > 0) {

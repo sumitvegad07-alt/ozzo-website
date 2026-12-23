@@ -54,6 +54,36 @@ describe("checkBank", () => {
     expect(checkBank([base()], opts())).toEqual([]);
   });
 
+  it("still reports a sourceScript folder that is missing", () => {
+    const t = base();
+    t.sourceScript = "Z9-no-such-script";
+
+    expect(checkBank([t], opts()).join()).toMatch(/sourceScript/i);
+  });
+
+  it("skips the sourceScript check entirely when no scriptDir is given", () => {
+    // The scripts live in C:\Wacrm\docs\marketing\video, OUTSIDE this repo
+    // and tracked by nothing in it. In GitHub Actions that folder does not
+    // exist, so passing it would fail all 34 topics and the daily job would
+    // never run. Omitting it is how CI says "cannot verify provenance here".
+    const t = base();
+    t.sourceScript = "Z9-no-such-script";
+
+    expect(checkBank([t], { templateDir })).toEqual([]);
+  });
+
+  it("checks everything else even with no scriptDir", () => {
+    // The skip must be narrow. A missing template is still a problem when the
+    // scripts folder is absent, or CI would wave through a broken bank.
+    // A VALID template name whose .html is not on disk. An invalid NAME is
+    // caught earlier by the schema, which is a different branch — the one
+    // being pinned here is the missing-file check.
+    const t = base();
+    t.template = "day-report";
+
+    expect(checkBank([t], { templateDir }).join()).toMatch(/template file/i);
+  });
+
   it("catches a duplicate id", () => {
     const problems = checkBank([base(), base()], opts());
     expect(problems.join()).toMatch(/duplicate id/i);
