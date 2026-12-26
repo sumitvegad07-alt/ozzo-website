@@ -21,6 +21,9 @@
  */
 export const TRIAL_DAYS = 7;
 
+/** The one sentence every marketing page uses for the trial. Matches Terms section 4. */
+export const TRIAL_NOTE = `${TRIAL_DAYS}-day free trial. No payment details needed.`;
+
 /** Days after expiry before access stops. Founder's decision, 27 Sep 2026. */
 export const GRACE_DAYS = 7;
 

@@ -9,6 +9,7 @@ import {
   blogPostingSchema,
 } from "@/lib/seo";
 import { getPost, getAllPosts, formatBlogDate, type BlogBlock } from "@/lib/blog";
+import { LeadSection } from "@/components/lead-section";
 import imageSizes from "@/content/blog-image-sizes.json";
 
 type Params = { slug: string };
@@ -260,7 +261,8 @@ export default async function BlogPostPage({
             })()}
           </div>
 
-          {/* In-article CTA */}
+          {/* In-article CTA. Posts with a leadForm get the form instead, below. */}
+          {!post.leadForm && (
           <div className="mt-14 overflow-hidden rounded-3xl border border-primary/20 bg-primary-soft p-8 text-center">
             <h2 className="ozzo-display text-2xl text-foreground md:text-3xl">
               See it on your own field team
@@ -274,8 +276,11 @@ export default async function BlogPostPage({
               <SecondaryCTA href="/plans">Compare plans</SecondaryCTA>
             </div>
           </div>
+          )}
         </Container>
       </article>
+
+      {post.leadForm && <LeadSection {...post.leadForm} />}
 
       {/* More articles */}
       {more.length > 0 && (

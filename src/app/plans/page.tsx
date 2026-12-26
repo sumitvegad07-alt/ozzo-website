@@ -7,6 +7,7 @@ import {
   SecondaryCTA,
   Eyebrow,
 } from "@/components/ui";
+import { TrialNote } from "@/components/trial-note";
 import { Reveal } from "@/components/reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Icon } from "@/components/icon";
@@ -105,6 +106,7 @@ export default function PlansPage() {
             <PrimaryCTA href="/book-demo">Book a demo</PrimaryCTA>
             <SecondaryCTA href="#compare">Compare every module</SecondaryCTA>
           </div>
+          <TrialNote className="mt-4 text-white/75" />
           <p className="mt-5 text-sm font-medium text-white/55">
             Web dashboard + Android &amp; iPhone app · works offline · guided onboarding
           </p>
@@ -381,7 +383,7 @@ export default function PlansPage() {
                   <div className="mt-7 flex flex-wrap gap-3">
                     <PrimaryCTA href="/products/dms">What DMS does</PrimaryCTA>
                     <SecondaryCTA href="/distributor-management-software">
-                      What is a DMS?
+                      DMS features and price
                     </SecondaryCTA>
                   </div>
                 </div>

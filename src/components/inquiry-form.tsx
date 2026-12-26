@@ -10,7 +10,8 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, Loader2, ArrowRight } from "lucide-react";
-import { teamSizeOptions } from "@/lib/site";
+import { heardFromOptions, teamSizeOptions } from "@/lib/site";
+import { TRIAL_DAYS } from "@/lib/policies";
 import { inquiryChatText, waLink, type LeadFields } from "@/lib/whatsapp";
 import { trackLead, trackWhatsAppClick } from "@/lib/analytics";
 import { WhatsAppGlyph } from "./whatsapp-glyph";
@@ -25,10 +26,13 @@ const fieldBase =
 export function InquiryForm({
   compact = false,
   stack = false,
+  showTrial = true,
 }: {
   compact?: boolean;
   /** Force all fields into a single full-width column (for narrow panels). */
   stack?: boolean;
+  /** Off on DMS pages, where there is no self-serve trial. */
+  showTrial?: boolean;
 }) {
   const pathname = usePathname();
   const [status, setStatus] = useState<Status>("idle");
@@ -71,6 +75,7 @@ export function InquiryForm({
       phone: String(fd.get("phone") || ""),
       teamSize: String(fd.get("teamSize") || ""),
       message: String(fd.get("message") || ""),
+      heardFrom: String(fd.get("heardFrom") || ""),
       website: String(fd.get("website") || ""), // honeypot
       pagePath: pathname,
     };
@@ -109,6 +114,7 @@ export function InquiryForm({
         teamSize: parsed.data.teamSize,
         hasCompany: Boolean(parsed.data.company),
         hasMessage: Boolean(parsed.data.message),
+        heardFrom: parsed.data.heardFrom,
       });
     } catch (err) {
       setStatus("error");
@@ -245,6 +251,20 @@ export function InquiryForm({
             ))}
           </select>
         </Field>
+        <Field label="How did you find us? (optional)" error={errors.heardFrom}>
+          <select
+            name="heardFrom"
+            className={cn(fieldBase, "appearance-none")}
+            defaultValue=""
+          >
+            <option value="">Select…</option>
+            {heardFromOptions.map((o) => (
+              <option key={o} value={o}>
+                {o}
+              </option>
+            ))}
+          </select>
+        </Field>
       </div>
 
       <div className="mt-4">
@@ -283,6 +303,13 @@ export function InquiryForm({
           </>
         )}
       </button>
+
+      {showTrial && (
+        <p className="mt-4 text-center text-sm font-semibold text-foreground">
+          Want to try it first? Ask for your {TRIAL_DAYS}-day free trial. No
+          payment details needed.
+        </p>
+      )}
 
       <p className="mt-3 text-center text-xs text-muted-foreground">
         We&apos;ll only use your details to contact you about OZZO. No spam, ever.

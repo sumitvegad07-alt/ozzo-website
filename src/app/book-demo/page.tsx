@@ -1,5 +1,6 @@
 import { CheckCircle2, Monitor, Smartphone, WifiOff } from "lucide-react";
 import { Container, Eyebrow } from "@/components/ui";
+import { TRIAL_NOTE } from "@/lib/policies";
 import { InquiryForm } from "@/components/inquiry-form";
 import { pageMetadata, JsonLd, breadcrumbSchema } from "@/lib/seo";
 import { brand } from "@/lib/site";
@@ -13,6 +14,7 @@ export const metadata = pageMetadata({
 });
 
 const reassurances = [
+  TRIAL_NOTE,
   "A real walkthrough built around your workflow — no generic tour",
   "Straight answers on plans and setup",
   "Guided onboarding and data migration, done with you",

@@ -308,6 +308,11 @@ export default function AboutPage() {
                 </a>{" "}
                 and {contact.phoneDisplay}. {contact.hours}.
               </p>
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                Our official website is ozzo.co.in. {brand.legalName} is not
+                connected to ozzo.in or to any other company using the name
+                OZZO.
+              </p>
             </div>
           </Container>
         </section>

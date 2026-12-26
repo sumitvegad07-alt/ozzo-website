@@ -35,11 +35,12 @@ import { DMS_SEATS, dms } from "./site";
 
 export const dmsMeta = {
   /**
-   * 35 characters. The rendered <title> adds " — OZZO" (7), and
+   * 46 characters. Names the PRODUCT: "what is a DMS" belongs to the blog
+   * article and "distributor management software" to the buying page. The rendered <title> adds " — OZZO" (7), and
    * scripts/check-meta.mjs FAILS THE VERCEL BUILD past 60 rendered — so the
    * budget here is 53. Measure before changing it.
    */
-  metaTitle: "Distributor Management System (DMS)",
+  metaTitle: "OZZO DMS: Distributor & Dealer Ordering Portal",
   metaDescription:
     "Give distributors and dealers their own login. They order on their own price list, see outstanding and dispatch. ₹10,000/year per 100 logins.",
   keywords: [
@@ -324,8 +325,8 @@ export const dmsFitNotFor: string[] = [
 /** SECTION 7 — SEO / AI-search FAQs. */
 export const dmsFaqs: { q: string; a: string }[] = [
   {
-    q: "What is a Distributor Management System (DMS)?",
-    a: "A Distributor Management System is software that connects a brand to the distributors, stockists and dealers who sell its products onward. Instead of orders and balances travelling by phone, WhatsApp and spreadsheet, each trade customer gets their own login and places their own orders, sees what they owe, and records what their own shops buy from them. OZZO DMS is the distributor-facing portal of the OZZO platform, at dms.ozzo.co.in.",
+    q: "What is OZZO DMS?",
+    a: "OZZO DMS is the distributor-facing portal of the OZZO platform, at dms.ozzo.co.in. Each distributor, stockist or dealer gets their own login, places their own orders on their own price list, sees what they owe you, and records what their own shops buy from them.",
   },
   {
     q: "What does OZZO DMS cost?",

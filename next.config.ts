@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // An early link given out by the ChatGPT business agent. It never existed.
+      { source: "/demo", destination: "/book-demo", permanent: true },
+
       // Workforce Automation is no longer a separate product — it is the entry
       // tier ("WFA Starter") of Sales Force Automation. Preserve any inbound
       // links / SEO with a permanent redirect.

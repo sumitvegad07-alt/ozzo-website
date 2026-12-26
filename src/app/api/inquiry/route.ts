@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { inquirySchema } from "@/lib/inquiry";
+import { inquirySchema, messageWithSource } from "@/lib/inquiry";
 import { leadDbWarning } from "@/lib/lead-db";
 import { sendLeadAlert } from "@/lib/lead-alert";
 import { sendLeadEmail } from "@/lib/lead-email";
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     phone: data.phone,
     product_interest: null,
     team_size: data.teamSize || null,
-    message: data.message || null,
+    message: messageWithSource(data.message, data.heardFrom),
     page_path: data.pagePath || null,
     source: "website",
     user_agent: userAgent,

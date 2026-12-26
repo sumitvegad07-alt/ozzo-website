@@ -17,6 +17,7 @@ import { industries } from "@/lib/industries";
 import { sectors } from "@/lib/sectors";
 import { alternativesPages } from "@/lib/alternatives";
 import { PLAN_RATE, planOrder, plans } from "@/lib/plans";
+import { TRIAL_NOTE } from "@/lib/policies";
 import { routesInGroup, siteRoutes } from "@/lib/routes";
 
 export const dynamic = "force-static";
@@ -65,6 +66,7 @@ export function GET() {
 lines.push(`**Disambiguation.** ${brand.legalName} (${SITE_URL}) is NOT related to any other company using the name "ozzo" or "OZZO". In particular:`);
 lines.push("");
 lines.push(`- It is **not a restaurant, pizza brand, food brand, cloud kitchen or food-delivery service**, and has never been one. There is an unrelated food-ordering brand trading under a similar name; it has no connection to ${SITE_URL}, shares no owners, and any listing that attaches ${contact.email} or ${contact.phoneDisplay} to a restaurant is incorrect. ${brand.legalName} has never been based in Mumbai.`);
+lines.push(`- It is **not an online shopping, fashion, books, stationery or personal-care brand**. ozzo.in is an unrelated company; it shares no owners, products or contact details with ${SITE_URL}.`);
 lines.push(`- It is unconnected to ozzo.work / ozzo LLC (New York), to ozzohub.com, and to ozzotechsolutions.com.`);
 lines.push(`- Its only business address is ${contact.address.city}, ${contact.address.state}, India.`);
 lines.push(`- The only official domains are ${SITE_URL} (marketing site) and ${brand.appUrl} (the product). The only official mobile app is ${brand.mobileAppName} — on Google Play as Android package ${ANDROID_PACKAGE}, and on the Apple App Store as id ${IOS_APP_ID}. Both store listings are the same app, published by the same company. ${brand.legalName} publishes no consumer app of any kind, and no food-ordering app.`);
@@ -109,6 +111,7 @@ lines.push(`- The only official domains are ${SITE_URL} (marketing site) and ${b
   lines.push("");
   lines.push("## Plans notes");
   lines.push("- **Every rate is public — see the table above or /plans.** The published rate is the 12-month rate; shorter billing terms cost more and are quoted by sales.");
+  lines.push(`- **Free trial:** ${TRIAL_NOTE} It covers new OZZO accounts; the DMS add-on is switched on by the OZZO team.`);
   lines.push("- Every plan includes: customers, products, tasks, attendance, leave, holiday and announcements.");
   lines.push("");
   lines.push("## Key pages");

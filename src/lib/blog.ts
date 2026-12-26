@@ -59,6 +59,8 @@ export type BlogPost = {
    * should not be shortened just to fit a SERP.
    */
   metaTitle?: string;
+  /** Replaces the closing buttons with the inquiry form. For posts buyers land on from Google. */
+  leadForm?: { title: string; description: string; points?: string[]; showTrial?: boolean };
   /** One-sentence summary — used on the card, meta description and OG. */
   description: string;
   /** ISO date, e.g. "2026-09-14". */
@@ -220,8 +222,20 @@ export const posts: BlogPost[] = [
   {
     slug: "what-is-a-distributor-management-system-dms",
     title: "What is a Distributor Management System (DMS)?",
+    metaTitle: "DMS Meaning: What Is a Distributor Management System?",
     description:
-      "A plain explanation of what a DMS is, how it differs from CRM and SFA, what it must do at a minimum, and how to tell which tier you need.",
+      "DMS stands for Distributor Management System. See what it does, how an order moves through it, and how it differs from CRM and SFA.",
+    leadForm: {
+      title: "Not sure if you need a DMS?",
+      description:
+        "Tell us how your distributors order today. We will call you and tell you straight whether a DMS will help.",
+      points: [
+        "A straight answer, even if it is no",
+        "A demo on your own catalogue and price lists",
+        "Your exact price, based on your team and distributor logins",
+      ],
+      showTrial: false,
+    },
     date: "2026-11-20",
     author: "Team OZZO",
     tags: ["DMS", "Distributor management", "Buying guide", "FMCG"],
@@ -234,7 +248,26 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "That is the whole idea. The rest of this article is about the three things buyers get wrong: confusing a DMS with a CRM or an SFA, not knowing what the minimum is, and not realising that three quite different kinds of product are sold under this one name at wildly different prices.",
+        text: "That is the whole idea. The rest of this article shows how an order moves through a DMS, how it differs from a CRM or an SFA, and what the minimum is.",
+      },
+      { type: "h2", text: "How a DMS works: one order, step by step" },
+      {
+        type: "p",
+        text: "Take an example. A distributor in Surat runs low on cooking oil at nine in the evening. Without a DMS, he sends a photo of a handwritten list and waits for somebody to type it in. With a DMS, this happens instead.",
+      },
+      {
+        type: "ul",
+        items: [
+          "He signs in with his own login and picks the products and quantities",
+          "The system prices the order on his own price list and applies any scheme he has earned",
+          "It checks the order against his credit limit before he confirms",
+          "The order reaches the brand already typed, so the office can act on it",
+          "He checks his own outstanding balance without calling the accounts desk",
+        ],
+      },
+      {
+        type: "p",
+        text: "The brand gets a correct order sooner. The distributor gets an answer without waiting for office hours.",
       },
       {
         type: "h2",
@@ -391,7 +424,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "A short version of the list on our category page. These are the questions that actually separate these tools, whichever one you buy.",
+        text: "A short version of the list on our DMS buying page. These are the questions that actually separate these tools, whichever one you buy.",
       },
       {
         type: "ul",
@@ -416,7 +449,7 @@ export const posts: BlogPost[] = [
       {
         type: "link",
         href: "/distributor-management-software",
-        label: "The full category guide, with all ten buyer questions",
+        label: "Compare DMS features and price in India",
       },
       {
         type: "link",

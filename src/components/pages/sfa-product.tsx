@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   Check,
-  ArrowRight,
   Fingerprint,
   MapPin,
   ShoppingCart,
@@ -9,6 +8,8 @@ import {
   WifiOff,
 } from "lucide-react";
 import { Container, SectionHeading, PrimaryCTA, SecondaryCTA, Eyebrow } from "@/components/ui";
+import { TrialNote } from "@/components/trial-note";
+import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { Parallax } from "@/components/motion/parallax";
 import { IndustryTiles } from "@/components/motion/industry-tiles";
@@ -309,6 +310,7 @@ export function SfaProductPage() {
                   <PrimaryCTA href="/book-demo">Book a free demo</PrimaryCTA>
                   <SecondaryCTA href="/plans">Compare plans</SecondaryCTA>
                 </div>
+                <TrialNote className="mt-4 text-white/75" />
               </Reveal>
               <Reveal delay={320}>
                 <div className="mt-8 flex flex-wrap gap-2">
@@ -648,33 +650,11 @@ export function SfaProductPage() {
       {/* ─────────── SECTION 13 · FAQ ─────────── */}
       <FaqSection items={sfaFaqs} heading />
 
-      {/* ─────────── Final CTA ─────────── */}
-      <section className="pb-24">
-        <Container>
-          <div className="relative overflow-hidden rounded-[2rem] border border-primary/20 bg-ink p-10 text-center text-white md:p-16">
-            <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
-            <div className="pointer-events-none absolute -top-16 left-1/2 h-56 w-[600px] -translate-x-1/2 rounded-full bg-primary/30 blur-[100px]" />
-            <div className="relative">
-              <h2 className="ozzo-display mx-auto max-w-2xl text-3xl md:text-5xl">
-                Stop chasing updates. Start watching the day.
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-lg text-white/60">
-                Book a free, no-pressure demo. We&apos;ll map SFA to how your field team
-                works and show you exactly how it runs on your own data.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <PrimaryCTA href="/book-demo">Book a free demo</PrimaryCTA>
-                <Link
-                  href="/products/crm"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-white/10"
-                >
-                  Explore the CRM <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      {/* ─────────── Enquiry form ─────────── */}
+      <LeadSection
+        title="Stop chasing updates. Start watching the day."
+        description="Tell us how your field team works. We will call you and show you exactly how OZZO runs on your own data."
+      />
     </>
   );
 }

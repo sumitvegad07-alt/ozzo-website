@@ -53,6 +53,7 @@ export function trackLead(fields: {
   teamSize?: string;
   hasCompany?: boolean;
   hasMessage?: boolean;
+  heardFrom?: string;
 }): void {
   trackEvent("generate_lead", {
     currency: "INR",
@@ -63,6 +64,7 @@ export function trackLead(fields: {
     team_size: fields.teamSize || "unspecified",
     has_company: Boolean(fields.hasCompany),
     has_message: Boolean(fields.hasMessage),
+    heard_from: fields.heardFrom || "unspecified",
   });
 }
 

@@ -14,6 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Container } from "@/components/ui";
+import { TrialNote } from "@/components/trial-note";
 import { CountUp } from "@/components/count-up";
 import { brand } from "@/lib/site";
 import { productStats } from "@/lib/content";
@@ -162,6 +163,8 @@ export function HomeHero() {
                 See how the day flows
               </Link>
             </div>
+
+            <TrialNote className="mt-4 text-white/75" />
 
             {/* The entry rate, in the first screenful. Both currencies ship in
                 the HTML and CSS reveals one, the same way the plans page does —

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { teamSizeOptions } from "./site";
+import { heardFromOptions, teamSizeOptions } from "./site";
 
 /** Shared validation contract for the Book-a-demo / inquiry form. */
 export const inquirySchema = z.object({
@@ -16,12 +16,31 @@ export const inquirySchema = z.object({
     message: "Please select your team size",
   }),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
+  heardFrom: z
+    .enum(heardFromOptions as [string, ...string[]])
+    .optional()
+    .or(z.literal("")),
   pagePath: z.string().max(300).optional(),
   // Honeypot: must stay empty. Bots fill it.
   website: z.string().max(0).optional(),
 });
 
 export type InquiryInput = z.infer<typeof inquirySchema>;
+
+/**
+ * The message as saved, with the "How did you find us?" answer on its own line.
+ *
+ * It rides on `message` because the database trigger already copies that into
+ * the Partner Portal lead's notes. A column of its own would need a migration
+ * and a trigger change before anybody could see the answer.
+ */
+export function messageWithSource(
+  message?: string,
+  heardFrom?: string,
+): string | null {
+  const parts = [message, heardFrom && `Found OZZO through: ${heardFrom}`];
+  return parts.filter(Boolean).join("\n\n") || null;
+}
 
 /**
  * Validation contract for the price-calculator quote request.

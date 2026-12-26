@@ -7,6 +7,7 @@ import {
   SecondaryCTA,
   Eyebrow,
 } from "@/components/ui";
+import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { Icon } from "@/components/icon";
 import { FaqSection } from "@/components/faq-section";
@@ -196,7 +197,7 @@ export default function DmsProductPage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <PrimaryCTA href="/book-demo">Book a demo</PrimaryCTA>
-                <SecondaryCTA href="/distributor-management-software">
+                <SecondaryCTA href="/blog/what-is-a-distributor-management-system-dms">
                   What is a DMS?
                 </SecondaryCTA>
               </div>
@@ -487,8 +488,8 @@ export default function DmsProductPage() {
             {[
               {
                 href: "/distributor-management-software",
-                title: "What is a DMS?",
-                body: "The category explained plainly — what a Distributor Management System is, what it is not, and how to tell which one you need.",
+                title: "Compare DMS software",
+                body: "Features to look for, what distributor management software costs in India, and the questions to ask any vendor.",
               },
               {
                 href: "/products/sfa",
@@ -497,8 +498,8 @@ export default function DmsProductPage() {
               },
               {
                 href: "/blog/what-is-a-distributor-management-system-dms",
-                title: "On the blog",
-                body: "Why distributor orders arrive on WhatsApp, what that habit costs, and what changes when the trade orders for itself.",
+                title: "What is a DMS?",
+                body: "The plain explanation: what a Distributor Management System is, how it works, and how it differs from CRM and SFA.",
               },
             ].map((c, i) => (
               <Reveal key={c.href} delay={i * 60}>
@@ -522,23 +523,17 @@ export default function DmsProductPage() {
 
       <FaqSection items={dmsFaqs} />
 
-      {/* ─────────────── Final CTA ─────────────── */}
-      <section className="border-t border-border py-24">
-        <Container className="max-w-2xl text-center">
-          <h2 className="ozzo-display text-4xl text-foreground md:text-5xl">
-            Stop typing in other people&apos;s orders
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            We will switch DMS on against your real catalogue, price lists and
-            customers, and create the first distributor login with you on the
-            call.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <PrimaryCTA href="/book-demo">Book a demo</PrimaryCTA>
-            <SecondaryCTA href="/contact">Talk to us</SecondaryCTA>
-          </div>
-        </Container>
-      </section>
+      {/* ─────────────── Enquiry form ─────────────── */}
+      <LeadSection
+        title="Stop typing in other people's orders"
+        description="We will switch DMS on against your real catalogue, price lists and customers, and create the first distributor login with you on the call."
+        points={[
+          "A demo on your own catalogue and price lists",
+          "Your exact price, based on your team and distributor logins",
+          "A straight answer if you need stock or claims handling instead",
+        ]}
+        showTrial={false}
+      />
     </>
   );
 }

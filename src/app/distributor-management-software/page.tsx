@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, ArrowRight, HelpCircle, AlertTriangle } from "lucide-react";
+import { Check, X, ArrowRight, HelpCircle, AlertTriangle } from "lucide-react";
 import {
   Container,
   SectionHeading,
@@ -7,6 +7,7 @@ import {
   SecondaryCTA,
   Eyebrow,
 } from "@/components/ui";
+import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { FaqSection } from "@/components/faq-section";
 import {
@@ -16,11 +17,11 @@ import {
   faqSchema,
   softwareApplicationSchema,
 } from "@/lib/seo";
-import { dms } from "@/lib/site";
+import { DMS_PRICE_INR, dms } from "@/lib/site";
+import { GST_RATE_PCT, PLAN_RATE } from "@/lib/plans";
 import {
   dmsCategoryMeta,
-  dmsDefinition,
-  dmsVsWhat,
+  dmsFeatures,
   dmsSignals,
   dmsChecklist,
   dmsTiers,
@@ -38,6 +39,13 @@ export const metadata = pageMetadata({
   path: "/distributor-management-software",
   keywords: dmsCategoryMeta.keywords,
 });
+
+/** The worked price example, computed so it follows the published rates. */
+const EXAMPLE_USERS = 10;
+const exampleSfa = PLAN_RATE.INR.SFA * EXAMPLE_USERS * 12;
+const exampleNet = exampleSfa + DMS_PRICE_INR;
+const exampleGross = Math.round(exampleNet * (1 + GST_RATE_PCT / 100));
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 export default function DistributorManagementSoftwarePage() {
   return (
@@ -65,70 +73,106 @@ export default function DistributorManagementSoftwarePage() {
         <Container className="relative z-10 text-center">
           <Eyebrow center>Distributor management software</Eyebrow>
           <h1 className="ozzo-display mx-auto mt-4 max-w-4xl text-[2.5rem] leading-[1.04] text-white md:text-6xl">
-            Distributor management software,{" "}
-            <span className="ozzo-gradient-bright">explained plainly</span>
+            Distributor management software{" "}
+            <span className="ozzo-gradient-bright">for Indian brands</span>
           </h1>
-          {/* Answer-first. Each paragraph stands alone — this is the block an
-              AI engine quotes when asked what a DMS is. */}
-          <div className="mx-auto mt-6 max-w-3xl space-y-4 text-left">
-            {dmsDefinition.map((p) => (
-              <p key={p.slice(0, 32)} className="text-lg leading-relaxed text-white/75">
-                {p}
-              </p>
-            ))}
-          </div>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/75">
+            Give your distributors and dealers their own login, so they place
+            their own orders and see their own balance. This page covers the
+            features to look for, what the software costs in India, and the
+            questions to ask before you buy.
+          </p>
+          <p className="mx-auto mt-5 max-w-3xl text-base font-bold text-white">
+            OZZO DMS: {dms.priceLine}, plus {GST_RATE_PCT}% GST, as an add-on to
+            a CRM or SFA plan.
+          </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <PrimaryCTA href="/products/dms">See OZZO DMS</PrimaryCTA>
-            <SecondaryCTA href="/book-demo">Book a demo</SecondaryCTA>
+            <PrimaryCTA href="#enquire">Get a demo and price</PrimaryCTA>
+            <SecondaryCTA href="/products/dms">See OZZO DMS</SecondaryCTA>
+          </div>
+          <p className="mt-6 text-sm text-white/65">
+            New to the term?{" "}
+            <Link
+              href="/blog/what-is-a-distributor-management-system-dms"
+              className="font-semibold text-white underline"
+            >
+              Read what a DMS is
+            </Link>
+          </p>
+        </Container>
+      </section>
+
+      {/* ─────────────── Features ─────────────── */}
+      <section id="features" className="py-24">
+        <Container className="max-w-5xl">
+          <SectionHeading
+            eyebrow="Features"
+            title="What to look for, and what OZZO has"
+            description="Mark the rows that decide your purchase. If one of the last three does, OZZO is not the right buy today."
+          />
+          <div className="overflow-x-auto rounded-2xl border border-border">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border bg-card-2">
+                  <th className="p-4 font-bold text-foreground">Feature</th>
+                  <th className="hidden p-4 font-bold text-foreground md:table-cell">Why it matters</th>
+                  <th className="w-28 p-4 text-center font-bold text-foreground">OZZO DMS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {dmsFeatures.map((f) => (
+                  <tr key={f.feature} className="border-b border-border/60 last:border-0">
+                    <td className="p-4 font-semibold text-foreground">
+                      {f.feature}
+                      <span className="mt-1 block font-normal text-muted-foreground md:hidden">
+                        {f.why}
+                      </span>
+                    </td>
+                    <td className="hidden p-4 text-muted-foreground md:table-cell">{f.why}</td>
+                    <td className="p-4 text-center">
+                      {f.ozzo ? (
+                        <Check className="mx-auto h-5 w-5 text-success" role="img" aria-label="Yes" />
+                      ) : (
+                        <X className="mx-auto h-5 w-5 text-muted-foreground/60" role="img" aria-label="No" />
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </Container>
       </section>
 
-      {/* ─────────────── CRM vs SFA vs DMS ─────────────── */}
-      <section className="py-24">
-        <Container>
+      {/* ─────────────── Price ─────────────── */}
+      <section id="price" className="border-t border-border py-24">
+        <Container className="max-w-4xl">
           <SectionHeading
-            eyebrow="Three different things"
-            title="CRM, SFA and DMS are not the same purchase"
-            description="These three get used interchangeably in sales conversations, and buying the wrong one is the most common and most expensive mistake in this category. The difference is simply who logs in."
+            eyebrow="Price"
+            title="What it costs with OZZO"
+            description={`${dms.priceLine}, about ₹${dms.perLoginPerMonth} per login per month. DMS is an add-on, so you also need a CRM or SFA plan for your own team.`}
           />
-          <div className="grid gap-6 md:grid-cols-3">
-            {dmsVsWhat.map((t, i) => (
-              <Reveal key={t.term} delay={i * 70}>
-                <div className="h-full rounded-2xl border border-border bg-card p-7">
-                  <p className="ozzo-display text-3xl text-foreground">
-                    {t.term}
-                  </p>
-                  <p className="mt-4 text-xs font-bold uppercase tracking-wide text-primary">
-                    Whose world
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-foreground">
-                    {t.whose}
-                  </p>
-                  <p className="mt-4 text-xs font-bold uppercase tracking-wide text-primary">
-                    Question it answers
-                  </p>
-                  <p className="mt-1 text-sm font-semibold text-foreground">
-                    {t.answers}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                    {t.body}
-                  </p>
+          <div className="rounded-3xl border border-border bg-card p-8">
+            <h3 className="text-lg font-bold text-foreground">
+              Example: {EXAMPLE_USERS} field staff on SFA, up to 100 distributor logins
+            </h3>
+            <dl className="mt-5 space-y-3 text-sm">
+              {[
+                [`SFA for ${EXAMPLE_USERS} users, one year`, inr(exampleSfa)],
+                ["DMS add-on, one year", inr(DMS_PRICE_INR)],
+                ["Total before GST", inr(exampleNet)],
+                [`Total with ${GST_RATE_PCT}% GST`, inr(exampleGross)],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 border-b border-border/60 pb-3 last:border-0">
+                  <dt className="text-muted-foreground">{k}</dt>
+                  <dd className="font-bold text-foreground">{v}</dd>
                 </div>
-              </Reveal>
-            ))}
+              ))}
+            </dl>
+            <Link href="/plans" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+              See every plan and price <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <Reveal>
-            <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-muted-foreground">
-              Still unsure which you need? Read{" "}
-              <Link
-                href="/blog/crm-or-sfa-which-does-your-field-team-need"
-                className="font-semibold text-primary hover:underline"
-              >
-                CRM or SFA: which does your field team actually need?
-              </Link>
-            </p>
-          </Reveal>
         </Container>
       </section>
 
@@ -337,22 +381,17 @@ export default function DistributorManagementSoftwarePage() {
 
       <FaqSection items={dmsCategoryFaqs} />
 
-      {/* ─────────────── CTA ─────────────── */}
-      <section className="border-t border-border py-24">
-        <Container className="max-w-2xl text-center">
-          <h2 className="ozzo-display text-4xl text-foreground md:text-5xl">
-            Work out which tier you need
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Tell us how your trade orders today and we will tell you straight
-            whether OZZO is the right fit — or whether you want a specialist.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <PrimaryCTA href="/book-demo">Book a demo</PrimaryCTA>
-            <SecondaryCTA href="/products/dms">See OZZO DMS</SecondaryCTA>
-          </div>
-        </Container>
-      </section>
+      {/* ─────────────── Enquiry form ─────────────── */}
+      <LeadSection
+        title="Get a demo and your exact price"
+        description="Tell us how your distributors order today. We will tell you straight whether OZZO fits, or whether you need a specialist."
+        points={[
+          "A demo on your own catalogue and price lists",
+          "Your exact price, based on your team and distributor logins",
+          "A straight answer if you need stock or claims handling instead",
+        ]}
+        showTrial={false}
+      />
     </>
   );
 }

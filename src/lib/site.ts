@@ -360,6 +360,17 @@ export const teamSizeOptions = [
   "200+",
 ];
 
+/** Optional "How did you find us?" answers on the inquiry form. */
+export const heardFromOptions = [
+  "ChatGPT or another AI assistant",
+  "Google search",
+  "Friend or colleague",
+  "Facebook or Instagram",
+  "YouTube",
+  "LinkedIn",
+  "Other",
+];
+
 /**
  * Google Analytics 4 measurement id for the public marketing site.
  *

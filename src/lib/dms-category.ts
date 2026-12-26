@@ -16,14 +16,15 @@
  *
  * ───────────────── IT MUST NOT BECOME /products/dms ─────────────────
  *
- * This page answers "what is a DMS, do I need one, and how do I choose".
- * `/products/dms` sells OZZO DMS. If this page drifts into a feature list the
- * two compete for the same query and both lose — the same warning that sits at
- * the top of whatsapp-crm-page.ts, for the same reason.
+ * Three DMS pages, three jobs (split on 26 December 2026, after the article and
+ * this page opened with the same definition and competed on Google):
  *
- * The practical test when editing: a paragraph here should still be true and
- * useful if the reader ends up buying somebody else's DMS. If it is only true
- * about OZZO, it belongs on /products/dms.
+ *   /blog/what-is-a-distributor-management-system-dms  what a DMS is
+ *   /distributor-management-software (here)            buying one: features, price
+ *   /products/dms                                      OZZO DMS itself, in full
+ *
+ * So no definition of "DMS" here beyond a link to the article, and no
+ * screen-by-screen OZZO tour, which belongs on /products/dms.
  *
  * HONESTY BAR: the same as everywhere else on this site. The competitor
  * capabilities described in `dmsTiers` are category-level and true of the
@@ -32,16 +33,16 @@
  */
 
 export const dmsCategoryMeta = {
-  /** 40 chars. Budget is 53 — the title template adds " — OZZO". */
-  metaTitle: "Distributor Management Software India",
+  /** 49 chars. Budget is 53 — the title template adds " — OZZO". */
+  metaTitle: "Distributor Management Software: Price & Features",
   metaDescription:
-    "What a Distributor Management System (DMS) is, how it differs from SFA and ERP, what it should do, and how to choose one for an Indian trade network.",
+    "Compare distributor management software for India: features to look for, what it costs, and the questions to ask. OZZO DMS is ₹10,000/year for 100 logins.",
   keywords: [
     "distributor management software",
     "distributor management system",
     "DMS software",
     "DMS software India",
-    "what is distributor management system",
+    "distributor management software price",
     "distributor management software for FMCG",
     "dealer management software India",
     "distributor portal software",
@@ -51,43 +52,22 @@ export const dmsCategoryMeta = {
 };
 
 /**
- * THE DEFINITION BLOCK — the paragraph an AI engine lifts.
+ * What to look for, and whether OZZO DMS has it.
  *
- * Written to stand completely alone, because that is how it gets quoted. No
- * "as we saw above", no pronoun whose antecedent is in another section, and
- * the brand is not mentioned until after the definition is complete.
+ * The three "no" rows are deliberate: they are real reasons to buy somebody
+ * else's product, and they match `dmsLimits` in dms-page.ts.
  */
-export const dmsDefinition = [
-  "A Distributor Management System (DMS) is software that connects a brand or manufacturer to the distributors, stockists and dealers who sell its products onward. Its job is to replace the phone calls, WhatsApp messages and spreadsheets that normally carry trade orders, stock positions and outstanding balances between a company and its channel.",
-  "In practice that means each trade customer gets their own login. They place their own orders against the price list and credit limit that apply to them, see what they owe, and record what they sold onward. The brand gets that information as data at the moment it happens, instead of asking for it at month-end.",
-  "A DMS is not a CRM and not a sales-force app. A CRM manages the relationship with a customer your own team is selling to. A sales-force automation (SFA) app manages your own reps — their attendance, their beats, the orders they type at a counter. A DMS manages the people who are not your employees and not your end customers: the trade in between.",
-];
-
-/** The three terms buyers mix up, separated plainly. */
-export const dmsVsWhat: {
-  term: string;
-  whose: string;
-  answers: string;
-  body: string;
-}[] = [
-  {
-    term: "CRM",
-    whose: "Your sales team's prospects",
-    answers: "“Who might buy, and where is that deal?”",
-    body: "Leads, deals, pipelines, quotations, follow-ups. The customer does not log in — your team does, to manage the pursuit. A CRM is about winning business that has not closed yet.",
-  },
-  {
-    term: "SFA",
-    whose: "Your own field staff",
-    answers: "“What did my reps do today?”",
-    body: "Attendance, GPS, geo-tagged visits, beat routes, orders typed at the counter, collections taken in the field. Your employees log in from a phone. SFA is about the execution of your own team's day.",
-  },
-  {
-    term: "DMS",
-    whose: "Your distributors and dealers",
-    answers: "“What is my channel buying, owing and selling onward?”",
-    body: "Trade logins, self-service ordering, per-customer price lists, outstanding visible to the person who owes it, and onward dispatch. The people logging in are your customers, not your staff.",
-  },
+export const dmsFeatures: { feature: string; why: string; ozzo: boolean }[] = [
+  { feature: "A login for each distributor or dealer", why: "They order themselves, so your staff stop retyping messages.", ozzo: true },
+  { feature: "A price list per customer", why: "Each buyer sees their own rate and nobody else's.", ozzo: true },
+  { feature: "Schemes applied automatically", why: "No missed scheme, and no credit note to fix it later.", ozzo: true },
+  { feature: "Credit limit enforced on the order", why: "An order over the limit is caught before it reaches dispatch.", ozzo: true },
+  { feature: "Outstanding visible to the distributor", why: "Fewer “how much do I owe you?” calls to your accounts desk.", ozzo: true },
+  { feature: "Onward sales orders and dispatch", why: "You see what they sell to their shops as it happens.", ozzo: true },
+  { feature: "Works in a browser, nothing to install", why: "Distributors use what is easy to open.", ozzo: true },
+  { feature: "Distributor stock and auto-replenishment", why: "Needed if reorder levels drive your supply.", ozzo: false },
+  { feature: "Claims: damage, scheme, freight, rate difference", why: "Needed if claims are a daily workload for your team.", ozzo: false },
+  { feature: "Delivery tracking and proof of delivery", why: "Needed if you must follow each delivery to the shop.", ozzo: false },
 ];
 
 /**
@@ -226,18 +206,6 @@ export const dmsTiers: {
 
 /** FAQs — category questions, not product questions. */
 export const dmsCategoryFaqs: { q: string; a: string }[] = [
-  {
-    q: "What is a Distributor Management System (DMS)?",
-    a: "A Distributor Management System is software that connects a brand to the distributors, stockists and dealers who sell its products onward. Each trade customer gets their own login and places their own orders against the price list and credit limit that apply to them, sees what they owe, and records what they sold onward — so trade orders and balances stop travelling by phone, WhatsApp and spreadsheet.",
-  },
-  {
-    q: "What is the difference between a DMS and an SFA?",
-    a: "They manage different people. An SFA (sales force automation) app manages your own employees — attendance, GPS, beat routes, the orders a rep types at a counter. A DMS manages your distributors and dealers, who are not your employees: they log in themselves to order, to see their outstanding and to record what they sold onward. Most brands that need one eventually need both, because they cover the two halves of the same trade.",
-  },
-  {
-    q: "What is the difference between a DMS and a CRM?",
-    a: "A CRM is about business you have not won yet — leads, deals, pipelines and quotations, managed by your own team. A DMS is about the trade that already buys from you repeatedly. A CRM's users are your salespeople; a DMS's users are your customers.",
-  },
   {
     q: "Do I need a DMS if I already use Tally and WhatsApp?",
     a: "Not necessarily — but there are symptoms worth checking. If somebody on your payroll retypes orders that arrived as messages, if your accounts desk reads balances out over the phone, if secondary sales arrives as a monthly favour, or if Saturday orders ship on Tuesday because of a keying queue, those are costs a DMS removes. If your trade is a handful of customers who order predictably, WhatsApp is genuinely fine.",

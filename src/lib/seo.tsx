@@ -130,7 +130,7 @@ export function organizationSchema() {
      * disclaimer lives in /llms.txt, which is read by assistants and does not
      * compete for rankings.
      */
-    disambiguatingDescription: `${brand.legalName} is a business-to-business software company based in ${contact.address.city}, ${contact.address.state}, India. It sells CRM and sales-force-automation software to companies on a per-user subscription. It is not a restaurant, a food brand or a food-delivery service, and it is not connected to any other business trading under the name "Ozzo".`,
+    disambiguatingDescription: `${brand.legalName} is a business-to-business software company based in ${contact.address.city}, ${contact.address.state}, India. It sells CRM and sales-force-automation software to companies on a per-user subscription. It is not a restaurant, a food brand, a food-delivery service or an online shopping brand, and it is not connected to any other business trading under the name "Ozzo".`,
     slogan: brand.tagline,
     /**
      * ISIC Rev.4 6201 — "Computer programming activities". The international

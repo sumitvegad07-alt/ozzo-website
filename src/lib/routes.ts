@@ -82,7 +82,7 @@ const staticRoutes: SiteRoute[] = [
     priority: 0.9,
     freq: "monthly",
     group: "core",
-    label: "Distributor management software (category guide)",
+    label: "Distributor management software (features and price)",
   },
   // The one category no large Indian SFA vendor can claim — a shared WhatsApp
   // inbox and an AI knowledge-base assistant on the same customer record as

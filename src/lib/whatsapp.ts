@@ -61,6 +61,7 @@ export type LeadFields = {
   phone: string;
   teamSize?: string;
   message?: string;
+  heardFrom?: string;
   pagePath?: string;
 };
 
@@ -81,6 +82,7 @@ export function leadAlertLines(data: LeadFields): [string, string][] {
     ["Team size", data.teamSize],
     ["Page", data.pagePath],
     ["Message", data.message],
+    ["Found us through", data.heardFrom],
   ];
   return rows
     .filter((r): r is [string, string] => Boolean(r[1] && r[1].trim()))
@@ -99,7 +101,7 @@ export function inquiryChatText(data: LeadFields) {
   const lines = leadAlertLines(data)
     // The visitor knows their own name and which page they were on, and
     // repeating them back is noise in their own outbox.
-    .filter(([k]) => k !== "Page")
+    .filter(([k]) => k !== "Page" && k !== "Found us through")
     .map(([k, v]) => `${k}: ${v}`);
   return [
     `Hi OZZO, I just requested a callback on your website.`,

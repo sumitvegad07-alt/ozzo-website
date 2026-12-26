@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Check, Minus, X, ArrowRight } from "lucide-react";
 import { Container, PrimaryCTA, SecondaryCTA, Eyebrow } from "@/components/ui";
+import { TrialNote } from "@/components/trial-note";
+import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { Icon } from "@/components/icon";
 import { FaqSection } from "@/components/faq-section";
@@ -95,6 +97,7 @@ export default function WhatsappCrmPage() {
             <PrimaryCTA href="/book-demo">Book a demo</PrimaryCTA>
             <SecondaryCTA href="#what-it-does">What it does</SecondaryCTA>
           </div>
+          <TrialNote className="mt-4 text-white/75" />
         </Container>
       </section>
 
@@ -529,6 +532,11 @@ export default function WhatsappCrmPage() {
       </section>
 
       <FaqSection items={whatsappFaqs} />
+
+      <LeadSection
+        title="Put your team on one WhatsApp inbox"
+        description="Tell us how many people answer customers on WhatsApp today. We will call you and show you the shared inbox working."
+      />
 
       {/* ─────────────── Spokes ─────────────── */}
       <section className="border-t border-border bg-card-2 py-16">
