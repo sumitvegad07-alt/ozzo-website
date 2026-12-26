@@ -94,7 +94,12 @@ export default function RootLayout({
           Skip to content
         </a>
         <SiteNavbar />
-        <main id="main">{children}</main>
+        {/* `clip`, not `hidden`: <Reveal variant="right"> parks content 48px to the
+            right, which made phone pages wider than the screen. `hidden` would
+            make this a scroll container and break the sticky sections. */}
+        <main id="main" className="overflow-x-clip">
+          {children}
+        </main>
         <SiteFooter />
         <ExitIntentPopup />
         <CookieNotice />
