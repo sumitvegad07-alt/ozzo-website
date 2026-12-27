@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Container, SectionHeading, PrimaryCTA, Eyebrow } from "@/components/ui";
-import { Reveal } from "@/components/reveal";
-import { Icon } from "@/components/icon";
+import { Container, PrimaryCTA, Eyebrow } from "@/components/ui";
 import { FilmHero } from "@/components/film-hero";
 import { AiForms } from "@/components/ai-forms";
 import { ClipBand } from "@/components/clip-band";
@@ -10,8 +8,6 @@ import { Parallax } from "@/components/motion/parallax";
 import { IndustryTiles } from "@/components/motion/industry-tiles";
 import { FaqSection } from "@/components/faq-section";
 import { InquiryForm } from "@/components/inquiry-form";
-import { LiveActivityFeed } from "@/components/motion/live-activity-feed";
-import { RouteCompliance } from "@/components/motion/route-compliance";
 import {
   JsonLd,
   faqSchema,
@@ -35,12 +31,6 @@ const base = pageMetadata({
 export const metadata = {
   ...base,
   title: { absolute: "OZZO: AI sales force automation (SFA) and CRM" },
-};
-
-const PRODUCT_ICON: Record<string, string> = {
-  crm: "MessageSquare",
-  sfa: "ShoppingCart",
-  dms: "Boxes",
 };
 
 export default function HomePage() {
@@ -106,73 +96,155 @@ export default function HomePage() {
         points={["Value, quantity, product or visits", "Monthly, quarterly or yearly", "Target vs Achievement report"]}
       />
 
-      {/* ─────────────── The field ─────────────── */}
-      <section id="field" className="py-20 md:py-28">
-        <Container>
-          <Reveal>
-            <h2 className="ozzo-display max-w-3xl text-4xl text-foreground md:text-6xl">
-              See the whole field. Live.
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-            <Reveal variant="left">
-              <LiveActivityFeed />
-            </Reveal>
-            <Reveal variant="right" delay={80}>
-              <RouteCompliance />
-            </Reveal>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {["Selfie and GPS attendance", "Live location", "Visits and routes", "Works offline", "Android and iPhone"].map((c) => (
-              <span key={c} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground">
-                {c}
-              </span>
-            ))}
-          </div>
-        </Container>
-      </section>
+      {/* ─────────────── Location tracking ─────────────── */}
+      <ClipBand
+        id="field"
+        clip="live-field"
+        flip
+        title="See the whole field. Live."
+        line="Every person on one map, with their distance, visits and phone battery."
+        points={["Live location through the shift", "Battery percentage of each phone", "Selfie and GPS attendance"]}
+      />
+      <ClipBand
+        id="visits"
+        clip="visits"
+        dark
+        title={
+          <>
+            Who was visited. <span className="ozzo-gradient-bright">Who was missed.</span>
+          </>
+        }
+        line="Every shop on the route shows its result, and the reason if it was skipped."
+        points={["Visited customers, with time and place", "Skipped, with the reason", "Not visited, so nobody is forgotten"]}
+      />
+      <ClipBand
+        id="travel"
+        clip="travel"
+        flip
+        title="Every kilometre, counted."
+        line="See the way they took and how far they travelled today."
+        points={["Kilometres travelled, for each person", "The route drawn on the map", "Phone battery beside it"]}
+      />
+      <ClipBand
+        id="feedback"
+        clip="feedback"
+        dark
+        title={
+          <>
+            A photo from <span className="ozzo-gradient-bright">every shop.</span>
+          </>
+        }
+        line="The salesman rates the visit, adds a note and takes a photo before checking out."
+        points={["Excellent, good, average or poor", "Notes in their own words", "Shop photo saved with the visit"]}
+      />
+      <ClipBand
+        id="tracking-health"
+        clip="tracking-health"
+        flip
+        title="Tracking stopped? Know why."
+        line="OZZO shows whose phone needs attention, and how to fix it."
+        points={["GPS turned off", "Battery saver switched on", "How much of the shift was tracked"]}
+      />
+      <ClipBand
+        id="navigate"
+        clip="navigate"
+        dark
+        title={
+          <>
+            One tap. <span className="ozzo-gradient-bright">On the way.</span>
+          </>
+        }
+        line="Tap the map button beside a customer. Google Maps opens with the way to the shop."
+        points={["Right in the customer list", "For every customer with a saved location"]}
+      />
+
+      {/* ─────────────── Routes ─────────────── */}
+      <ClipBand
+        id="routes"
+        clip="route-plan"
+        flip
+        title="Plan the week. Done."
+        line="Give each salesman a route for each day. It repeats every week by itself."
+        points={["Weekly routes, or one date only", "Shops in the order you want", "Today's route opens on the phone"]}
+      />
+      <ClipBand
+        id="plan-actual"
+        clip="plan-actual"
+        dark
+        title={
+          <>
+            The plan. <span className="ozzo-gradient-bright">And what happened.</span>
+          </>
+        }
+        line="See the planned route and the actual one, shop by shop."
+        points={["Planned stops against completed stops", "Time of every visit", "Skipped shops, with the reason"]}
+      />
+      <ClipBand
+        id="nearest"
+        clip="nearest"
+        flip
+        title="The nearest shop comes first."
+        line="Route optimisation shows the closest customer still to visit. The salesman decides."
+        points={["Uses where the salesman is now", "Shows the distance to the shop", "Your planned order stays safe"]}
+      />
+
+      {/* ─────────────── Sales and expenses ─────────────── */}
+      <ClipBand
+        id="secondary-sales"
+        clip="secondary-sales"
+        dark
+        title={
+          <>
+            See past <span className="ozzo-gradient-bright">your distributor.</span>
+          </>
+        }
+        line="Primary sales go to the distributor. Secondary sales go to the shop. OZZO keeps both apart."
+        points={["Every order marked by itself", "Distributor, dealer and shop levels", "Targets on secondary sales too"]}
+      />
+      <ClipBand
+        id="expenses"
+        clip="expenses"
+        flip
+        title="Every expense. One place."
+        line="Travel, petrol, food, hotel. Added on the phone and approved by you."
+        points={["Travel amount worked out from the km", "Photos of the bill, start km and end km", "Approve or reject, one or many together"]}
+      />
+
+      {/* ─────────────── Shifts ─────────────── */}
       <ClipBand
         id="shifts"
         clip="shifts"
-        flip
         dark
         title="Day team. Night team. One app."
         line="Every shift keeps its own time, weekly off and holidays. Extra hours count themselves."
       />
 
       {/* ─────────────── Products and price ─────────────── */}
-      <section id="products" className="py-20 md:py-28">
-        <Container>
-          <SectionHeading
-            title="Three products. One customer record."
-            description={`${startingFrom("INR")}. Every price is on the plans page.`}
-          />
-          <div className="grid gap-6 md:grid-cols-3">
-            {productLines.map((line, i) => (
-              <Reveal key={line.slug} delay={i * 80}>
-                <Link
-                  href={`/products/${line.slug}`}
-                  className="group flex h-full flex-col rounded-3xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/[0.06]"
-                >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
-                    <Icon name={PRODUCT_ICON[line.slug] ?? "Layers"} className="h-7 w-7" />
-                  </span>
-                  <h3 className="ozzo-display mt-6 text-4xl text-foreground">{line.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{line.fullName}</p>
-                  <p className="mt-5 flex-1 text-lg font-medium leading-snug text-foreground">{line.sub}</p>
-                  <span className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
-                    Explore {line.name}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 flex justify-center">
-            <PrimaryCTA href="/plans">See plans and prices</PrimaryCTA>
-          </div>
-        </Container>
-      </section>
+      <ClipBand
+        id="products"
+        clip="products"
+        flip
+        title="Three products. One customer record."
+        line={`${startingFrom("INR")}. Every price is on the plans page.`}
+      >
+        <ul className="mt-8 space-y-3">
+          {productLines.map((line) => (
+            <li key={line.slug}>
+              <Link
+                href={`/products/${line.slug}`}
+                className="group flex items-center gap-4 rounded-2xl border border-border bg-card px-5 py-4 transition-shadow hover:shadow-lg hover:shadow-black/[0.06]"
+              >
+                <span className="ozzo-display w-16 shrink-0 text-2xl text-foreground">{line.name}</span>
+                <span className="flex-1 text-base font-medium text-muted-foreground">{line.sub}</span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8">
+          <PrimaryCTA href="/plans">See plans and prices</PrimaryCTA>
+        </div>
+      </ClipBand>
 
       {/* ─────────────── Industries ─────────────── */}
       <section className="border-t border-border bg-card-2 py-16 md:py-20">

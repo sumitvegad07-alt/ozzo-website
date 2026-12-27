@@ -26,7 +26,19 @@ export type ClipId =
   | "payment-voice"
   | "smart-selling"
   | "targets"
-  | "shifts";
+  | "shifts"
+  | "live-field"
+  | "visits"
+  | "travel"
+  | "feedback"
+  | "tracking-health"
+  | "navigate"
+  | "route-plan"
+  | "plan-actual"
+  | "nearest"
+  | "secondary-sales"
+  | "expenses"
+  | "products";
 
 /** Read out by screen readers. */
 export const CLIP_ALT: Record<ClipId, string> = {
@@ -41,6 +53,18 @@ export const CLIP_ALT: Record<ClipId, string> = {
   "smart-selling": "The order screen shows what a shop usually buys and what is due, and the usual quantity is added in one tap",
   targets: "A target ring fills to 100 percent while the salesman's targets move up on the phone",
   shifts: "Day, evening and night shifts take turns, each with its own times and extra hours",
+  "live-field": "Four people move on a live map while the phone shows each one's battery, distance and visits",
+  visits: "Shops on a route turn to visited, skipped or not visited, and the counts add up",
+  travel: "A route draws itself on the map while the distance and the phone battery update",
+  feedback: "A salesman picks a rating, adds a note and a shop photo, and the visit is saved",
+  "tracking-health": "A phone with GPS turned off is flagged, and returns to healthy once it is fixed",
+  navigate: "One tap on the map button beside a customer draws the way to the shop",
+  "route-plan": "A route is set for each weekday and the whole month fills in",
+  "plan-actual": "Planned stops on the left join the order they were really visited in, with one skipped",
+  nearest: "The app points to the nearest shop still to visit, one after another",
+  "secondary-sales": "Orders sort themselves into primary sales to the distributor and secondary sales to the shop",
+  expenses: "Start and end kilometres work out the travel amount while other expenses are approved",
+  products: "SFA, CRM and DMS take turns, each with its own screen on the phone",
 };
 
 export type AiForm = {

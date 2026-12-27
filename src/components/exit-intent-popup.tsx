@@ -37,7 +37,9 @@ const VALUE_PROPS = [
  *
  * Triggers (whichever fires first, after a short arming delay):
  *   - desktop: the cursor leaves through the top of the viewport
- *   - any device: 60% scroll depth, or a 35s dwell fallback
+ *   - any device: 60% scroll depth
+ *   - any page but the home page: 35 seconds on the page. The home film is 34
+ *     seconds long, so there the timer would cover it just as it ends.
  *
  * It never reappears in the same tab session once shown or dismissed.
  */
@@ -99,7 +101,7 @@ export function ExitIntentPopup() {
       if (total > 0 && scrolled / total >= 0.6) trigger();
     }
 
-    const dwellTimer = window.setTimeout(trigger, 35000);
+    const dwellTimer = pathname === "/" ? 0 : window.setTimeout(trigger, 35000);
     document.addEventListener("mouseout", onMouseOut);
     window.addEventListener("scroll", onScroll, { passive: true });
 
