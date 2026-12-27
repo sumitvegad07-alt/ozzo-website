@@ -525,7 +525,11 @@ export default function PrivacyPolicyPage() {
       <h3>21. Artificial intelligence features</h3>
       <p>
         Certain features, where enabled by the Organisation, use artificial intelligence to assist
-        with tasks such as answering product questions or summarising information.{" "}
+        with tasks such as answering product questions, summarising information, or filling a form
+        from a photograph or a voice recording. When a User chooses to fill a form this way, that
+        photograph or recording is sent over the internet to our artificial-intelligence service
+        providers, who read it and return the text for the form. The User checks the form before
+        anything is saved.{" "}
         <strong>Customer data is not used to train artificial-intelligence models</strong>, whether
         ours or anyone else&rsquo;s. No decision producing a legal or similarly significant effect
         on an individual is taken by automated means without human involvement.

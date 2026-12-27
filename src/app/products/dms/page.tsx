@@ -175,12 +175,11 @@ export default function DmsProductPage() {
         <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
         <div className="animate-drift-a pointer-events-none absolute -left-20 -top-24 h-[460px] w-[460px] rounded-full bg-[#0ea5e9]/25 blur-[140px]" />
         <div className="animate-drift-b pointer-events-none absolute right-0 -top-16 h-[500px] w-[500px] rounded-full bg-[#2563eb]/30 blur-[150px]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
         <Container className="relative z-10">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="min-w-0">
               <Eyebrow>Distributor Management System</Eyebrow>
-              <h1 className="ozzo-display mt-4 max-w-2xl text-[2.5rem] leading-[1.04] text-white md:text-6xl">
+              <h1 className="ozzo-display mt-4 max-w-2xl text-5xl text-white md:text-7xl">
                 Let your trade{" "}
                 <span className="ozzo-gradient-bright">order for itself</span>
               </h1>

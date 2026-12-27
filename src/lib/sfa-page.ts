@@ -3,19 +3,23 @@
  *
  * ONE product only. Field-force tracking (formerly "WFA / Workforce
  * Automation") is presented as the entry TIER of SFA — never a separate
- * product. Every capability is grounded in OZZO_FEATURE_MASTER_CATALOG.md
- * (WORKFORCE + SFA sections). Nothing excluded is claimed:
- *   - No route "execution/scheduling loop" or animated playback (planning &
- *     assignment only), no geofencing, no push notifications, no van sales,
- *     no ERP/Tally sync, no secondary-sales as a distinct module.
+ * product. Nothing unbuilt is claimed: no incentives or payouts, no overtime
+ * pay, no van sales, no ERP/Tally sync. AI entry, Smart Selling, targets and
+ * shifts live in ai-features.ts.
  */
 
+import { newSfaFaqs } from "./ai-features";
+
 export const sfaMeta = {
-  metaTitle: "Sales Force Automation — orders & tracking",
+  metaTitle: "AI Sales Force Automation (SFA) software",
   metaDescription:
-    "Selfie and GPS attendance, live location and geo-tagged visits — then offline orders, field payment collection, and outstanding kept automatically.",
+    "Book orders by voice or photo, get smart order suggestions, set targets and shifts, and see your field team live. SFA software at ₹300 per user per month.",
   keywords: [
     "sales force automation software",
+    "AI sales force automation",
+    "voice order booking app",
+    "target vs achievement app",
+    "multiple shift attendance app",
     "field force tracking app",
     "field sales app India",
     "GPS attendance app",
@@ -26,51 +30,6 @@ export const sfaMeta = {
     "field team monitoring",
   ],
 };
-
-/** SECTION 2 — Daily life of a sales rep (6-step timeline). */
-export const sfaRepDay: {
-  time: string;
-  title: string;
-  body: string;
-  icon: string;
-}[] = [
-  {
-    time: "07:40",
-    title: "Attendance",
-    body: "The rep punches in from the app with a selfie and GPS (and the odometer, if you require it). The day is on the clock — and on record — from the first minute.",
-    icon: "Fingerprint",
-  },
-  {
-    time: "09:15",
-    title: "Route",
-    body: "One tap opens today's beat. The rep works down the planned list of outlets, and the app knows which are covered and which are still to go.",
-    icon: "Route",
-  },
-  {
-    time: "10:30",
-    title: "Visit",
-    body: "Check in at the shop — GPS-stamped — so a visit on the record is one the phone was actually standing in, not a message that says “reached”.",
-    icon: "MapPin",
-  },
-  {
-    time: "11:00",
-    title: "Order",
-    body: "Build the order at the counter from your catalogue and discounts, even with no signal. It queues and syncs itself, then runs through dispatch.",
-    icon: "ShoppingCart",
-  },
-  {
-    time: "12:00",
-    title: "Collection",
-    body: "Record the payment on the spot, with proof. The customer's outstanding drops immediately and the credit limit is there before the next order.",
-    icon: "IndianRupee",
-  },
-  {
-    time: "19:00",
-    title: "End day",
-    body: "Attendance, visits, orders and collections have rolled into the Daily Sales Report all day. No memory-based WhatsApp round-up at night.",
-    icon: "PieChart",
-  },
-];
 
 /** SECTION 3 — Manager visibility (real-time monitoring screens). */
 export const sfaManagerViews: { icon: string; title: string; body: string }[] = [
@@ -174,6 +133,7 @@ export const sfaReports: string[] = [
   "Ageing Report — customers and products that have gone quiet",
   "Visit Report — coverage, and which visits were productive",
   "Expense Report — claims by approval status",
+  "Target Report — target, achievement and what is left, per person",
   "DSR — one line per rep: visits, orders, collections and distance",
 ];
 
@@ -188,8 +148,9 @@ export const sfaMobile: string[] = [
   "Everything queues offline and syncs itself",
 ];
 
-/** SECTION 13 — 20 SEO-focused FAQs. */
+/** FAQs. The new features come first. */
 export const sfaFaqs: { q: string; a: string }[] = [
+  ...newSfaFaqs,
   {
     q: "What is OZZO Sales Force Automation (SFA)?",
     a: "OZZO SFA is one product that runs your entire field-sales operation. It shows you what your team is doing — selfie + GPS attendance, live location and geo-tagged visits — and lets reps capture orders offline, collect payments in the field, and keep outstanding and stock calculated automatically. It's a web dashboard for managers and an app for reps on both Android and iPhone.",

@@ -34,7 +34,7 @@ export function SchemeCalc() {
         {/* ordered line */}
         <div className="flex items-center justify-between rounded-xl border border-border bg-card-2 p-3">
           <div>
-            <p className="text-[13px] font-bold text-foreground">Parle Marie · 200g</p>
+            <p className="text-[13px] font-bold text-foreground">Marie Biscuits 200g</p>
             <p className="text-[11px] text-muted-foreground">100 boxes × ₹200</p>
           </div>
           <span className="text-sm font-bold text-foreground">₹20,000</span>

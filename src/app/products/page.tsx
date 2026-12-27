@@ -17,6 +17,8 @@ import {
   Eyebrow,
 } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { ClipBand } from "@/components/clip-band";
+import { aiPriceLine } from "@/lib/ai-features";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Icon } from "@/components/icon";
 import { FaqSection } from "@/components/faq-section";
@@ -97,19 +99,14 @@ export default function ProductsPage() {
         <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
         <div className="animate-drift-a pointer-events-none absolute -left-20 -top-24 h-[460px] w-[460px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
         <div className="animate-drift-b pointer-events-none absolute right-0 -top-16 h-[500px] w-[500px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
         <Container className="relative z-10 text-center">
           <Eyebrow center>The OZZO platform</Eyebrow>
-          <h1 className="ozzo-display mx-auto mt-4 max-w-4xl text-[2.6rem] leading-[1.04] text-white md:text-6xl">
-            One platform for your whole{" "}
-            <span className="ozzo-gradient-bright">revenue engine</span>
+          <h1 className="ozzo-display mx-auto mt-4 max-w-4xl text-5xl text-white md:text-7xl">
+            Three products. <span className="ozzo-gradient-bright">One customer record.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/65">
-            Three products you can buy on their own or combine — CRM to win and
-            keep customers, Sales Force Automation to run your field team end to
-            end, and DMS so your distributors and dealers place their own orders.
-            They share one customer record, one login and one source of truth across
-            the web dashboard and the field app — on Android and iPhone alike.
+            CRM to win customers, SFA to run your field team, and DMS so your
+            distributors order for themselves. Use one, or all of them together.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             {productLines.map((p) => (
@@ -124,6 +121,21 @@ export default function ProductsPage() {
           </div>
         </Container>
       </section>
+
+      <ClipBand
+        clip="customer-photo"
+        dark
+        title={
+          <>
+            Less typing <span className="ozzo-gradient-bright">in all of them.</span>
+          </>
+        }
+        line={`Snap a photo or speak, and OZZO fills the form. You check it and press Save. AI Bundle add-on, ${aiPriceLine}.`}
+      >
+        <div className="mt-8">
+          <PrimaryCTA href="/ai">See OZZO AI</PrimaryCTA>
+        </div>
+      </ClipBand>
 
       {/* Product line deep-dives */}
       {productLines.map((line, idx) => (

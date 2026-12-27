@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArrowRight,
   Check,
   Fingerprint,
   MapPin,
@@ -7,14 +8,15 @@ import {
   IndianRupee,
   WifiOff,
 } from "lucide-react";
-import { Container, SectionHeading, PrimaryCTA, SecondaryCTA, Eyebrow } from "@/components/ui";
+import { Container, SectionHeading, PrimaryCTA, SecondaryCTA } from "@/components/ui";
 import { TrialNote } from "@/components/trial-note";
 import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
-import { Parallax } from "@/components/motion/parallax";
-import { IndustryTiles } from "@/components/motion/industry-tiles";
 import { TiltCard } from "@/components/motion/tilt-card";
-import { RepDayScrolly } from "@/components/motion/rep-day-scrolly";
+import { Clip } from "@/components/clip";
+import { ClipBand } from "@/components/clip-band";
+import { AiForms } from "@/components/ai-forms";
+import { aiLanguages, aiPriceLine } from "@/lib/ai-features";
 import { Icon } from "@/components/icon";
 import { FaqSection } from "@/components/faq-section";
 import { BeatItinerary } from "@/components/motion/beat-itinerary";
@@ -30,104 +32,13 @@ import {
   productSchema,
 } from "@/lib/seo";
 import { brand, includedInEveryPlan } from "@/lib/site";
-import { industries } from "@/lib/content";
 import {
-  sfaRepDay,
   sfaManagerViews,
   sfaStories,
   sfaReports,
   sfaMobile,
   sfaFaqs,
 } from "@/lib/sfa-page";
-
-/* ─────────────────────────── Field-activity dashboard mock ─────────────────────────── */
-
-function FieldDashboardVisual() {
-  const orders = [
-    { c: "Sri Balaji Stores", v: "₹18,400", tag: "Offline · synced", off: true },
-    { c: "Ganesh Traders", v: "₹9,250", tag: "Booked · 11:20", off: false },
-    { c: "Anand Hardware", v: "₹27,600", tag: "Dispatched", off: false },
-  ];
-  const stock = [72, 44, 88, 30, 61, 52];
-  const kpis = [
-    { label: "Orders today", value: "₹3.4L", sub: "22 orders", tint: "bg-primary-soft text-primary" },
-    { label: "Collected", value: "₹1.28L", sub: "on the counter", tint: "bg-success/15 text-success" },
-    { label: "Outstanding", value: "₹8.6L", sub: "↓ auto", tint: "bg-warning/15 text-warning" },
-  ];
-  return (
-    <div className="relative mx-auto w-full max-w-lg">
-      <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-primary/20 via-primary/5 to-transparent blur-2xl" />
-      <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-2xl shadow-black/[0.1]">
-        <div className="flex items-center gap-2 border-b border-border bg-card-2 px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-destructive/60" />
-          <span className="h-2.5 w-2.5 rounded-full bg-warning/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-success/60" />
-          <span className="ml-3 flex-1 truncate rounded-md bg-card px-3 py-1 text-[11px] font-medium text-muted-foreground">
-            OZZO · Sales &amp; distribution · Live
-          </span>
-        </div>
-
-        {/* KPI row */}
-        <div className="grid grid-cols-3 gap-2 p-3">
-          {kpis.map((k) => (
-            <div key={k.label} className="rounded-xl border border-border bg-card-2 p-2.5">
-              <span className={`mb-2 flex h-7 w-7 items-center justify-center rounded-lg ${k.tint}`}>
-                <IndianRupee className="h-4 w-4" />
-              </span>
-              <p className="ozzo-display text-lg leading-none text-foreground">{k.value}</p>
-              <p className="mt-1 text-[9px] font-bold text-foreground">{k.label}</p>
-              <p className="text-[9px] text-muted-foreground">{k.sub}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* stock + recent orders */}
-        <div className="grid grid-cols-[0.9fr_1.1fr] gap-2 px-3 pb-3">
-          <div className="rounded-xl border border-border bg-card-2 p-3">
-            <p className="text-[10px] font-bold text-foreground">Stock cover</p>
-            <div className="mt-3 flex h-20 items-end gap-1.5">
-              {stock.map((h, i) => (
-                <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-primary/40 to-primary" style={{ height: `${h}%` }} />
-              ))}
-            </div>
-            <p className="mt-2 text-[9px] leading-tight text-muted-foreground">Derived from every order &amp; dispatch</p>
-          </div>
-          <div className="space-y-1.5 rounded-xl border border-border bg-card-2 p-3">
-            <p className="text-[10px] font-bold text-foreground">Recent orders</p>
-            {orders.map((o) => (
-              <div key={o.c} className="flex items-center justify-between gap-2 rounded-lg bg-card px-2 py-1.5">
-                <div className="min-w-0">
-                  <p className="truncate text-[10px] font-bold text-foreground">{o.c}</p>
-                  <p className="flex items-center gap-1 text-[9px] text-muted-foreground">
-                    {o.off && <WifiOff className="h-2.5 w-2.5" />}
-                    {o.tag}
-                  </p>
-                </div>
-                <span className="shrink-0 text-[10px] font-extrabold text-foreground">{o.v}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* floating: order control — a distinct SFA capability */}
-      <div className="absolute -left-4 top-8 w-48 rounded-2xl border border-border bg-card p-3 shadow-xl shadow-black/[0.1] animate-float">
-        <p className="ozzo-eyebrow text-[9px] text-warning">Order control</p>
-        <p className="mt-1 text-xs font-bold text-foreground">Credit limit reached</p>
-        <p className="text-[10px] text-muted-foreground">Over-limit order held for approval</p>
-      </div>
-
-      {/* floating: auto outstanding */}
-      <div className="absolute -bottom-6 -right-4 w-44 rounded-2xl border border-border bg-card p-3 shadow-xl shadow-black/[0.1] animate-float" style={{ animationDelay: "1.2s" }}>
-        <p className="ozzo-eyebrow text-[9px] text-muted-foreground">Auto outstanding</p>
-        <p className="mt-1 flex items-center gap-1 text-lg font-extrabold text-foreground">
-          <IndianRupee className="h-4 w-4" />8,60,200
-        </p>
-        <p className="text-[10px] font-medium text-success">recalculated on collection</p>
-      </div>
-    </div>
-  );
-}
 
 /* ─────────────────────────── Reports mock ─────────────────────────── */
 
@@ -144,7 +55,7 @@ function SfaReportsVisual() {
             { label: "Collected", value: "₹11.2L" },
           ].map((s) => (
             <div key={s.label} className="rounded-2xl border border-border bg-card-2 p-3">
-              <p className="ozzo-eyebrow text-[9px] text-muted-foreground">{s.label}</p>
+              <p className="text-xs font-semibold text-muted-foreground">{s.label}</p>
               <p className="ozzo-display mt-1 text-xl text-foreground">{s.value}</p>
             </div>
           ))}
@@ -228,20 +139,17 @@ function MobileShowcaseVisual() {
 
 /* Small reusable heading for demonstration sections. */
 function DemoHead({
-  eyebrow,
   title,
   body,
   points,
 }: {
-  eyebrow: string;
   title: string;
   body: string;
   points: string[];
 }) {
   return (
     <div>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="ozzo-display mt-4 text-3xl text-foreground md:text-[2.5rem] md:leading-[1.1]">{title}</h2>
+      <h2 className="ozzo-display text-4xl text-foreground md:text-5xl">{title}</h2>
       <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{body}</p>
       <ul className="mt-7 space-y-3.5">
         {points.map((p) => (
@@ -277,95 +185,109 @@ export function SfaProductPage() {
         ]}
       />
 
-      {/* ─────────── SECTION 1 · Hero ─────────── */}
-      <section className="relative overflow-hidden bg-ink pt-32 pb-16 text-white md:pt-40 md:pb-20">
-        <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
-        <Parallax speed={80} className="pointer-events-none absolute -left-24 -top-24">
-          <div className="h-[480px] w-[480px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
-        </Parallax>
-        <Parallax speed={100} className="pointer-events-none absolute right-0 -top-16">
-          <div className="h-[520px] w-[520px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
-        </Parallax>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
+      {/* ─────────── Hero ─────────── */}
+      <section className="relative overflow-hidden bg-ink pt-32 pb-20 text-white md:pt-40 md:pb-28">
+        <div className="pointer-events-none absolute -left-24 -top-24 h-[480px] w-[480px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
+        <div className="pointer-events-none absolute right-0 -top-16 h-[520px] w-[520px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
         <Container className="relative z-10">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <Reveal><Eyebrow>OZZO SFA · Sales Force Automation</Eyebrow></Reveal>
-              <Reveal delay={80}>
-                <h1 className="ozzo-display mt-4 max-w-2xl text-[2.4rem] leading-[1.05] text-white sm:text-5xl md:text-[3.5rem]">
-                  Know what your field team is doing —{" "}
-                  <span className="ozzo-gradient-bright">without chasing updates</span>.
-                </h1>
-              </Reveal>
-              <Reveal delay={160}>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
-                  See where your reps are, which visits happened and which were skipped,
-                  and how orders and collections are flowing — live. Then take the order,
-                  collect the cash, and watch outstanding and stock keep themselves. One
-                  field product, from starter tracking to full sales &amp; distribution.
-                </p>
-              </Reveal>
-              <Reveal delay={240}>
-                <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                  <PrimaryCTA href="/book-demo">Book a free demo</PrimaryCTA>
-                  <SecondaryCTA href="/plans">Compare plans</SecondaryCTA>
-                </div>
-                <TrialNote className="mt-4 text-white/75" />
-              </Reveal>
-              <Reveal delay={320}>
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {["Selfie + GPS attendance", "Route compliance", "Offline orders", "Auto outstanding"].map((c) => (
-                    <span key={c} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#a855f7]" />
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
+              <p className="text-base font-semibold text-white/75">OZZO SFA, sales force automation software</p>
+              <h1 className="ozzo-display mt-4 text-5xl text-white sm:text-6xl xl:text-7xl">
+                Your salesman sells. <span className="ozzo-gradient-bright">OZZO does the typing.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+                Orders by voice or photo. Smart order suggestions. Targets, shifts, live
+                location and collections in one app.
+              </p>
+              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+                <PrimaryCTA href="/book-demo">Book a free demo</PrimaryCTA>
+                <SecondaryCTA href="/plans">See plans and prices</SecondaryCTA>
+              </div>
+              <TrialNote className="mt-4 text-white/75" />
             </div>
-            <Reveal delay={200} variant="scale"><FieldDashboardVisual /></Reveal>
+            <Clip id="order-voice" className="mx-auto max-w-[34rem]" />
           </div>
         </Container>
       </section>
 
-      {/* ─────────── SECTION 2 · Daily life of a rep ─────────── */}
-      {/* No overflow-hidden on the section itself — it would break the
-          position:sticky scrollytelling below. The glow is clipped by an
-          inner absolutely-positioned layer instead. */}
-      <section className="relative bg-ink py-24 text-white md:py-28">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="ozzo-grid absolute inset-0 text-white/[0.05]" />
-          <div className="absolute left-1/2 top-0 h-[380px] w-[680px] -translate-x-1/2 rounded-full bg-primary/25 blur-[130px]" />
-        </div>
-        <Container className="relative z-10">
-          <div className="mx-auto mb-16 max-w-3xl text-center">
-            <Eyebrow center className="text-primary">A day in the field</Eyebrow>
-            <h2 className="ozzo-display mt-4 text-4xl md:text-5xl">
-              The daily life of a sales rep — <span className="ozzo-gradient-text">on record</span>.
+      {/* ─────────── AI entry ─────────── */}
+      <section id="ai-entry" className="relative scroll-mt-20 overflow-hidden border-t border-white/10 bg-ink py-20 text-white md:py-28">
+        <Container>
+          <div className="mb-12 max-w-4xl">
+            <h2 className="ozzo-display text-4xl md:text-6xl">
+              Say it or snap it. <span className="ozzo-gradient-bright">It&apos;s filled.</span>
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-white/60">
-              Six moments make up a field day. SFA turns each one into something you can
-              see, instead of something you&apos;re told about at night.
+            <p className="mt-5 max-w-2xl text-lg text-white/70">
+              Orders, expenses and payments, in {aiLanguages}. The salesman checks it and
+              presses Save. AI Bundle add-on, {aiPriceLine}.
             </p>
           </div>
-          <RepDayScrolly steps={sfaRepDay} />
+          <AiForms only={["order", "expense", "payment"]} start={1} />
+          <Link href="/ai" className="mt-10 inline-flex items-center gap-2 text-base font-bold text-white hover:underline">
+            See everything OZZO AI does <ArrowRight className="h-4 w-4" />
+          </Link>
         </Container>
       </section>
+
+      <ClipBand
+        id="smart-selling"
+        clip="smart-selling"
+        flip
+        title="Smart Selling. The app suggests the order."
+        line="OZZO learns each shop's buying pattern from its past orders, and shows it before the salesman even asks."
+        points={[
+          "“Order is due since last 6 days”",
+          "Usual products first, usual quantity in one tap",
+          "Repeat the last order in one tap",
+          "Buying trend up or down for every shop",
+          "Free with every SFA plan",
+        ]}
+      />
+
+      <ClipBand
+        id="targets"
+        clip="targets"
+        dark
+        title={
+          <>
+            Target vs Achievement, <span className="ozzo-gradient-bright">on every phone.</span>
+          </>
+        }
+        line="Set a target once. The salesman sees the progress on the home screen, and you see the whole team."
+        points={[
+          "16 kinds of target: value, quantity, product, category, visits and more",
+          "Primary sales and secondary sales",
+          "Monthly, quarterly or yearly",
+          "Target report by person, with what is still left",
+        ]}
+      />
+
+      <ClipBand
+        id="shifts"
+        clip="shifts"
+        flip
+        title="Multiple Shifts. Every team on its own clock."
+        line="A night team should never be marked late by the day team's timing."
+        points={[
+          "As many shifts as you need",
+          "Own break, grace time, weekly off and holidays",
+          "Night shifts that end the next day",
+          "Extra hours counted for each person",
+        ]}
+      />
 
       {/* ─────────── SECTION 3 · Route compliance DEMO ─────────── */}
       <section className="py-24 md:py-28">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
             <Reveal variant="left">
               <DemoHead
-                eyebrow="Route compliance"
-                title="Never lose a planned customer visit again."
-                body="Plan the beat once. On the ground the rep works it in order, and the app records every stop as visited or skipped — a skip needs a reason. Your web monitor shows exactly who covered what."
+                title="No planned visit gets missed."
+                body="The salesman works the route in order. Every stop is marked visited or skipped, and a skip needs a reason."
                 points={[
-                  "Planned sequence vs what actually happened, per rep",
-                  "Skipping is gated — a reason is logged, not a silent miss",
-                  "Coverage, completed and skipped stops on the manager monitor",
-                  "The outlet that kept getting missed finally stops getting missed",
+                  "Planned visits against actual visits",
+                  "You see it live on the web",
                 ]}
               />
             </Reveal>
@@ -378,11 +300,9 @@ export function SfaProductPage() {
       <section className="border-y border-border bg-card-2 py-24 md:py-28">
         <Container>
           <SectionHeading
-            eyebrow="Manager visibility"
-            title="Watch the day. Don't reconstruct it."
-            description="Four real-time screens put the whole field force in front of you — and a live activity stream shows the moves as they happen."
+            title="Watch the day as it happens."
           />
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="grid gap-5 sm:grid-cols-2">
               {sfaManagerViews.map((v, i) => (
                 <Reveal key={v.title} delay={i * 60}>
@@ -406,18 +326,16 @@ export function SfaProductPage() {
       {/* ─────────── SECTION 5 · Order guardrails DEMO ─────────── */}
       <section className="py-24 md:py-28">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <Reveal variant="right" delay={100} className="lg:order-2"><OrderGuards /></Reveal>
             <Reveal variant="left" className="lg:order-1">
               <DemoHead
-                eyebrow="Order control"
                 title="Every order is checked before it's booked."
-                body="This is where money leaks close. An order can be checked against the customer's credit limit, their overdue days, and real available stock — and set to warn or hard-block. No more selling deeper to a shop that already owes you."
+                body="OZZO checks the credit limit, overdue days and stock. You choose to warn or to stop the order."
                 points={[
-                  "Credit-limit control: warn or block when an order crosses the limit",
-                  "Overdue control: block new orders while a customer is past due",
-                  "Stock control: flag or block when a line exceeds what's on hand",
-                  "Each guardrail is per-account — ignore, warn, or block",
+                  "Credit limit",
+                  "Overdue days",
+                  "Available stock",
                 ]}
               />
             </Reveal>
@@ -428,17 +346,14 @@ export function SfaProductPage() {
       {/* ─────────── SECTION 6 · Scheme DEMO ─────────── */}
       <section className="border-y border-border bg-card-2 py-24 md:py-28">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
             <Reveal variant="left">
               <DemoHead
-                eyebrow="Trade schemes"
-                title="Complex trade schemes, calculated automatically."
-                body="Nobody should work out free-goods maths by hand at the counter. Define the scheme once — quantity slabs, order-value slabs, or buy-X-get-Y-free — and the pricing engine detects and applies it on the order, invoice and PDF."
+                title="Schemes calculate themselves."
+                body="Set the scheme once. OZZO applies it on the order, the invoice and the PDF."
                 points={[
-                  "Free goods (buy 100 → get 10 free), with a per-order cap",
-                  "Quantity slabs — % off, amount off, or a special price",
-                  "Order-value slabs for whole-order incentives",
-                  "Applied automatically — no manual maths, no missed claim",
+                  "Free goods, like buy 100 get 10",
+                  "Quantity slabs and order value slabs",
                 ]}
               />
             </Reveal>
@@ -451,9 +366,8 @@ export function SfaProductPage() {
       <section className="py-24 md:py-28">
         <Container>
           <SectionHeading
-            eyebrow="Distribution & secondary sales"
             title="See what happens after you sell to the distributor."
-            description="Classify your customers into trade levels, and every order tags itself Primary or Secondary automatically — with outstanding tracked at each level of the chain."
+            description="Primary and secondary sales, with outstanding at every level."
           />
           <Reveal><TradeNetwork /></Reveal>
         </Container>
@@ -463,9 +377,7 @@ export function SfaProductPage() {
       <section className="border-y border-border bg-card-2 py-24 md:py-28">
         <Container>
           <SectionHeading
-            eyebrow="Everything else that ships"
-            title="The field basics, done properly"
-            description="The day-to-day capabilities your team leans on — verified, in production, on web and on the field app for Android and iPhone."
+            title="Also inside"
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {sfaStories.map((s, i) => (
@@ -474,16 +386,8 @@ export function SfaProductPage() {
                   <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary">
                     <Icon name={s.icon} className="h-6 w-6" />
                   </div>
-                  <div className="ozzo-eyebrow mb-1.5 text-primary">{s.kicker}</div>
-                  <h3 className="mb-2 text-lg font-bold text-foreground">{s.title}</h3>
-                  <ul className="mt-3 space-y-2">
-                    {s.points.slice(0, 3).map((p) => (
-                      <li key={p} className="flex items-start gap-2 text-[13px] leading-relaxed text-muted-foreground">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" strokeWidth={3} />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
+                  <h3 className="text-lg font-bold text-foreground">{s.kicker}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.points[0]}</p>
                 </div>
               </Reveal>
             ))}
@@ -506,16 +410,11 @@ export function SfaProductPage() {
       {/* ─────────── SECTION 9 · Reporting ─────────── */}
       <section className="py-24 md:py-28">
         <Container>
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
             <Reveal variant="left">
-              <Eyebrow>Reporting &amp; analytics</Eyebrow>
-              <h2 className="ozzo-display mt-4 text-3xl text-foreground md:text-[2.6rem] md:leading-[1.1]">
+              <h2 className="ozzo-display text-4xl text-foreground md:text-5xl">
                 The field day adds itself up.
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                Attendance, visits, orders and collections roll into reports as they
-                happen — and every rep gets a Daily Sales Report on a single line.
-              </p>
               <ul className="mt-7 grid gap-3.5 sm:grid-cols-2">
                 {sfaReports.map((p) => (
                   <li key={p} className="flex items-start gap-3">
@@ -535,17 +434,14 @@ export function SfaProductPage() {
       {/* ─────────── SECTION 10 · Mobile showcase ─────────── */}
       <section className="border-y border-border bg-card-2 py-24 md:py-28">
         <Container>
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
             <Reveal variant="left"><MobileShowcaseVisual /></Reveal>
             <Reveal variant="right" delay={100}>
-              <Eyebrow>The rep&apos;s app</Eyebrow>
-              <h2 className="ozzo-display mt-4 text-3xl text-foreground md:text-[2.6rem] md:leading-[1.1]">
+              <h2 className="ozzo-display text-4xl text-foreground md:text-5xl">
                 Built for one hand, on the road, off the grid.
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                Everything a rep needs on the ground, in a rugged app — on Android
-                and on iPhone — that keeps working when the network doesn&apos;t, then
-                syncs itself the moment a bar of signal returns.
+                One app for the whole day, on Android and iPhone. No network? It keeps working and syncs later.
               </p>
               <ul className="mt-7 grid gap-3.5 sm:grid-cols-2">
                 {sfaMobile.map((p) => (
@@ -586,25 +482,12 @@ export function SfaProductPage() {
         </Container>
       </section>
 
-      {/* ─────────── SECTION 11 · Industries ─────────── */}
-      <section className="py-24 md:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow="Industry use cases"
-            title="Made for teams that live on the road"
-            description="If your people sell, service or deliver in the field, SFA fits the way they already work."
-          />
-          <IndustryTiles items={industries} />
-        </Container>
-      </section>
-
       {/* ─────────── SECTION 12 · Plans ─────────── */}
       <section id="plans" className="scroll-mt-24 border-y border-border bg-card-2 py-24 md:py-28">
         <Container>
           <SectionHeading
-            eyebrow="Plans"
             title="Start with field visibility. Grow into full sales."
-            description="Field and Sales are lines of the same product, not different tools — begin with attendance, GPS and visits, then add orders, collections, stock and schemes whenever you're ready, on the same data."
+            description="Begin with attendance and visits. Add orders, collections and targets when you are ready."
           />
           <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-2">
             <div className="rounded-3xl border border-border bg-card p-8 shadow-sm">
@@ -614,7 +497,7 @@ export function SfaProductPage() {
               <h3 className="text-lg font-bold text-foreground">Field</h3>
               <p className="mt-1 text-sm text-muted-foreground">See your field team, live</p>
               <p className="mt-4 text-sm leading-relaxed text-foreground">
-                Selfie + GPS attendance, live location, geo-tagged visits, beat routes,
+                Selfie + GPS attendance, Multiple Shifts, live location, visits,
                 territory and expense claims.
               </p>
             </div>
@@ -625,8 +508,8 @@ export function SfaProductPage() {
               <h3 className="text-lg font-bold text-foreground">Sales</h3>
               <p className="mt-1 text-sm text-muted-foreground">Sell, collect &amp; distribute</p>
               <p className="mt-4 text-sm leading-relaxed text-foreground">
-                Everything in Field, plus offline orders, multi-unit, field collection,
-                auto outstanding, auto stock, schemes, price lists and distribution.
+                Everything in Field, plus orders, Smart Selling, targets, collection,
+                outstanding, stock, schemes, price lists and distribution.
               </p>
             </div>
           </div>
@@ -652,7 +535,7 @@ export function SfaProductPage() {
 
       {/* ─────────── Enquiry form ─────────── */}
       <LeadSection
-        title="Stop chasing updates. Start watching the day."
+        title="See it take an order from your own voice."
         description="Tell us how your field team works. We will call you and show you exactly how OZZO runs on your own data."
       />
     </>

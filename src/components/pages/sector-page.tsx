@@ -44,7 +44,6 @@ export function SectorPage({
         <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
         <div className="animate-drift-a pointer-events-none absolute -left-24 -top-24 h-[500px] w-[500px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
         <div className="animate-drift-b pointer-events-none absolute right-0 -top-16 h-[540px] w-[540px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
 
         {data.image ? (
           <Container className="relative z-10">

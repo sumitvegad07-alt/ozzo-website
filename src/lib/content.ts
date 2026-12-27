@@ -13,6 +13,8 @@
  * when the app shipped on iOS there were two places to fix and only one that
  * anybody would notice was wrong. It is gone; this is the only hero counter.
  */
+import { aiLanguages, aiPriceLine } from "./ai-features";
+
 export const productStats: {
   value: number;
   suffix?: string;
@@ -272,6 +274,10 @@ export const faqs = [
   {
     q: "What exactly is OZZO?",
     a: "OZZO is one platform with three products on one database: a CRM for winning and keeping customers, Sales Force Automation for running your field team, and DMS so your distributors and dealers place their own orders. Managers get a web dashboard, reps get a mobile app on Android and iPhone, and your distributors get a browser login. It replaces the separate CRM, GPS tracker, ordering portal and messaging tools most field teams juggle today.",
+  },
+  {
+    q: "Can my salesman book an order by voice or photo?",
+    a: `Yes, with the AI Bundle add-on. They speak in ${aiLanguages}, or take a photo of a handwritten list, and OZZO fills the order. They check it and press Save. It costs ${aiPriceLine} on top of any plan.`,
   },
   {
     q: "What's the difference between CRM and SFA?",

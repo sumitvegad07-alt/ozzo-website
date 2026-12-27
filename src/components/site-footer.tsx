@@ -40,6 +40,7 @@ const policies = [
 const products = [
   { label: "Sales Force Automation", href: "/products/sfa" },
   { label: "Customer Relationship Management", href: "/products/crm" },
+  { label: "OZZO AI", href: "/ai" },
   // DMS was missing, and the footer is the only product navigation a crawler
   // can see — the navbar's Products dropdown renders behind `productsOpen &&`,
   // so its links exist only after a human clicks. That left the third priced

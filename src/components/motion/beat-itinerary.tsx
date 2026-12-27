@@ -85,7 +85,7 @@ export function BeatItinerary() {
       </div>
 
       {/* floating chip */}
-      <div className="absolute -right-3 top-8 rounded-2xl border border-border bg-card px-3 py-2 shadow-xl shadow-black/[0.1] animate-float" style={{ animationDelay: "1s" }}>
+      <div className="absolute -right-3 top-8 hidden rounded-2xl sm:block border border-border bg-card px-3 py-2 shadow-xl shadow-black/[0.1] animate-float" style={{ animationDelay: "1s" }}>
         <p className="ozzo-eyebrow text-[9px] text-muted-foreground">Missed last week</p>
         <p className="text-sm font-extrabold text-success">0 outlets</p>
       </div>

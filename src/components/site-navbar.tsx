@@ -51,11 +51,11 @@ export function SiteNavbar() {
       >
         <Logo />
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           <Link
             href="/"
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              "rounded-full px-3 py-2 text-sm font-medium xl:px-4 transition-colors",
               pathname === "/"
                 ? "bg-primary-soft text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -75,7 +75,7 @@ export function SiteNavbar() {
               onClick={() => setProductsOpen((v) => !v)}
               aria-expanded={productsOpen}
               className={cn(
-                "flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                "flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium xl:px-4 transition-colors",
                 productsActive
                   ? "bg-primary-soft text-primary"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -154,9 +154,21 @@ export function SiteNavbar() {
           </div>
 
           <Link
+            href="/ai"
+            className={cn(
+              "rounded-full px-3 py-2 text-sm font-medium xl:px-4 transition-colors",
+              pathname === "/ai"
+                ? "bg-primary-soft text-primary"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          >
+            AI
+          </Link>
+
+          <Link
             href="/plans"
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              "rounded-full px-3 py-2 text-sm font-medium xl:px-4 transition-colors",
               pathname.startsWith("/plans")
                 ? "bg-primary-soft text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -168,7 +180,7 @@ export function SiteNavbar() {
           <Link
             href="/industries"
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              "rounded-full px-3 py-2 text-sm font-medium xl:px-4 transition-colors",
               pathname.startsWith("/industries")
                 ? "bg-primary-soft text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -180,7 +192,7 @@ export function SiteNavbar() {
           <Link
             href="/compare"
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              "rounded-full px-3 py-2 text-sm font-medium xl:px-4 transition-colors",
               pathname.startsWith("/compare")
                 ? "bg-primary-soft text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -192,7 +204,7 @@ export function SiteNavbar() {
           <Link
             href="/blog"
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              "rounded-full px-3 py-2 text-sm font-medium xl:px-4 transition-colors",
               pathname.startsWith("/blog")
                 ? "bg-primary-soft text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -204,7 +216,7 @@ export function SiteNavbar() {
           <Link
             href="/contact"
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              "rounded-full px-3 py-2 text-sm font-medium xl:px-4 transition-colors",
               pathname.startsWith("/contact")
                 ? "bg-primary-soft text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -222,7 +234,7 @@ export function SiteNavbar() {
         </div>
 
         <button
-          className="rounded-full p-2 text-foreground md:hidden"
+          className="rounded-full p-2 text-foreground lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -232,7 +244,7 @@ export function SiteNavbar() {
       </nav>
 
       {open && (
-        <div className="mx-auto mt-2 flex max-w-6xl flex-col gap-1 rounded-3xl border border-border bg-card p-4 shadow-xl md:hidden">
+        <div className="mx-auto mt-2 flex max-w-6xl flex-col gap-1 rounded-3xl border border-border bg-card p-4 shadow-xl lg:hidden">
           <Link
             href="/"
             className="rounded-xl px-3 py-2.5 text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -270,8 +282,14 @@ export function SiteNavbar() {
             Compare all products
           </Link>
           <Link
-            href="/plans"
+            href="/ai"
             className="mt-1 rounded-xl px-3 py-2.5 text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            OZZO AI
+          </Link>
+          <Link
+            href="/plans"
+            className="rounded-xl px-3 py-2.5 text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             Plans &amp; packages
           </Link>

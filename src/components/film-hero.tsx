@@ -52,7 +52,9 @@ export function FilmHero() {
     const v = video.current;
     if (!v) return;
     // A visitor who asked their device for less motion keeps the still picture.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // So does one with data saver on: the film is several megabytes.
+    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Chosen here, so an upright screen never downloads the wide file.
     v.src = window.matchMedia("(max-aspect-ratio: 1/1)").matches ? "/film/film-phone.mp4" : "/film/film-wide.mp4";
 
@@ -107,7 +109,7 @@ export function FilmHero() {
       <picture>
         <source media="(max-aspect-ratio: 1/1)" srcSet="/film/poster-phone.webp" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/film/poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[62%_50%]" />
+        <img src="/film/poster.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[85%_50%] xl:object-[62%_50%]" />
       </picture>
       <video
         ref={video}
@@ -119,13 +121,17 @@ export function FilmHero() {
         onPlaying={() => setStarted(true)}
         onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
         className={cn(
-          "absolute inset-0 h-full w-full object-cover object-[62%_50%] transition-opacity duration-500",
+          "absolute inset-0 h-full w-full object-cover object-[85%_50%] xl:object-[62%_50%] transition-opacity duration-500",
           started ? "opacity-100" : "opacity-0",
         )}
       />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.9)_0%,rgba(0,0,0,.5)_30%,transparent_54%)] md:bg-[linear-gradient(75deg,rgba(0,0,0,.85)_0%,rgba(0,0,0,.4)_34%,transparent_58%)]" />
 
       <div className="relative z-10 mx-auto w-full max-w-[90rem] px-6 pb-12 md:px-14 md:pb-20">
+        {/* Names the category for search engines; the headline alone does not. */}
+        <p className="mb-4 text-sm font-semibold text-white/75 md:text-base">
+          Sales force automation for field teams
+        </p>
         <div className="grid items-end">
           <h1
             className={cn(
@@ -144,7 +150,7 @@ export function FilmHero() {
                 aria-hidden="true"
                 className={cn(
                   BIG,
-                  "pointer-events-none col-start-1 row-start-1 whitespace-nowrap text-6xl sm:text-7xl lg:text-8xl xl:text-[8.5rem]",
+                  "pointer-events-none col-start-1 row-start-1 whitespace-nowrap text-6xl sm:text-7xl lg:text-6xl xl:text-[8.5rem]",
                   on ? "translate-y-0 opacity-100" : time >= w.to ? "-translate-y-8 opacity-0" : "translate-y-10 opacity-0",
                 )}
               >

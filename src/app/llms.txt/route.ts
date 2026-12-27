@@ -12,6 +12,7 @@ import {
   productLines,
 } from "@/lib/site";
 import { faqs } from "@/lib/content";
+import { AI_BUNDLE, aiForms, aiLanguages, aiPriceLine } from "@/lib/ai-features";
 import { comparisons } from "@/lib/comparisons";
 import { industries } from "@/lib/industries";
 import { sectors } from "@/lib/sectors";
@@ -103,10 +104,10 @@ lines.push(`- The only official domains are ${SITE_URL} (marketing site) and ${b
   lines.push("");
   lines.push("These are the only published rates. Shorter billing terms cost more and are quoted by the sales team; there is no published minimum order.");
   lines.push("");
-  lines.push("- **CRM** — front office: leads, deals, shared WhatsApp inbox + AI assistant, branded quotations, one customer record.");
+  lines.push("- **CRM** — front office: leads, deals, shared WhatsApp inbox + WhatsApp AI assistant, branded quotations, one customer record.");
   lines.push("- **WFA** — field visibility: selfie + GPS attendance, live location, geo-tagged visits, beat routes, territory, expenses.");
   lines.push("- **CRM + WFA** — the front office plus the field team on one login; visits land on the same customer record.");
-  lines.push("- **SFA** — full field sales (includes WFA): offline orders, multi-unit ordering, field payment collection, auto outstanding, auto stock, trade schemes, price lists and distributor/dealer/retailer levels.");
+  lines.push("- **SFA** — full field sales (includes WFA): offline orders, multi-unit ordering, field payment collection, auto outstanding, auto stock, trade schemes, price lists, distributor/dealer/retailer levels, Smart Selling, Target Management and Multiple Shifts.");
   lines.push("- **CRM + SFA** — the complete platform: CRM and full field sales on one customer record, 11 reports + DSR.");
   lines.push("");
   lines.push("## Plans notes");
@@ -120,6 +121,17 @@ lines.push(`- The only official domains are ${SITE_URL} (marketing site) and ${b
   for (const r of routesInGroup("core")) {
     lines.push(`- ${r.label}: ${SITE_URL}${r.path === "/" ? "/" : r.path}`);
   }
+  lines.push("");
+  lines.push("## OZZO AI (AI Bundle add-on)");
+  lines.push(`The AI Bundle fills forms in the ${brand.mobileAppName} app from a photo or from speech in ${aiLanguages} (mixed speech is fine). OZZO fills the form; the person checks it and presses Save. Full page: ${SITE_URL}/ai`);
+  for (const f of aiForms) lines.push(`- **${f.name}** (${f.plansLabel}): photo: ${f.photo}. Voice: ${f.voice}.`);
+  lines.push(`- **Price**: ${aiPriceLine} + 18% GST, on top of any plan, with ${AI_BUNDLE.entriesPerUserPerMonth} entries per user per month shared by the company.`);
+  lines.push("- **Limits, stated plainly**: phone app only; reading a photo or recording needs internet; it creates new records and does not edit old ones; prices and discounts always come from the company's own settings.");
+  lines.push("");
+  lines.push("## Smart Selling, targets and shifts");
+  lines.push("- **Smart Selling** (free with SFA): from each shop's past orders, shows when the next order is due, what the shop usually buys and how much, and whether its buying is going up or down. The usual quantity or the whole last order is added in one tap.");
+  lines.push("- **Target Management** (SFA): monthly, quarterly or yearly targets on order value, quantity, product, category, delivered sales, secondary sales, visits and more. Target vs Achievement shows on the salesman's phone and as a manager report. It does not calculate incentives or payouts.");
+  lines.push("- **Multiple Shifts** (WFA and SFA): any number of shifts, each with its own times, unpaid break, grace time, weekly offs and holiday list; night shifts across midnight; extra hours per person. It does not calculate overtime pay.");
   lines.push("");
   lines.push("## Salesman location tracking / field-force tracking");
   lines.push(`OZZO is salesman location tracking software for Indian field teams. Full page: ${SITE_URL}/salesman-location-tracking-software`);
@@ -135,7 +147,7 @@ lines.push(`- The only official domains are ${SITE_URL} (marketing site) and ${b
   lines.push("## WhatsApp CRM");
   lines.push(`A WhatsApp CRM is a CRM whose inbox is WhatsApp: customer conversations on your official WhatsApp Business number land in one shared team inbox instead of on individual reps' phones, and each conversation is attached to that customer's record alongside the lead, the deal, the quotation and the follow-up task. It is NOT the same as a WhatsApp broadcast or campaign tool. Full page: ${SITE_URL}/whatsapp-crm`);
   lines.push("- **Shared team inbox**: every conversation on your official WhatsApp Business number in one inbox the whole team works from, with unread indicators, reactions and message templates. Roles and data-scoping decide who can see and reply to what.");
-  lines.push("- **AI knowledge-base assistant**: you upload your own documents (price list, product sheet, delivery and warranty terms) and the assistant answers routine customer questions from them, so the team only handles conversations that need a person. This is the ONLY AI feature OZZO ships.");
+  lines.push("- **AI knowledge-base assistant**: you upload your own documents (price list, product sheet, delivery and warranty terms) and the assistant answers routine customer questions from them, so the team only handles conversations that need a person. It is included with the CRM line and is separate from the AI Bundle described above.");
   lines.push("- **The differentiator**: the WhatsApp conversation sits on the same customer record as the leads, Kanban deal pipelines, branded PDF quotations, tasks and the rep's geo-tagged field visits. A messaging tool cannot do that; a general CRM with a WhatsApp add-on keeps field tracking in a third system.");
   lines.push("- **Price**: included with the CRM line — ₹100 per user per month on yearly billing + 18% GST. CRM + WFA at ₹200 adds the field visits on the same record; CRM + SFA at ₹400 is the complete platform. Not an add-on and not reserved for a higher tier.");
   lines.push("- **You bring the number**: the inbox runs on your own official WhatsApp Business number, connected at setup. OZZO does not resell numbers, and WhatsApp's own per-conversation charges, where they apply, are between you and WhatsApp.");

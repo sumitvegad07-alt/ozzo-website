@@ -177,7 +177,7 @@ export const whatsappFeatures: WhatsappFeature[] = [
     feature: "AI assistant on your own documents",
     what: "Routine questions answered from a knowledge base you upload.",
     ozzo: "full",
-    note: "Included with the CRM line. This is the only AI feature OZZO claims.",
+    note: "Included with the CRM line. Separate from the AI Bundle, which fills forms by photo or voice.",
   },
   {
     feature: "Leads, deals & Kanban pipelines",
@@ -270,7 +270,7 @@ export const whatsappFaqs: { q: string; a: string }[] = [
   },
   {
     q: "How does the AI assistant actually work?",
-    a: "You upload your own knowledge documents — a price list, a product sheet, delivery and warranty terms, your process. When a customer asks one of those routine questions on WhatsApp, the assistant answers from those documents instantly, so your team only handles the conversations that need a person. It is trained on what you give it, not on the open internet, and it is the only AI feature OZZO claims anywhere on this site.",
+    a: "You upload your own knowledge documents — a price list, a product sheet, delivery and warranty terms, your process. When a customer asks one of those routine questions on WhatsApp, the assistant answers from those documents instantly, so your team only handles the conversations that need a person. It is trained on what you give it, not on the open internet.",
   },
   {
     q: "Do I need the WhatsApp Business API?",

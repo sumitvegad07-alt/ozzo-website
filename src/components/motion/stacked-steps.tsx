@@ -1,7 +1,8 @@
 "use client";
 
+import { usePrefersReducedMotion } from "./use-in-view";
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Icon } from "@/components/icon";
 
 type Step = { icon: string; time: string; title: string; body: string };
@@ -23,7 +24,7 @@ export function StackedSteps({ items }: { items: Step[] }) {
 
 function StepCard({ step, index }: { step: Step; index: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 180px", "end 240px"],

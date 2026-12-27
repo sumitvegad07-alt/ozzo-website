@@ -9,6 +9,8 @@ import {
 } from "@/components/ui";
 import { TrialNote } from "@/components/trial-note";
 import { Reveal } from "@/components/reveal";
+import { Clip } from "@/components/clip";
+import { AI_BUNDLE, aiLanguages } from "@/lib/ai-features";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Icon } from "@/components/icon";
 import { PlansMatrix } from "@/components/plans-matrix";
@@ -76,10 +78,9 @@ export default function PlansPage() {
         <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
         <div className="animate-drift-a pointer-events-none absolute -left-20 -top-24 h-[460px] w-[460px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
         <div className="animate-drift-b pointer-events-none absolute right-0 -top-16 h-[500px] w-[500px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
         <Container className="relative z-10 text-center">
           <Eyebrow center>Plans &amp; packages</Eyebrow>
-          <h1 className="ozzo-display mx-auto mt-4 max-w-4xl text-[2.5rem] leading-[1.04] text-white md:text-6xl">
+          <h1 className="ozzo-display mx-auto mt-4 max-w-4xl text-[2.6rem] text-white md:text-7xl">
             Plans that grow with your{" "}
             <span className="ozzo-gradient-bright">field team</span>
           </h1>
@@ -96,11 +97,8 @@ export default function PlansPage() {
             <span data-cur-only data-c="USD">{startingFrom("USD")}</span>
           </p>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/65">
-            Five plans built from three product lines — CRM, WFA and SFA — plus
-            the DMS add-on, which gives your distributors and dealers their own
-            ordering logins. Buy the combination that fits how your team works, and
-            add the rest on the same data whenever you&apos;re ready. Every module
-            below is live in production.
+            Five plans and two add-ons: the AI Bundle, and DMS logins for your
+            distributors. Start with what you need and add the rest later.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <PrimaryCTA href="/book-demo">Book a demo</PrimaryCTA>
@@ -325,6 +323,41 @@ export default function PlansPage() {
               Book a demo and we&apos;ll map it to your workflow →
             </Link>
           </p>
+        </Container>
+      </section>
+
+      {/* ─────────────── AI Bundle add-on ─────────────── */}
+      <section id="ai-bundle" className="relative scroll-mt-20 overflow-hidden bg-ink py-20 text-white md:py-28">
+        <div className="pointer-events-none absolute -left-24 top-0 h-[460px] w-[560px] rounded-full bg-[#7c3aed]/30 blur-[140px]" />
+        <Container className="relative z-10">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <h2 className="ozzo-display text-4xl md:text-6xl">
+                Add AI. <span className="ozzo-gradient-bright">Stop typing.</span>
+              </h2>
+              <p className="ozzo-display mt-8 text-5xl md:text-6xl">
+                ₹{AI_BUNDLE.priceInr.toLocaleString("en-IN")}
+              </p>
+              <p className="mt-2 text-base text-white/75">
+                per user per year + {GST_RATE_PCT}% GST, on top of any plan
+              </p>
+              <ul className="mt-8 space-y-3">
+                {[
+                  "Orders, quotations, expenses, payments, customers and leads",
+                  `By photo or by voice, in ${aiLanguages}`,
+                  `${AI_BUNDLE.entriesPerUserPerMonth} entries per user every month, shared by the company`,
+                ].map((t) => (
+                  <li key={t} className="flex gap-2.5 text-base">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#c4b5fd]" strokeWidth={3} /> {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <PrimaryCTA href="/ai">See OZZO AI</PrimaryCTA>
+              </div>
+            </div>
+            <Clip id="expense-photo" className="mx-auto max-w-[32rem]" />
+          </div>
         </Container>
       </section>
 

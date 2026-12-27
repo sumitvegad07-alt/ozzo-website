@@ -16,7 +16,7 @@
  *     every OZZO claim a shipped capability.
  */
 
-import { industries, type Industry } from "@/lib/industries";
+import { industries, type Industry } from "./industries";
 
 export type Sector = {
   /** URL slug: /industries/<slug> (must not clash with an Industry slug). */

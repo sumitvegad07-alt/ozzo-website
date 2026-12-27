@@ -1,11 +1,11 @@
 "use client";
 
+import { usePrefersReducedMotion } from "./use-in-view";
 import { useRef } from "react";
 import {
   motion,
   useScroll,
   useTransform,
-  useReducedMotion,
   type MotionValue,
 } from "framer-motion";
 
@@ -31,7 +31,7 @@ export function Parallax({
   offset?: number;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],

@@ -11,6 +11,8 @@ import { Container, SectionHeading, PrimaryCTA, SecondaryCTA, Eyebrow } from "@/
 import { TrialNote } from "@/components/trial-note";
 import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
+import { AiForms } from "@/components/ai-forms";
+import { aiPriceLine } from "@/lib/ai-features";
 import { Parallax } from "@/components/motion/parallax";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Icon } from "@/components/icon";
@@ -176,15 +178,13 @@ export function CrmProductPage() {
         <Parallax speed={100} className="pointer-events-none absolute right-0 -top-16">
           <div className="h-[520px] w-[520px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
         </Parallax>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
         <Container className="relative z-10">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <Reveal><Eyebrow>OZZO CRM · Customer Relationship Management</Eyebrow></Reveal>
+              <Reveal><Eyebrow>OZZO CRM, customer relationship management</Eyebrow></Reveal>
               <Reveal delay={80}>
-                <h1 className="ozzo-display mt-4 max-w-2xl text-[2.4rem] leading-[1.05] text-white sm:text-5xl md:text-[3.5rem]">
-                  Every customer relationship —{" "}
-                  <span className="ozzo-gradient-bright">office to field</span>, on one record.
+                <h1 className="ozzo-display mt-4 max-w-2xl text-5xl text-white sm:text-6xl xl:text-7xl">
+                  Every customer. <span className="ozzo-gradient-bright">One record.</span>
                 </h1>
               </Reveal>
               <Reveal delay={160}>
@@ -204,7 +204,7 @@ export function CrmProductPage() {
               </Reveal>
               <Reveal delay={320}>
                 <div className="mt-8 flex flex-wrap gap-2">
-                  {["Shared WhatsApp inbox", "AI assistant", "Branded quotations", "GPS field visits"].map((c) => (
+                  {["Shared WhatsApp inbox", "WhatsApp AI assistant", "Branded quotations", "GPS field visits"].map((c) => (
                     <span key={c} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#a855f7]" />{c}
                     </span>
@@ -268,7 +268,7 @@ export function CrmProductPage() {
       {/* ─────────── SECTION 4 · WhatsApp + AI (animated thread) ─────────── */}
       <section className="py-24 md:py-28">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <Reveal variant="left">
               <Eyebrow>WhatsApp CRM</Eyebrow>
               <h2 className="ozzo-display mt-4 text-3xl text-foreground md:text-[2.5rem] md:leading-[1.1]">Every conversation in one inbox — with AI on the routine questions.</h2>
@@ -300,7 +300,7 @@ export function CrmProductPage() {
       {/* ─────────── SECTION 5 · Customer timeline (animated) ─────────── */}
       <section className="border-y border-border bg-card-2 py-24 md:py-28">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <Reveal variant="right" delay={100} className="lg:order-2"><CustomerTimeline /></Reveal>
             <Reveal variant="left" className="lg:order-1">
               <Eyebrow>One customer record</Eyebrow>
@@ -393,7 +393,7 @@ export function CrmProductPage() {
       {/* ─────────── SECTION 8 · Reports ─────────── */}
       <section className="border-y border-border bg-card-2 py-24 md:py-28">
         <Container>
-          <div className="grid items-center gap-14 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
             <Reveal variant="left">
               <Eyebrow>Reports &amp; analytics</Eyebrow>
               <h2 className="ozzo-display mt-4 text-3xl text-foreground md:text-[2.6rem] md:leading-[1.1]">Manage by facts, not the loudest update.</h2>
@@ -421,37 +421,23 @@ export function CrmProductPage() {
         </Container>
       </section>
 
-      {/* ─────────── SECTION 9 · AI-ready ─────────── */}
-      <section className="relative overflow-hidden bg-ink py-24 text-white md:py-28">
-        <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
+      {/* ─────────── AI entry ─────────── */}
+      <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
         <div className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[680px] -translate-x-1/2 rounded-full bg-primary/25 blur-[130px]" />
         <Container className="relative z-10">
-          <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow center className="text-primary">AI-ready by design</Eyebrow>
-            <h2 className="ozzo-display mt-4 text-4xl text-white md:text-5xl">Built to work with <span className="ozzo-gradient-text">AI assistants</span>.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-white/60">
-              AI is only as good as the data behind it. Because OZZO keeps one clean,
-              structured record per customer, your business is already organised for the
-              way AI is starting to work.
+          <div className="mb-12 max-w-4xl">
+            <h2 className="ozzo-display text-4xl text-white md:text-6xl">
+              Snap the card. <span className="ozzo-gradient-bright">The lead is filled.</span>
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg text-white/70">
+              Leads, quotations and customers from a photo or your voice. You check, you press
+              Save. AI Bundle add-on, {aiPriceLine}.
             </p>
           </div>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            <Reveal variant="left">
-              <div className="h-full rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-success/15 px-3 py-1 text-xs font-bold text-success"><span className="h-1.5 w-1.5 rounded-full bg-success" /> Live today</div>
-                <h3 className="text-xl font-bold text-white">The AI knowledge-base assistant</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/60">Upload your own knowledge documents and the assistant answers routine customer questions on WhatsApp from them — instantly, and only from what you gave it. Your team is freed for the conversations that need a person.</p>
-              </div>
-            </Reveal>
-            <Reveal variant="right" delay={100}>
-              <div className="h-full rounded-3xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur">
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/20 px-3 py-1 text-xs font-bold text-primary"><Sparkles className="h-3.5 w-3.5" /> Built for what's next</div>
-                <h3 className="text-xl font-bold text-white">Your data, ready for AI</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/60">Structured leads, deals, quotes and a single customer timeline — not scattered chats and spreadsheets. As AI assistants become part of how teams sell, clean, connected data is the foundation they run on, and it&apos;s yours to own and export.</p>
-              </div>
-            </Reveal>
-          </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-white/40">We only describe what OZZO does today. We won&apos;t promise AI features that aren&apos;t yet shipped.</p>
+          <AiForms only={["lead", "quotation", "customer"]} />
+          <Link href="/ai" className="mt-10 inline-flex items-center gap-2 text-base font-bold text-white hover:underline">
+            See everything OZZO AI does <ArrowRight className="h-4 w-4" />
+          </Link>
         </Container>
       </section>
 

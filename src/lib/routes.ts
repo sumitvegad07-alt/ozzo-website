@@ -61,6 +61,7 @@ const staticRoutes: SiteRoute[] = [
   // standalone purchase, but it is a product page in its own right because
   // "distributor management system" is a search people make by name.
   { path: "/products/dms", priority: 0.9, freq: "weekly", group: "core", label: "Distributor Management System (DMS)" },
+  { path: "/ai", priority: 0.9, freq: "weekly", group: "core", label: "OZZO AI: voice and photo entry" },
   { path: "/plans", priority: 0.9, freq: "weekly", group: "core", label: "Plans & packages" },
   // Hub for the site's primary target term. The 27 industry pages that
   // mention "salesman location tracking" all link up to this page.

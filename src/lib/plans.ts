@@ -14,6 +14,7 @@
  */
 
 import { DMS_PRICE_INR, DMS_SEATS } from "./site";
+import { AI_BUNDLE, aiForms, aiPriceLine } from "./ai-features";
 
 export type PlanId = "CRM" | "WFA" | "CRM_WFA" | "SFA" | "CRM_SFA";
 export type ProductLine = "crm" | "wfa" | "sfa";
@@ -176,7 +177,7 @@ export const plans: Plan[] = [
     highlights: [
       "Selfie + GPS attendance & live location",
       "Geo-tagged visits & territory",
-      "Territory management",
+      "Multiple Shifts with extra hours",
       "Expense claims with auto distance",
     ],
   },
@@ -210,6 +211,7 @@ export const plans: Plan[] = [
     highlights: [
       "Offline order capture + multi-unit ordering",
       "Field collection, auto outstanding & credit limits",
+      "Smart Selling, targets & achievement",
       "Auto closing stock, trade schemes & price lists",
       "Distributor / dealer / retailer levels",
     ],
@@ -313,7 +315,27 @@ const DMS_ADDON: Partial<Record<PlanId, MatrixValue>> = {
   CRM_SFA: "Add-on",
 };
 
+/** The AI Bundle is sold on top of a plan, so its rows read "Add-on". */
+export const AI_GROUP_NAME = "AI Bundle (add-on)";
+
+const aiAddOn = (needs: ProductLine[]): Partial<Record<PlanId, MatrixValue>> =>
+  Object.fromEntries(
+    planOrder.map((id) => [
+      id,
+      needs.every((l) => PLAN_LINES[id][l]) ? "Add-on" : false,
+    ]),
+  );
+
 export const featureGroups: FeatureGroup[] = [
+  {
+    name: AI_GROUP_NAME,
+    icon: "Sparkles",
+    rows: aiForms.map((f) => ({
+      feature: `${f.name} from a photo or voice`,
+      line: "base" as const,
+      values: aiAddOn(f.needs),
+    })),
+  },
   {
     name: "Attendance & workforce",
     icon: "Fingerprint",
@@ -325,7 +347,8 @@ export const featureGroups: FeatureGroup[] = [
         values: { CRM: "Basic" },
       },
       { feature: "Auto-classified attendance (present / late)", line: "wfa" },
-      { feature: "Shifts, rosters & attendance muster", line: "wfa" },
+      { feature: "Multiple Shifts with own timing, weekly off & holidays", line: "wfa" },
+      { feature: "Extra hours per person & attendance muster", line: "wfa" },
       { feature: "Odometer capture on punch", line: "wfa" },
       { feature: "Leave management & approval flow", line: "base" },
       { feature: "Holiday calendar & announcements", line: "base" },
@@ -369,6 +392,16 @@ export const featureGroups: FeatureGroup[] = [
     ],
   },
   {
+    name: "Smart Selling & targets",
+    icon: "Target",
+    rows: [
+      { feature: "Smart Selling: what each shop needs & what is due", line: "sfa" },
+      { feature: "Add the usual quantity or repeat the last order in one tap", line: "sfa" },
+      { feature: "Target Management — value, quantity, product, visits", line: "sfa" },
+      { feature: "Target vs Achievement on the phone & as a report", line: "sfa" },
+    ],
+  },
+  {
     name: "Payments & outstanding",
     icon: "IndianRupee",
     rows: [
@@ -404,7 +437,7 @@ export const featureGroups: FeatureGroup[] = [
     rows: [
       { feature: "Leads, deals & visual Kanban pipelines", line: "crm" },
       { feature: "Shared WhatsApp team inbox & templates", line: "crm" },
-      { feature: "AI assistant on your own knowledge base", line: "crm" },
+      { feature: "WhatsApp AI assistant on your own knowledge base", line: "crm" },
       { feature: "Branded PDF quotations", line: "crm" },
       { feature: "One customer timeline — office + field", line: "crm" },
     ],
@@ -539,6 +572,10 @@ export const planFaqs: { q: string; a: string }[] = [
     a: "Every rate is published: ₹100 per user per month for CRM, ₹150 for WFA, ₹200 for CRM + WFA, ₹300 for SFA and ₹400 for CRM + SFA — all on yearly billing, plus 18% GST. Multiply by your team size and you have the figure. Shorter billing terms cost more; ask us and we will quote them.",
   },
   {
+    q: "What does the AI Bundle cost?",
+    a: `${aiPriceLine}, plus 18% GST, on top of any plan. It includes ${AI_BUNDLE.entriesPerUserPerMonth} photo or voice entries per user every month, shared by the whole company. Smart Selling is not part of it: that is free with every SFA plan.`,
+  },
+  {
     q: "How are OZZO plans structured?",
     a: "Around three product lines — CRM for your front office, WFA (Workforce Automation) for field visibility, and SFA (Sales Force Automation) for the full sell-collect-distribute flow. SFA always includes WFA. The five plans are combinations: CRM, WFA, CRM + WFA, SFA, and CRM + SFA. You buy the combination that fits how your team works.",
   },
@@ -609,11 +646,11 @@ export type PlanFeatureGroup = {
  *
  * A string cell ("Basic", "Visits") is a real inclusion with a caveat, so it
  * is kept and carried through as `qualifier`. A `false` cell is dropped. The
- * DMS group is dropped whole.
+ * DMS and AI Bundle groups are dropped whole: neither is included in a plan.
  */
 export function planFeatureGroups(plan: PlanId): PlanFeatureGroup[] {
   return featureGroups
-    .filter((group) => group.name !== DMS_GROUP_NAME)
+    .filter((group) => group.name !== DMS_GROUP_NAME && group.name !== AI_GROUP_NAME)
     .map((group) => ({
       name: group.name,
       icon: group.icon,

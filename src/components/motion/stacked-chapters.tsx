@@ -1,7 +1,8 @@
 "use client";
 
+import { usePrefersReducedMotion } from "./use-in-view";
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Check } from "lucide-react";
 
 type Chapter = {
@@ -31,7 +32,7 @@ export function StackedChapters({ items }: { items: Chapter[] }) {
 
 function StackCard({ card, index }: { card: Chapter; index: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 160px", "end 220px"],

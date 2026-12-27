@@ -4,7 +4,7 @@
  * Every capability named here is grounded in OZZO_FEATURE_MASTER_CATALOG.md
  * (production-verified). Nothing aspirational is claimed as shipped:
  *   - The AI "knowledge-base assistant" (answers routine WhatsApp questions
- *     from uploaded docs) is real and live — it is the ONLY AI feature claimed.
+ *     from uploaded docs) is real and live. The AI Bundle is separate: see ai-features.ts.
  *   - No email inbox, call recording, automation engine, or auto lead-source
  *     integrations are claimed (OZZO does not ship those).
  */
