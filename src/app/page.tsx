@@ -7,7 +7,7 @@ import {
 import { Container, SectionHeading, PrimaryCTA, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { Icon } from "@/components/icon";
-import { HomeHero } from "@/components/home-hero";
+import { FilmHero } from "@/components/film-hero";
 import { Parallax } from "@/components/motion/parallax";
 import { TimelineProgress } from "@/components/motion/timeline-progress";
 import { StackedChapters } from "@/components/motion/stacked-chapters";
@@ -107,7 +107,7 @@ export default function HomePage() {
       />
 
       {/* ─────────────── Hero ─────────────── */}
-      <HomeHero />
+      <FilmHero />
 
       {/* ─────────────── Differentiators ("removed") ─────────────── */}
       <section id="why" className="py-24 md:py-32">
