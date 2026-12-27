@@ -144,8 +144,8 @@ export default function CookiePolicyPage() {
 
       <h2>4. Third-party content</h2>
       <p>
-        Some pages embed content hosted elsewhere, such as a video player or a link to Google Play
-        or the Apple App Store. Those providers may set their own cookies when their content loads,
+        Some pages embed content hosted elsewhere, such as a video player, the Product Hunt badge
+        in the footer, or a link to Google Play or the Apple App Store. Those providers may set their own cookies when their content loads,
         and we do not control them. Their own policies apply.
       </p>
 

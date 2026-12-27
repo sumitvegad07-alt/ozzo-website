@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, MessageCircle, Play, MapPin } from "lucide-react";
-import { brand, contact, productLines } from "@/lib/site";
+import { brand, contact, productHunt, productLines } from "@/lib/site";
 
 /**
  * The Apple logo, inline.
@@ -192,6 +192,26 @@ export function SiteFooter() {
               {brand.mobileAppName} — check in, capture visits and update leads
               from the field. Free on Android and iPhone.
             </p>
+            {/* A plain <img>: next/image refuses remote SVGs, and proxying it
+                would freeze the vote count. Lazy, so it costs nothing until
+                someone scrolls to the footer. */}
+            <a
+              href={productHunt.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-block w-full max-w-[15rem] transition-opacity hover:opacity-85"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={productHunt.badgeUrl}
+                alt="OZZO SFA on Product Hunt"
+                width={250}
+                height={54}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full"
+              />
+            </a>
           </div>
         </div>
 

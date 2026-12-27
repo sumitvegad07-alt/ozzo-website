@@ -200,6 +200,18 @@ export const contact = {
 };
 
 /**
+ * The Product Hunt listing (launched 2026-12-27).
+ *
+ * `badgeUrl` is Product Hunt's own badge image, served live by them so the
+ * vote count stays current. Do not save a copy into /public.
+ */
+export const productHunt = {
+  url: "https://www.producthunt.com/products/ozzo-sfa",
+  badgeUrl:
+    "https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1384894&theme=dark",
+};
+
+/**
  * The person behind OZZO.
  *
  * Two reasons this is data rather than prose in one page: it feeds `Person`
