@@ -523,6 +523,13 @@ export default function SalesmanLocationTrackingPage() {
                   <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
                 </Link>
               ))}
+              <Link
+                href="/best-salesman-tracking-apps-india"
+                className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-card px-4 py-2 text-[13px] font-bold text-primary shadow-sm transition-all hover:-translate-y-0.5"
+              >
+                Compare 8 tracking apps
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </Container>

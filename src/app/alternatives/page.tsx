@@ -217,7 +217,11 @@ export default function AlternativesHubPage() {
             <Link href="/fmcg-software" className="font-bold text-primary">
               FMCG software explained
             </Link>{" "}
-            cover the two most-searched categories.
+            cover the two most-searched categories. You can also compare{" "}
+            <Link href="/best-salesman-tracking-apps-india" className="font-bold text-primary">
+              the best salesman tracking apps in India
+            </Link>
+            .
           </p>
         </Container>
       </section>

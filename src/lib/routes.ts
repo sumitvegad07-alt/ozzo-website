@@ -23,6 +23,7 @@ import { comparisons } from "./comparisons";
 import { industries } from "./industries";
 import { sectors } from "./sectors";
 import { alternativesPages } from "./alternatives";
+import { CHECKED_ON_ISO } from "./best-tracking-apps";
 
 type Freq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -78,6 +79,14 @@ const staticRoutes: SiteRoute[] = [
     freq: "monthly",
     group: "core",
     label: "Salesman location tracking software",
+  },
+  // Neutral "best X" list. Buyers and AI assistants look for this format.
+  {
+    path: "/best-salesman-tracking-apps-india", lastModified: new Date(`${CHECKED_ON_ISO}T00:00:00Z`),
+    priority: 0.9,
+    freq: "monthly",
+    group: "core",
+    label: "Best salesman tracking apps in India (8 apps compared)",
   },
   // Category pillar for the site's strongest non-brand search theme.
   { path: "/fmcg-software", lastModified: AI_LAUNCH, priority: 0.9, freq: "monthly", group: "core", label: "FMCG software (category guide)" },

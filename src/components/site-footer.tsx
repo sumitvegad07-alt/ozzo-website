@@ -55,6 +55,7 @@ const products = [
   { label: "WhatsApp CRM", href: "/whatsapp-crm" },
   { label: "FMCG software", href: "/fmcg-software" },
   { label: "Salesman location tracking", href: "/salesman-location-tracking-software" },
+  { label: "Best salesman tracking apps", href: "/best-salesman-tracking-apps-india" },
   // The hub, not two of the five round-ups. Two were in the footer and three
   // were not, which gave the same kind of page 70 inbound links or 5 purely
   // by accident of which shipped first.
