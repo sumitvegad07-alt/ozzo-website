@@ -65,7 +65,7 @@ export const FOUNDER_ID = SITE_URL + "/#founder";
 export const OG_IMAGE = {
   // ?v= makes WhatsApp, LinkedIn and Facebook fetch a new picture. Raise it
   // whenever the picture changes.
-  url: `${SITE_URL}/opengraph-image?v=2`,
+  url: `${SITE_URL}/opengraph-image?v=3`,
   width: 1200,
   height: 630,
   alt: "OZZO: the AI SFA that fills itself",

@@ -47,7 +47,7 @@ export default function OpengraphImage() {
               fontSize: 82,
               fontWeight: 800,
               lineHeight: 1.1,
-              maxWidth: 640,
+              maxWidth: 520,
             }}
           >
             The AI SFA that fills itself
