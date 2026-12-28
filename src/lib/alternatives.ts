@@ -94,7 +94,7 @@ export const alternativesPages: AlternativesPage[] = [
     compareSlug: "ozzo-vs-fieldassist",
     metaTitle: "FieldAssist alternatives for Indian teams",
     metaDescription:
-      "Six FieldAssist alternatives compared: who each suits, what it does well and where it falls short. Enterprise SFA, SME platforms and tracking-only apps.",
+      "Six FieldAssist alternatives compared: who each suits, what it does well and where it falls short. Enterprise platforms, SME apps and tracking-first apps.",
     keywords: [
       "FieldAssist alternatives",
       "FieldAssist competitors",
@@ -112,11 +112,11 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         title: "You need a CRM too, not just field sales",
-        body: "SFA platforms handle the field. The front office — leads, deals, quotations, customer conversations — is usually a separate purchase, which means a second subscription and a second customer record.",
+        body: "FieldAssist has lead management with scoring and follow-ups. We did not see deals, quotations or a shared WhatsApp inbox on its website, so ask about those if your office team needs them.",
       },
       {
-        title: "You sell outside FMCG",
-        body: "FieldAssist is built around FMCG/CPG route-to-market. If you are in agri-inputs, pharma, building materials or auto parts, a more general field-sales platform may map to your trade more naturally.",
+        title: "You want to see the price first",
+        body: "FieldAssist shares its price on request. If you need to plan a budget before a sales call, look for a vendor that publishes its rates.",
       },
     ],
     picks: [
@@ -138,7 +138,7 @@ export const alternativesPages: AlternativesPage[] = [
         strength:
           "Goal-driven AI for retail execution, route optimisation and sales-team nudges.",
         watchOut:
-          "Built around retail execution at scale — more than a small distributor-led team needs.",
+          "Sold per user and module on yearly contracts, with the price on request and no free trial.",
         compareSlug: "ozzo-vs-beatroute",
       },
       {
@@ -146,7 +146,7 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Enterprise SFA for FMCG, CPG & pharma",
         bestFor: "Large pharma and FMCG enterprises with complex distribution",
         strength:
-          "Strong fit where pharma field-force structures and multi-tier distribution are the core problem.",
+          "Field sales, distributor management, van sales and its own CRM, made for multi-level distribution.",
         watchOut: "Enterprise-oriented; not aimed at a first-time SME buyer.",
         compareSlug: "ozzo-vs-massist",
       },
@@ -181,11 +181,11 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Which FieldAssist alternative includes a CRM?",
-        a: "It depends what you mean by CRM. Delta Sales App has customer management, but its website does not mention leads, deals or a pipeline. BeatRoute lists CRM and lead management. OZZO includes leads, deals, pipelines, quotations and a shared WhatsApp inbox in the same system as the field app.",
+        a: "It depends what you mean by CRM. Delta Sales App has customer management, but its website does not mention leads, deals or a pipeline. BeatRoute has lead and opportunity management, mAssist has its own CRM, and FieldAssist itself has lead management. OZZO includes leads, deals, pipelines, quotations and a shared WhatsApp inbox in the same system as the field app.",
       },
       {
         q: "Do any alternatives do AI shelf-image recognition?",
-        a: "Among the options here, the enterprise CPG platforms — FieldAssist, Bizom, BeatRoute and mAssist — are where that capability lives. OZZO captures geo-tagged visit photos and checklists but does not score planograms automatically. If perfect-store auditing is core to your route-to-market, stay with an enterprise platform.",
+        a: "Among the options here, Bizom and BeatRoute offer it, as FieldAssist does. mAssist has planogram tracking, but we did not see image recognition on its website. OZZO captures geo-tagged visit photos and checklists but does not score planograms automatically. If perfect-store auditing is core to your route-to-market, stay with an enterprise platform.",
       },
     ],
   },
@@ -206,7 +206,7 @@ export const alternativesPages: AlternativesPage[] = [
       "field sales app with order booking",
     ],
     summary:
-      "Unolo is a fast, affordable field-force tracking and attendance app, and for teams whose problem really is \"where are my reps\", it does the job. Most teams start looking for an alternative at the point the job grows: they also need the rep to apply a scheme, collect a payment or update a lead. Unolo does take orders and create invoices, but its website does not mention payment collection or a CRM of its own. The alternatives below are grouped by how far past tracking you need to go.",
+      "Unolo is a field-force tracking and attendance app, and for teams whose problem really is \"where are my reps\", it does the job. Most teams start looking for an alternative at the point the job grows: they also need the rep to apply a scheme, collect a payment or update a lead. Unolo does take orders and create invoices, but its website does not mention payment collection or a CRM of its own. The alternatives below are grouped by how far past tracking you need to go.",
     whyLook: [
       {
         title: "You need schemes and price lists, not just orders",
@@ -236,9 +236,9 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Employee monitoring, HR & sales suite",
         bestFor: "Teams wanting HR, monitoring and sales from one vendor",
         strength:
-          "Broader than pure tracking — bundles HR and employee monitoring alongside sales.",
+          "Live tracking with a sales CRM, order booking and WhatsApp, plus HR and staff monitoring.",
         watchOut:
-          "Monitoring-led rather than sales-led; worth checking how your reps react to that framing.",
+          "We did not see trade schemes, price lists or automatic outstanding on its website.",
         compareSlug: "ozzo-vs-trackolap",
       },
       OZZO_PICK,
@@ -268,11 +268,11 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Is there a free alternative to Unolo?",
-        a: "FieldSense offers a free tier, which makes it the easiest way to trial field tracking at no cost. Free tiers generally cover attendance and location only — order capture, schemes and collections sit on paid plans across every vendor here.",
+        a: "FieldSense offers a free tier, which makes it the easiest way to trial field tracking at no cost. Check what the free plan leaves out. FieldSense does not mention order booking on its website at all.",
       },
       {
         q: "Do I need a separate CRM alongside a field-tracking app?",
-        a: "With a tracking-first tool, usually yes — leads, deals and quotations have nowhere to live. That means two subscriptions and two customer records that drift apart. A platform that includes both avoids it; OZZO is the option here that does.",
+        a: "With a tracking-first tool, usually yes — leads, deals and quotations have nowhere to live. That means two subscriptions and two customer records that drift apart. A platform with both avoids it. OZZO and TrackOlap both have a sales CRM beside tracking.",
       },
     ],
   },
@@ -301,7 +301,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         title: "Your trade schemes and price lists are complicated",
-        body: "Slab schemes, free goods, and distributor/dealer/retailer levels each with their own price list are where a general field-sales app starts to strain.",
+        body: "If you run slab schemes, free goods and a separate price list for each trade level, test those exact cases in the demo before you decide.",
       },
       {
         title: "You actually just need tracking",
@@ -313,9 +313,9 @@ export const alternativesPages: AlternativesPage[] = [
       {
         name: "Koops",
         category: "All-in-one sales & distribution (SFA + CRM + DMS)",
-        bestFor: "SMEs wanting distributor self-service and native Tally integration",
+        bestFor: "Businesses wanting distributor self-service, inventory and Tally sync",
         strength:
-          "Covers SFA, CRM and DMS together, with dealer self-service and a Tally link.",
+          "Field sales, CRM, distributor portal and inventory together, with two-way Tally sync and WhatsApp ordering.",
         watchOut:
           "Evaluate the DMS depth against what your distributors will realistically log in and use.",
         compareSlug: "ozzo-vs-koops",
@@ -350,7 +350,7 @@ export const alternativesPages: AlternativesPage[] = [
     faqs: [
       {
         q: "What is the best Delta Sales App alternative with a built-in CRM?",
-        a: "Delta has its own customer management, so this matters if you also need leads and deals. OZZO and Koops both combine field sales with a CRM in one system. OZZO adds a shared WhatsApp inbox with an AI assistant on the same customer record; Koops leans towards distributor self-service and native Tally integration. Which fits depends on whether your bottleneck is customer conversations or distributor ordering.",
+        a: "Delta has its own customer management, so this matters if you also need leads and deals. OZZO and Koops both combine field sales with a CRM in one system. OZZO adds a shared WhatsApp inbox with an AI assistant on the same customer record; Koops adds Tally sync, inventory and WhatsApp bot ordering. Which fits depends on whether your bottleneck is customer conversations or distributor ordering.",
       },
       {
         q: "Which alternative handles trade schemes and price lists best?",
@@ -358,7 +358,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "How much do these alternatives cost?",
-        a: "Most Indian field-sales vendors quote rather than publish. OZZO publishes: ₹300 per user per month for SFA and ₹400 for CRM + SFA on yearly billing, plus 18% GST. Always confirm current pricing with each vendor directly.",
+        a: "Many Indian field-sales vendors share the price only on request. Koops, TrackOlap and FieldSense show prices on their websites, and so does OZZO: ₹300 per user per month for SFA and ₹400 for CRM + SFA on yearly billing, plus 18% GST. Always confirm current pricing with each vendor directly.",
       },
     ],
   },
@@ -409,7 +409,7 @@ export const alternativesPages: AlternativesPage[] = [
         category: "AI retail-execution SFA",
         bestFor: "Mid-to-large consumer brands focused on retail execution",
         strength: "Goal-driven AI for retail execution and route optimisation.",
-        watchOut: "Strongest where retail execution, not distribution, is the core problem.",
+        watchOut: "Sold on yearly contracts with the price on request, so it is not a lighter option.",
         compareSlug: "ozzo-vs-beatroute",
       },
       {
@@ -438,7 +438,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Which Bizom alternative is closest on features?",
-        a: "FieldAssist is the nearest direct peer — enterprise SFA plus DMS for FMCG and CPG. BeatRoute is close too, weighted more towards AI-driven retail execution than distribution management. mAssist is the stronger fit if pharma distribution is part of the picture.",
+        a: "FieldAssist is the nearest direct peer — enterprise SFA plus DMS for FMCG and CPG. BeatRoute is close too, with field sales, distributor management and a set of AI agents. mAssist is the stronger fit if pharma distribution is part of the picture.",
       },
       {
         q: "Do any alternatives publish their pricing?",
@@ -453,7 +453,7 @@ export const alternativesPages: AlternativesPage[] = [
     compareSlug: "ozzo-vs-trackolap",
     metaTitle: "TrackOlap alternatives for field sales",
     metaDescription:
-      "Four TrackOlap alternatives for Indian teams, from lighter field-tracking apps to full field-sales platforms with order capture, collections and CRM.",
+      "Four TrackOlap alternatives for Indian teams, from lighter field-tracking apps to field-sales platforms with schemes, collections and CRM.",
     keywords: [
       "TrackOlap alternatives",
       "TrackOlap competitors",
@@ -463,15 +463,15 @@ export const alternativesPages: AlternativesPage[] = [
       "GPS employee monitoring alternative",
     ],
     summary:
-      "TrackOlap bundles employee monitoring, HR and sales tracking from a single vendor, which suits teams that want those three in one contract. Buyers look elsewhere when the sales side needs to do more than report activity — taking orders, applying schemes, collecting payments — or when a monitoring-led product is the wrong tone for a sales team. The alternatives below split along exactly that line.",
+      "TrackOlap brings sales CRM, live tracking, order booking, HR and staff monitoring together from one vendor, which suits companies that want all of those in one place. Buyers look elsewhere when they sell through distributors and need schemes, price lists and automatic outstanding, or when they do not need the HR and monitoring parts. The alternatives below split along that line.",
     whyLook: [
       {
-        title: "Monitoring is not the same as selling",
-        body: "A monitoring-led tool answers what the rep did. A sales-led tool helps the rep sell — order capture, current prices, schemes, outstanding. Reps feel the difference, and so does adoption.",
+        title: "You sell through distributors and dealers",
+        body: "TrackOlap covers dealer visits and order booking. We did not see trade schemes, customer price lists or distributor levels on its website, so ask about them if your prices change by customer.",
       },
       {
-        title: "You need order capture and collections",
-        body: "If revenue depends on what the rep books at the counter, activity reporting alone leaves the main job on paper.",
+        title: "You want outstanding to update by itself",
+        body: "TrackOlap mentions payment follow-ups. If your salesmen collect payments, check that each payment reduces what the customer owes without extra typing.",
       },
       {
         title: "You only need the field piece",
@@ -484,7 +484,7 @@ export const alternativesPages: AlternativesPage[] = [
         name: "Unolo",
         category: "Field-force tracking & attendance",
         bestFor: "Teams that want tracking without the HR and monitoring layers",
-        strength: "Lean, quick to deploy and inexpensive.",
+        strength: "Focused on location, attendance and visits, with order booking.",
         watchOut:
           "Takes orders and invoices, but its website does not mention payment collection or a CRM of its own.",
         compareSlug: "ozzo-vs-unolo",
@@ -494,14 +494,14 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field-force management app",
         bestFor: "Small teams starting with a free tier",
         strength: "Easy to trial before committing budget.",
-        watchOut: "Same ceiling as any tracking-first tool.",
+        watchOut: "Its website does not mention order booking, which TrackOlap does offer.",
         compareSlug: "ozzo-vs-fieldsense",
       },
       {
         name: "Delta Sales App",
         category: "Field sales automation for distributors",
         bestFor: "Distribution businesses where the field team books orders",
-        strength: "Sales-led rather than monitoring-led.",
+        strength: "Made for orders, payment collection and beat plans, without HR modules.",
         watchOut:
           "Its customer module keeps contact details and visits. Its website does not mention leads, deals or a sales pipeline.",
         compareSlug: "ozzo-vs-delta-sales-app",
@@ -510,7 +510,7 @@ export const alternativesPages: AlternativesPage[] = [
     faqs: [
       {
         q: "What is the best TrackOlap alternative for a field sales team?",
-        a: "If the team sells rather than services, a sales-led platform usually fits better than a monitoring-led one. OZZO and Delta Sales App both cover orders and payment collection; OZZO also adds leads, deals and a shared WhatsApp inbox.",
+        a: "If you sell through distributors and dealers, look at OZZO and Delta Sales App. Both cover orders and payment collection. OZZO also has trade schemes, price lists, leads and deals, and a shared WhatsApp inbox.",
       },
       {
         q: "Is there a lighter alternative to TrackOlap?",
@@ -530,8 +530,8 @@ export const alternativesPages: AlternativesPage[] = [
    * competitors, and /alternatives, which carried five — the same buyer, at the
    * same moment, searching without our brand name in the query.
    *
-   * Every factual claim about a competitor here is taken from the verdict
-   * already published on the matching /compare page rather than written fresh,
+   * Every factual claim about a competitor here must match the matching /compare
+   * page (both were re-read against the vendor sites on 2026-12-28),
    * so the two formats cannot drift apart and nothing unverified about a real
    * company goes live. That is the honesty bar at the top of this file applied
    * literally.
@@ -553,19 +553,19 @@ export const alternativesPages: AlternativesPage[] = [
       "BeatRoute alternative for SME",
     ],
     summary:
-      "BeatRoute is a goal-driven AI platform for retail execution, used by large consumer brands across Asia, Africa and the Middle East, with fast deployment and strong route and visit planning. Buyers look elsewhere when the team is smaller than the platform assumes — when AI retail execution is more machinery than a twenty-rep field team will ever use, or when the front-office CRM and the field app are wanted on one login instead of two systems. The alternatives below split along exactly that line.",
+      "BeatRoute is a goal-driven AI platform for retail sales and distribution, used by large consumer brands in 20+ countries. It covers field sales, distributor management, van sales and lead management. Buyers look elsewhere when the team is smaller than the platform assumes, when they want to see a price first, or when they want a shared WhatsApp inbox with their CRM. The alternatives below split along that line.",
     whyLook: [
       {
         title: "The platform is sized for a larger brand",
         body: "Goal-driven AI retail execution earns its keep across hundreds of outlets with someone watching the analytics. A smaller distribution business is usually paying for depth it will not reach.",
       },
       {
-        title: "You want CRM and field sales on one login",
-        body: "Retail-execution tools concentrate on what happens at the outlet. If leads, quotations and follow-ups live in a separate CRM, somebody is keying the same customer in twice.",
+        title: "You want your team's WhatsApp chats in one place",
+        body: "BeatRoute has lead management, and it takes trade orders through a WhatsApp bot. We did not see a shared team inbox for customer chats on its website.",
       },
       {
         title: "You need a rate card before the first call",
-        body: "Enterprise platforms quote per deployment. A smaller team planning a budget usually wants published pricing it can read first.",
+        body: "BeatRoute sells per user and module on yearly contracts, with the price on request and no free trial. A smaller team usually wants to read the price first.",
       },
     ],
     picks: [
@@ -604,7 +604,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Which BeatRoute alternative is closest on retail execution?",
-        a: "Bizom and FieldAssist are nearest in scope — both built for brand-scale distribution with deep secondary-sales reporting. Expect a similar class of deployment rather than a lighter one.",
+        a: "Bizom and FieldAssist are nearest in scope. Both are built for large brands, with distributor management and AI shelf checks. Expect a similar class of deployment rather than a lighter one.",
       },
       {
         q: "Do these alternatives capture orders offline?",
@@ -650,7 +650,7 @@ export const alternativesPages: AlternativesPage[] = [
         name: "Unolo",
         category: "Field-force tracking & attendance",
         bestFor: "Teams that want the same job done, leanly",
-        strength: "Quick to deploy and inexpensive.",
+        strength: "Focused on location, attendance and visits, with order booking.",
         watchOut:
           "Takes orders and invoices, but its website does not mention payment collection or a CRM of its own.",
         compareSlug: "ozzo-vs-unolo",
@@ -668,8 +668,8 @@ export const alternativesPages: AlternativesPage[] = [
         name: "TrackOlap",
         category: "Employee monitoring, HR & sales suite",
         bestFor: "Teams that want HR and monitoring in the same contract",
-        strength: "Three things from one vendor.",
-        watchOut: "Monitoring-led in tone, which sales teams adopt less readily.",
+        strength: "Order booking, sales CRM and WhatsApp beside live tracking and HR.",
+        watchOut: "We did not see trade schemes, price lists or automatic outstanding on its website.",
         compareSlug: "ozzo-vs-trackolap",
       },
     ],
@@ -680,7 +680,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Which FieldSense alternative adds order booking?",
-        a: "OZZO and Delta Sales App both capture orders in the field, offline included. OZZO also applies prices and schemes at the point of order and keeps outstanding updating itself as collections come in.",
+        a: "All four do: Unolo, TrackOlap, OZZO and Delta Sales App. Unolo, OZZO and Delta say orders work offline. OZZO also applies prices and schemes at the point of order and keeps outstanding updating itself as collections come in.",
       },
       {
         q: "Can I keep tracking and attendance if I switch?",
@@ -705,7 +705,7 @@ export const alternativesPages: AlternativesPage[] = [
       "mAssist alternative for SME",
     ],
     summary:
-      "mAssist is an AI-powered sales-force-automation platform built for large FMCG, CPG and pharma enterprises with complex multi-tier distribution, serving 350+ enterprise customers and 125,000+ daily users. That scale is precisely why buyers look elsewhere: a business selling through one tier of distributors with a few dozen reps ends up buying an enterprise rollout to solve a mid-market problem. The alternatives below keep the sales-force automation and drop the enterprise weight.",
+      "mAssist is a sales and distribution platform for large FMCG, pharma and other brands with many distributor levels, with 400+ enterprise customers and 125,000+ users according to its website. It includes distributor management, van sales and its own CRM. That scale is often why buyers look elsewhere: a business with one level of distributors and a few dozen salesmen may not need all of it. The alternatives below keep the sales-force automation and drop the enterprise weight.",
     whyLook: [
       {
         title: "Your distribution is one tier, not four",
@@ -716,8 +716,8 @@ export const alternativesPages: AlternativesPage[] = [
         body: "Enterprise SFA assumes an internal project owner and an implementation window. A smaller team needs something a sales manager can run without either.",
       },
       {
-        title: "You want the CRM in the same system",
-        body: "Enterprise SFA handles the distribution side well. Leads, quotations and follow-ups usually sit in a second tool, and the two rarely share one customer record.",
+        title: "You want to see the price first",
+        body: "We did not see a price on mAssist's website. If you need to plan a budget before a sales call, look for a vendor that publishes its rates.",
       },
     ],
     picks: [
@@ -756,7 +756,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Will I lose secondary sales reporting if I move off mAssist?",
-        a: "Not necessarily. Secondary sales tracking is standard across this list; what differs is depth. If your reporting runs to planogram scoring or demand forecasting, stay with an enterprise platform — OZZO does neither.",
+        a: "Not necessarily. OZZO, Bizom and FieldAssist all cover secondary sales. What differs is depth, so ask Delta Sales App about it directly. If your reporting runs to planogram scoring or demand forecasting, stay with an enterprise platform — OZZO does neither.",
       },
       {
         q: "How long does a smaller SFA platform take to roll out?",

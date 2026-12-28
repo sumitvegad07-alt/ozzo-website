@@ -14,8 +14,8 @@
  *   4. "Choose them if…" must be real: send genuinely enterprise/CPG-scale
  *      buyers to the specialist. That honesty is what earns the SME buyers.
  *
- * Competitor facts are sourced from public review directories (Capterra, G2,
- * SoftwareSuggest, GetApp, Software Advice) and vendor sites, as of Sep 2026.
+ * Competitor facts were read on each vendor's own website on 28 December 2026.
+ * "We did not see" means exactly that: use a dash, never turn it into "no".
  */
 
 import { DMS_PRICE_INR, DMS_SEATS } from "./site";
@@ -59,44 +59,29 @@ export type Comparison = {
 };
 
 /**
- * The DMS row that every comparison carries.
- *
- * READ THIS BEFORE CHANGING THE WORDING. The obvious row to write here was
- * "distributor ordering portal: OZZO yes / them no", and it would have been
- * FALSE on at least four of these pages. Researched 2026-11-20: BeatRoute
- * ships a B2B customer app, a retailer app AND a dealer app; Bizom ships a
- * Retailer App plus a WhatsApp ordering bot; Marg ships eRetail, where a
- * retailer orders and sees their distributor-wise outstanding; SalesDiary
- * ships a Dealer App. Claiming they have no portal would have been the kind
- * of error the honesty contract at the top of this file exists to prevent —
- * and the kind an AI engine discounts a whole page for.
- *
- * So the row compares the one thing that is true of every vendor here and
- * independently checkable: NONE of them publishes a per-login price for it.
- * Theirs are quoted. Ours is a number on a public page. That is a real and
- * defensible difference, and it concedes their capability in the note.
- *
- * `them: "partial"` rather than `"no"` for exactly that reason: the capability
- * is often there, the published price is not.
+ * The DMS row most comparisons carry. Several vendors ship a distributor or
+ * retailer ordering app, and at least one (Koops) publishes a price for it, so
+ * never write that they have none. Re-checked on their sites, 28 December 2026.
  */
+const DMS_PRICE_NOTE = `OZZO DMS is ₹${DMS_PRICE_INR.toLocaleString("en-IN")} a year for ${DMS_SEATS} distributor and dealer logins, plus GST.`;
 const dmsPortalRow: CompareRow = {
   capability: "Distributor & dealer portal at a published per-login price",
   ozzo: "yes",
   them: "partial",
-  note: `Several vendors here do ship a retailer or distributor ordering app — that capability is not the difference. None of them publishes a price for it; it is quoted per deployment. OZZO DMS is ₹${DMS_PRICE_INR.toLocaleString("en-IN")} a year for ${DMS_SEATS} distributor and dealer logins, stated publicly and added to any plan.`,
+  note: `Several vendors offer an ordering app or portal for the trade. We did not see a per-login price for this one on the pages we read. ${DMS_PRICE_NOTE}`,
 };
 
-/** Rows shared by the three pure-SFA comparisons (Bizom, BeatRoute, FieldAssist). */
+/** Rows shared by the SFA comparisons. CRM and WhatsApp differ per vendor: see enterpriseRows. */
 const sfaBaseRows: CompareRow[] = [
   { capability: "Field attendance, GPS & geo-tagged visits", ozzo: "yes", them: "yes" },
   { capability: "Beat / route planning", ozzo: "yes", them: "yes" },
   { capability: "Offline order capture", ozzo: "yes", them: "yes" },
-  { capability: "Field payment collection & auto-outstanding", ozzo: "yes", them: "partial", note: "Most SFA tools capture orders; OZZO also settles collections against a self-calculating outstanding, with no accounting bolt-on." },
-  { capability: "Built-in CRM (leads, deals, pipelines)", ozzo: "yes", them: "no", note: "These are Sales Force Automation tools — the front-office CRM is a separate purchase." },
-  { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "no" },
-  { capability: "Branded PDF quotations & documents", ozzo: "yes", them: "partial" },
+  { capability: "Field payment collection & auto-outstanding", ozzo: "yes", them: "yes" },
+  { capability: "Built-in CRM (leads, deals, pipelines)", ozzo: "yes", them: "partial" },
+  { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
+  { capability: "Branded PDF quotations & documents", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
   { capability: "Trade levels, schemes & price lists", ozzo: "yes", them: "yes" },
-  { capability: "Transparent per-user pricing (no enterprise contract)", ozzo: "yes", them: "no", note: "Competitor pricing is quote-based / enterprise-contract." },
+  { capability: "Transparent per-user pricing (no enterprise contract)", ozzo: "yes", them: "no", note: "The price is on request." },
   { capability: "AI image recognition / perfect-store shelf audits", ozzo: "no", them: "yes", note: "A genuine strength of the enterprise CPG specialists — OZZO does not ship planogram image recognition." },
   dmsPortalRow,
 ];
@@ -108,11 +93,11 @@ const trackingFirstRows: CompareRow[] = [
   { capability: "Geo-verified visits & beat planning", ozzo: "yes", them: "yes" },
   { capability: "Expenses & travel / conveyance claims", ozzo: "yes", them: "yes" },
   { capability: "Custom forms & data collection", ozzo: "yes", them: "yes" },
-  { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "partial", note: "Tracking-first apps focus on the field; a full front-office CRM pipeline is usually lighter or absent." },
-  { capability: "Offline order capture, dispatch & branded PDF", ozzo: "yes", them: "partial" },
-  { capability: "Field payment collection & self-calculating outstanding", ozzo: "yes", them: "no" },
-  { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "no" },
-  { capability: "Distributor / dealer / retailer trade levels, schemes & price lists", ozzo: "yes", them: "no" },
+  { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
+  { capability: "Offline order capture, dispatch & branded PDF", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
+  { capability: "Field payment collection & self-calculating outstanding", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
+  { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
+  { capability: "Distributor / dealer / retailer trade levels, schemes & price lists", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
   { capability: "11 built-in reports + per-rep Daily Sales Report", ozzo: "yes", them: "partial" },
   dmsPortalRow,
 ];
@@ -139,6 +124,30 @@ const deltaRows = withRows(sfaBaseRows, [
   { capability: "Transparent per-user pricing (no enterprise contract)", ozzo: "yes", them: "no", note: "Delta's pricing page asks you to contact them for a price." },
 ]).filter((r) => !r.capability.startsWith("AI image recognition")); // not claimed by either
 
+const CRM = "Built-in CRM (leads, deals, pipelines)";
+const WA = "WhatsApp shared inbox + AI assistant";
+
+/** Each read on the vendor's own website, 28 December 2026. */
+const bizomRows = withRows(sfaBaseRows, [
+  { capability: CRM, ozzo: "yes", them: "partial", note: "Bizom has lead management for finding and onboarding outlets and distributors. We did not see deals or quotations." },
+  { capability: WA, ozzo: "yes", them: "partial", note: "Bizom has a WhatsApp ordering bot for retailers. We did not see a shared team inbox." },
+]);
+const beatrouteRows = withRows(sfaBaseRows, [
+  { capability: CRM, ozzo: "yes", them: "yes", note: "BeatRoute has lead and opportunity management with stages and owners." },
+  { capability: WA, ozzo: "yes", them: "partial", note: "BeatRoute takes trade orders through a WhatsApp bot. We did not see a shared team inbox." },
+  { capability: "Transparent per-user pricing (no enterprise contract)", ozzo: "yes", them: "no", note: "BeatRoute charges per user and module on yearly contracts, with the price on request." },
+]);
+const fieldassistRows = withRows(sfaBaseRows, [
+  { capability: CRM, ozzo: "yes", them: "partial", note: "FieldAssist has lead management with scoring and follow-ups. We did not see deals or quotations." },
+  { capability: WA, ozzo: "yes", them: "partial", note: "FieldAssist supports retailer orders and alerts on WhatsApp. We did not see a shared team inbox." },
+]);
+const massistRows = withRows(sfaBaseRows, [
+  { capability: CRM, ozzo: "yes", them: "yes", note: "MAssist has its own CRM and lead management product." },
+  { capability: WA, ozzo: "yes", them: "partial", note: "MAssist CRM sends WhatsApp messages and keeps their history, and its mAIsy assistant answers questions about sales data. We did not see a shared team inbox." },
+  { capability: "Branded PDF quotations & documents", ozzo: "yes", them: "yes" },
+  { capability: "AI image recognition / perfect-store shelf audits", ozzo: "no", them: "partial", note: "MAssist has merchandising and planogram tracking. We did not see image recognition mentioned." },
+]);
+
 export const comparisons: Comparison[] = [
   // ─────────────────────────────────────────── BIZOM
   {
@@ -155,18 +164,18 @@ export const comparisons: Comparison[] = [
     bestForThem: "Large FMCG / CPG brands, 100s–1000s of outlets",
     bestForOzzo: "SMEs & MSMEs, 5–200 field reps",
     theirStrengths: [
-      "Proven at scale — 750+ brands, 35+ countries, billions in GMV flowing through it",
-      "Deep FMCG capabilities: AI suggested ordering, beat optimisation, trade-promotion & claims management",
-      "Smart merchandising and market-survey tooling for large distribution networks",
-      "Strong distributor / order management praised by enterprise customers",
+      "Proven at scale: its website says 750+ brands in 35+ countries",
+      "AI order suggestions, beat optimisation, trade promotions and claims",
+      "Shelf checks with image recognition, for large retail networks",
+      "Distributor management, van sales, a retailer app and a WhatsApp ordering bot",
     ],
     ozzoWins: [
-      { title: "CRM + field sales + WhatsApp in one", body: "Bizom is pure SFA — you would still buy and integrate a separate CRM and messaging tool. OZZO puts leads, deals, a shared WhatsApp inbox with an AI assistant, field tracking, orders and collections on one customer record and one login." },
-      { title: "Built for SMEs, not enterprise rollouts", body: "Smaller distributors often find an enterprise SFA heavier than they need. OZZO deploys in days, not a multi-month implementation project, and a small team can run it without a dedicated admin." },
-      { title: "No accounting bolt-on", body: "Every order and collection updates outstanding and stock automatically — no Tally/ERP integration to keep the numbers right." },
-      { title: "Transparent, affordable per-user pricing", body: "Straightforward per-user pricing matched to your team size and plan, with no long enterprise lock-in — quoted on a quick demo call." },
+      { title: "Deals and quotations with field sales", body: "Bizom manages leads for new outlets and distributors. OZZO also covers deals, quotations and a shared WhatsApp inbox, with field tracking, orders and collections on the same customer record." },
+      { title: "Sized for small and mid-sized teams", body: "Bizom's pricing page starts at 100 users. OZZO suits a team of 5, and a small team can run it without a full-time admin." },
+      { title: "Outstanding without an accounting link", body: "Every order and collection updates outstanding and stock inside OZZO, so you do not need an accounting integration to see who owes what." },
+      { title: "A public price", body: "OZZO shows its per-user rates on the plans page. Bizom shares its price on request." },
     ],
-    table: sfaBaseRows,
+    table: bizomRows,
     chooseThemIf: [
       "You are a large FMCG/CPG brand with hundreds or thousands of outlets",
       "You need AI image-recognition shelf audits and heavy trade-promotion management",
@@ -178,10 +187,10 @@ export const comparisons: Comparison[] = [
       "You want to go live in days with transparent pricing and no lock-in",
     ],
     pricingNote:
-      "Bizom is priced as an enterprise contract, quoted per deployment. OZZO uses simple per-user pricing matched to your team size and plan — quoted on a short demo call, with no long-term lock-in. For most SME field teams OZZO's total cost is materially lower, because there is no separate CRM, messaging tool or accounting integration to buy alongside it.",
+      "Bizom shares its price on request, and its pricing page starts at 100 users. OZZO publishes its rates per user on the plans page, with no enterprise contract. Ask Bizom for a full quote and compare the yearly cost of both for your own team size.",
     faqs: [
       { q: "Is OZZO a good Bizom alternative for small businesses?", a: "Yes. Bizom is built for large FMCG brands; OZZO is built for SMEs and MSMEs. If you have a field team of 5–200 reps and want CRM, WhatsApp and field sales in one affordable system, OZZO is designed for exactly that, without an enterprise rollout." },
-      { q: "What does OZZO include that Bizom doesn't?", a: "A built-in CRM (leads, deals, pipelines), a shared WhatsApp inbox with an AI assistant, and self-calculating outstanding and stock — so you don't buy a separate CRM, messaging tool or accounting integration alongside your SFA." },
+      { q: "What does OZZO include that we did not see on Bizom's website?", a: "Deals, quotations and a shared WhatsApp team inbox with an AI assistant. Bizom does have lead management for onboarding outlets and distributors, and a WhatsApp bot that takes retailer orders." },
       { q: "Where is Bizom the better choice?", a: "For large CPG brands that need AI image-recognition shelf audits, deep trade-promotion management and merchandising across thousands of outlets, an enterprise specialist like Bizom is the stronger fit." },
     ],
   },
@@ -193,30 +202,31 @@ export const comparisons: Comparison[] = [
     competitorCategory: "AI retail-execution SFA",
     metaTitle: "OZZO vs BeatRoute — the SME alternative",
     metaDescription:
-      "BeatRoute is a goal-driven AI retail-execution platform for larger brands. OZZO is the all-in-one CRM, field sales and WhatsApp platform for SMEs.",
+      "BeatRoute is a goal-driven AI sales platform for larger brands. OZZO brings CRM, field sales and WhatsApp to smaller teams at a public price.",
     keywords: ["OZZO vs BeatRoute", "BeatRoute alternative", "BeatRoute alternative India", "retail execution software SME", "affordable SFA", "BeatRoute competitor"],
-    tagline: "BeatRoute is a goal-driven AI platform for retail execution. OZZO is the affordable all-in-one CRM + field sales system for SMEs.",
+    tagline:
+      "BeatRoute is a goal-driven AI platform for larger retail brands. OZZO is CRM and field sales for smaller teams, at a public price.",
     verdict:
-      "BeatRoute is a well-regarded, goal-driven AI platform for retail sales and distribution, used by large consumer brands across Asia, Africa and the Middle East, with fast deployment and strong route/visit planning. OZZO targets smaller teams that want field visibility, orders and collections plus a CRM and WhatsApp inbox in one affordable login. Choose BeatRoute for large-brand retail execution; choose OZZO for an SME field team that wants everything in one place.",
+      "BeatRoute is a goal-driven AI platform for retail sales and distribution. It covers field sales, distributor management, van sales, a retailer app and lead management, and its website says 200+ enterprise brands in 20+ countries use it. OZZO is built for smaller teams that want field visibility, orders, collections, a CRM and a shared WhatsApp inbox at a published price. Choose BeatRoute for retail execution at large-brand scale. Choose OZZO for a small or mid-sized field team.",
     bestForThem: "Mid-to-large consumer brands & their retail networks",
-    bestForOzzo: "SMEs & MSMEs wanting CRM + field sales in one",
+    bestForOzzo: "SMEs & MSMEs wanting CRM + field sales at a public price",
     theirStrengths: [
-      "Goal-driven AI that actively nudges reps, distributors and retailers toward targets",
-      "Strong territory segmentation and configurable visit planning",
-      "Fast go-live — deployable in weeks",
-      "Trusted by large brands (Colgate-Palmolive, Perfetti Van Melle, JSW Paints and others) and rated 4.0–4.2 by users",
+      "AI agents that suggest orders, plan visits, check shelf photos and phone retailers for orders",
+      "Lead management built for sales with many people and stages",
+      "Distributor management, van sales, loyalty and a retailer app on web, phone or WhatsApp",
+      "Used by large brands such as Colgate-Palmolive, Perfetti Van Melle and JSW Paints",
     ],
     ozzoWins: [
-      { title: "One platform, not just SFA", body: "BeatRoute focuses on sales & distribution execution. OZZO adds a full CRM (leads, deals, pipelines), a shared WhatsApp inbox and an AI assistant on the same customer record — the front office and the field on one login." },
-      { title: "SME-friendly simplicity & price", body: "BeatRoute is oriented to larger brand networks. OZZO is built so a 5–200-rep team can run it themselves at transparent per-user pricing, with no enterprise contract." },
-      { title: "Easier customisation for a small team", body: "Some BeatRoute users note customization and report-generation limits. OZZO ships custom fields on every record, manage-columns, and 11 built-in reports plus a per-rep DSR out of the box." },
-      { title: "No accounting bolt-on", body: "Outstanding and stock keep themselves as orders and collections happen — no separate accounting tool to reconcile." },
+      { title: "A shared WhatsApp inbox", body: "BeatRoute uses WhatsApp for trade orders. OZZO gives your team one shared inbox on your official number, with an AI assistant, on the same record as leads, visits and orders." },
+      { title: "A public price for small teams", body: "BeatRoute sells per user and module on yearly contracts, with the price on request and no free trial. OZZO publishes its per-user rates and offers a 7-day trial." },
+      { title: "Photo and voice entry for the salesman", body: "OZZO AI fills orders, expenses and other forms from a photo or from speech, and the salesman checks it before saving. It is an optional add-on." },
+      { title: "Outstanding without an accounting link", body: "Outstanding and stock update inside OZZO as orders and collections happen." },
     ],
-    table: sfaBaseRows,
+    table: beatrouteRows,
     chooseThemIf: [
-      "You are a mid-to-large brand running structured retail execution across many outlets",
-      "You want goal-driven AI nudges across distributors, retailers and reps",
-      "Retail-execution depth matters more to you than an integrated CRM",
+      "You are a mid-to-large brand running retail execution across many outlets",
+      "You want AI agents working across distributors, retailers and salesmen",
+      "You need distributor stock, claims, van sales or AI shelf checks",
     ],
     chooseOzzoIf: [
       "You are an SME/MSME wanting CRM, WhatsApp and field sales in one system",
@@ -224,11 +234,11 @@ export const comparisons: Comparison[] = [
       "You want built-in reports and custom fields without vendor configuration cycles",
     ],
     pricingNote:
-      "BeatRoute is sold on quote-based plans oriented to brand-scale deployments. OZZO uses simple per-user pricing matched to team size, quoted on a demo call, with no long lock-in — and because CRM, WhatsApp and field sales are included, there is no separate front-office system to buy.",
+      "BeatRoute sells per user and module on yearly contracts and shares the price on request. OZZO publishes its rates per user on the plans page, with no enterprise contract.",
     faqs: [
-      { q: "Is OZZO a good BeatRoute alternative?", a: "For SMEs and MSMEs, yes. BeatRoute is built for larger brand retail networks; OZZO gives smaller field teams the same field visibility plus a built-in CRM and WhatsApp inbox in one affordable system." },
-      { q: "Does OZZO deploy as fast as BeatRoute?", a: "OZZO is designed to go live in days — a small team can set up customers, products, routes and users themselves, with our team guiding the demo and rollout." },
-      { q: "When is BeatRoute the better fit?", a: "If you're a mid-to-large consumer brand that needs deep, goal-driven retail-execution across many outlets and distributor tiers, BeatRoute's specialization is a real strength." },
+      { q: "Is OZZO a good BeatRoute alternative?", a: "For small and mid-sized teams, yes. Both cover field sales, orders, collections and leads. BeatRoute goes deeper on retail execution and AI agents for large brands. OZZO adds a shared WhatsApp inbox and a published price." },
+      { q: "Does BeatRoute have a CRM?", a: "It has lead and opportunity management with stages, owners and follow-ups. OZZO has leads, deals, pipelines and quotations, plus a shared WhatsApp inbox." },
+      { q: "When is BeatRoute the better fit?", a: "When you are a mid-to-large consumer brand that needs retail execution across many outlets, AI shelf checks, van sales or distributor stock and claims." },
     ],
   },
 
@@ -243,22 +253,22 @@ export const comparisons: Comparison[] = [
     keywords: ["OZZO vs FieldAssist", "FieldAssist alternative", "FieldAssist alternative India", "SME SFA software", "affordable field sales app", "FieldAssist competitor"],
     tagline: "FieldAssist is enterprise FMCG software. OZZO gives SMEs field sales, CRM and WhatsApp in one affordable login.",
     verdict:
-      "FieldAssist is a leading sales-automation and distribution platform for FMCG and CPG brands, with strong retail-audit, route-to-market and AI execution tooling used by names like Coca-Cola and Mars. OZZO is aimed at SMEs and MSMEs that want the field-sales essentials plus a CRM and WhatsApp inbox in one affordable system — without paying for enterprise depth they won't use. Big CPG brand: FieldAssist. Growing SME field team: OZZO.",
+      "FieldAssist is a sales and distribution platform for FMCG and consumer brands, with shelf checks, route planning, distributor management and AI tools. Its website says 700+ enterprises use it. OZZO is for SMEs and MSMEs that want the field-sales essentials with a CRM and a shared WhatsApp inbox, at a published price. Large consumer brand: FieldAssist. Growing field team: OZZO.",
     bestForThem: "Enterprise FMCG/CPG brands & their distribution",
     bestForOzzo: "SMEs & MSMEs across many industries",
     theirStrengths: [
-      "Purpose-built for FMCG/CPG route-to-market at scale — 550+ brands, 100k+ users",
-      "AI Sales Co-Pilot, route optimisation and image-recognition retail audits ('perfect store')",
-      "Demand forecasting and deep distributor / DMS capabilities",
-      "Trusted by large global brands (Coca-Cola, Mars, Philips and others)",
+      "Built for large consumer brands: its website says 700+ enterprises",
+      "AI assistant, route optimisation and shelf checks with image recognition",
+      "Demand forecasting, stock replenishment and full distributor management",
+      "Lead management with scoring, van sales and a retailer app",
     ],
     ozzoWins: [
-      { title: "Right-sized for SMEs", body: "Reviewers note smaller teams can end up paying for depth they won't use. OZZO gives you the field-sales essentials — attendance, visits, routes, orders, collections — without enterprise overhead or an implementation project." },
-      { title: "CRM + WhatsApp included", body: "FieldAssist is an SFA/DMS. OZZO adds a full CRM (leads, deals, pipelines) and a shared WhatsApp inbox with an AI assistant on the same record — one login for the front office and the field." },
-      { title: "Broad industry fit, not just FMCG", body: "OZZO is used well beyond FMCG — agri-inputs, building materials, pharma, manufacturing and more — anywhere a team sells or services on a beat." },
-      { title: "Transparent pricing, no accounting bolt-on", body: "Simple per-user pricing, and outstanding + stock keep themselves so there's no separate accounting integration to buy." },
+      { title: "Right-sized for smaller teams", body: "OZZO gives you attendance, visits, routes, orders and collections without a large rollout." },
+      { title: "Deals, quotations and a WhatsApp inbox", body: "FieldAssist manages leads. OZZO also covers deals, pipelines, quotations and a shared WhatsApp inbox with an AI assistant on the same record." },
+      { title: "Photo and voice entry for the salesman", body: "OZZO AI fills orders, expenses and other forms from a photo or from speech, and the salesman checks it before saving. It is an optional add-on." },
+      { title: "A public price", body: "OZZO shows its per-user rates on the plans page. FieldAssist shares its price on request." },
     ],
-    table: sfaBaseRows,
+    table: fieldassistRows,
     chooseThemIf: [
       "You are an enterprise FMCG/CPG brand with a large distribution network",
       "You need image-recognition retail audits, demand forecasting and a full DMS",
@@ -266,15 +276,15 @@ export const comparisons: Comparison[] = [
     ],
     chooseOzzoIf: [
       "You are an SME/MSME and want field-sales essentials without enterprise depth",
-      "You want a built-in CRM and WhatsApp inbox alongside field tracking",
-      "You sell in an industry beyond FMCG and want one affordable system",
+      "You want deals, quotations and a WhatsApp inbox alongside field tracking",
+      "You want to see the price before you talk to anyone",
     ],
     pricingNote:
-      "FieldAssist is quote-based and geared to enterprise CPG deployments. OZZO uses simple per-user pricing matched to team size, with no enterprise contract — and includes the CRM and WhatsApp layer, so there's no separate front-office tool to add.",
+      "FieldAssist shares its price on request. OZZO publishes its rates per user on the plans page, with no enterprise contract.",
     faqs: [
-      { q: "Is OZZO a good FieldAssist alternative for smaller companies?", a: "Yes. FieldAssist is built for enterprise FMCG/CPG brands; OZZO gives SMEs and MSMEs the field-sales essentials plus a CRM and WhatsApp inbox in one affordable system, without paying for enterprise-scale depth." },
-      { q: "What does FieldAssist do that OZZO doesn't?", a: "FieldAssist offers AI image-recognition retail audits ('perfect store'), demand forecasting and a full enterprise distribution-management suite. If those are core to your route-to-market, FieldAssist's depth is a genuine advantage." },
-      { q: "Is OZZO only for FMCG?", a: "No. OZZO works for any field team — agri-inputs, building materials, pharma, manufacturing, real estate and more — not just FMCG distribution." },
+      { q: "Is OZZO a good FieldAssist alternative for smaller companies?", a: "Yes. FieldAssist is built for large consumer brands. OZZO gives SMEs and MSMEs the field-sales essentials plus a CRM and WhatsApp inbox at a published price." },
+      { q: "What does FieldAssist do that OZZO doesn't?", a: "Shelf checks with AI image recognition, demand forecasting, van sales and full distributor management with stock and claims. If those matter to you, FieldAssist is the stronger choice." },
+      { q: "Does FieldAssist work outside FMCG?", a: "Yes. Its website also lists pharma, building materials, consumer durables, apparel and auto parts. OZZO works across many of the same industries, so compare them on team size, features and price." },
     ],
   },
 
@@ -283,13 +293,14 @@ export const comparisons: Comparison[] = [
     slug: "ozzo-vs-zoho",
     competitor: "Zoho CRM",
     competitorCategory: "General-purpose CRM",
-    metaTitle: "OZZO vs Zoho CRM — native field tracking",
+    metaTitle: "OZZO vs Zoho CRM — for field sales teams",
     metaDescription:
-      "Zoho is a strong, affordable general CRM but needs add-ons for GPS field tracking. OZZO ships CRM, tracking, orders, collections and WhatsApp in one.",
+      "Zoho CRM is a strong general CRM, with field visits through its RouteIQ app. OZZO has attendance, visits, orders and collections in one app.",
     keywords: ["OZZO vs Zoho", "OZZO vs Zoho CRM", "Zoho CRM field sales", "Zoho CRM GPS tracking alternative", "CRM with field force tracking India", "Zoho alternative for field sales"],
-    tagline: "Zoho is a great general CRM. OZZO is a CRM with native field-force tracking, orders and collections built in — no add-ons to stitch.",
+    tagline:
+      "Zoho is a great general CRM with a separate app for field visits. OZZO puts CRM, attendance, visits, orders and collections in one app.",
     verdict:
-      "Zoho CRM is an excellent, affordable general-purpose CRM with a huge feature set and marketplace. But for field sales it has no native GPS/field-force tracking — you add third-party extensions (Badger, SPOTIO, GPS Team Management) and still need separate order/collection tooling. OZZO is a CRM with native selfie-GPS attendance, geo-tagged visits, beat routes, offline orders and field collections built in, plus a WhatsApp inbox. Pure office CRM: Zoho may be enough. Field team on the ground: OZZO is one system instead of several.",
+      "Zoho CRM is an excellent general-purpose CRM with a huge feature set, AI, quotations and sales orders. For field teams Zoho has RouteIQ, its own app for route planning, check-ins and live tracking, which connects to Zoho CRM. OZZO puts selfie-GPS attendance, geo-tagged visits, beat routes, offline orders and field collections in the same app as the CRM, with a shared WhatsApp inbox. Office team, or already on Zoho: choose Zoho. Field team that books orders and collects payments: look at OZZO.",
     bestForThem: "Office-based sales teams, broad CRM customization",
     bestForOzzo: "Field-sales teams needing tracking + orders + CRM in one",
     theirStrengths: [
@@ -299,40 +310,39 @@ export const comparisons: Comparison[] = [
       "Strong workflow automation and reporting for office sales processes",
     ],
     ozzoWins: [
-      { title: "Native field-force tracking (no add-ons)", body: "Zoho CRM has no built-in GPS field tracking — you rely on third-party marketplace apps. OZZO ships selfie + GPS attendance, live location, geo-tagged visits and beat routes natively on its own app, live for both Android and iPhone." },
-      { title: "Orders, collections & outstanding built in", body: "OZZO captures offline orders, collects field payments and self-calculates outstanding and stock — a full sell-collect-distribute flow Zoho CRM doesn't provide on its own." },
-      { title: "WhatsApp shared inbox + AI assistant included", body: "A shared team inbox on your official WhatsApp number with templates and an AI assistant, included with the CRM line — not a separate integration to configure." },
-      { title: "One system instead of a stack", body: "With Zoho you'd combine CRM + a GPS add-on + an orders tool + accounting. OZZO is one login with one customer record for office and field." },
+      { title: "Attendance and visits in the same app", body: "Zoho handles routes and check-ins through RouteIQ, a separate app that you connect to the CRM. OZZO has selfie and GPS attendance, live location, geo-tagged visits and beat routes in one app for Android and iPhone." },
+      { title: "Orders, collections and outstanding together", body: "OZZO takes orders offline, records field payments and works out outstanding and stock by itself. Zoho CRM has sales orders and invoices, and its wider accounting is in Zoho Books." },
+      { title: "A shared WhatsApp inbox with an AI assistant", body: "Both connect to WhatsApp. OZZO's shared inbox and its AI assistant, trained on your own documents, come with the CRM plans." },
+      { title: "Made for distributors and dealers", body: "Trade levels, slab schemes and customer price lists are built in for companies that sell through a channel." },
     ],
     table: [
       { capability: "Leads, deals & pipelines (CRM)", ozzo: "yes", them: "yes" },
       { capability: "Deep CRM customization & workflow automation", ozzo: "partial", them: "yes", note: "Zoho's automation depth and marketplace breadth are a genuine strength." },
-      { capability: "Native GPS attendance & field tracking", ozzo: "yes", them: "no", note: "Zoho CRM needs third-party extensions (Badger, SPOTIO, etc.) for field GPS." },
-      { capability: "Geo-tagged visits & beat routes", ozzo: "yes", them: "no" },
-      { capability: "Offline order capture", ozzo: "yes", them: "no" },
-      { capability: "Field payment collection & auto-outstanding", ozzo: "yes", them: "no" },
-      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial", note: "Zoho offers WhatsApp integrations; OZZO ships a shared inbox + KB-trained AI assistant in the CRM line." },
-      { capability: "Distributor / dealer / retailer trade levels", ozzo: "yes", them: "no" },
-      { capability: "Works fully offline in the field", ozzo: "yes", them: "no" },
+      { capability: "GPS attendance & field tracking", ozzo: "yes", them: "partial", note: "Zoho has live tracking and check-ins in RouteIQ, a separate app that connects to Zoho CRM. We did not see selfie attendance." },
+      { capability: "Geo-tagged visits & beat routes", ozzo: "yes", them: "yes", note: "Through RouteIQ. Check which Zoho CRM edition includes it." },
+      { capability: "Offline order capture", ozzo: "yes", them: "partial", note: "Zoho CRM has sales orders, and its phone app can update records offline. We did not see offline order booking described." },
+      { capability: "Field payment collection & auto-outstanding", ozzo: "yes", them: "partial", note: "Not mentioned for field staff on the pages we read." },
+      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial", note: "Zoho CRM connects to WhatsApp Business and several users can work on one number. Its AI, Zia, is a separate feature." },
+      { capability: "Distributor / dealer / retailer trade levels", ozzo: "yes", them: "partial", note: "Zoho CRM has price books. We did not see trade levels or slab schemes." },
       { capability: "Broader business suite (accounting, helpdesk, HR)", ozzo: "no", them: "yes", note: "Zoho's wider ecosystem is a real advantage if you want one vendor for everything." },
-      dmsPortalRow,
+      { capability: "Distributor & dealer portal at a published per-login price", ozzo: "yes", them: "partial", note: "Zoho CRM can open a portal for customers, partners and vendors. We did not see trade ordering with schemes and credit limits." },
     ],
     chooseThemIf: [
       "Your sales team is office-based and you want maximum CRM customization",
       "You want the broader Zoho ecosystem (Books, Desk, People) from one vendor",
-      "You don't need native field-force tracking, orders or collections",
+      "You need route planning and check-ins, but not attendance, schemes or collections",
     ],
     chooseOzzoIf: [
-      "You have reps in the field and need native GPS tracking, visits and routes",
-      "You need offline order capture, field collections and auto-outstanding",
-      "You want CRM + field sales + WhatsApp in one login, not a CRM plus add-ons",
+      "You want attendance, visits and routes in the same app as your CRM",
+      "You need offline order booking, field collections and automatic outstanding",
+      "You sell through distributors and dealers with schemes and price lists",
     ],
     pricingNote:
-      "Zoho CRM has transparent, affordable per-user tiers — but a field team typically adds a GPS-tracking extension and a separate orders/collections tool on top, and often accounting too. OZZO's per-user price includes native field tracking, orders, collections and WhatsApp, so the all-in cost for a field team is usually simpler and lower.",
+      "Zoho CRM has clear per-user prices and a free edition for up to 3 users. When you compare, include RouteIQ and any other app your field team needs. OZZO's per-user rates are on the plans page. The CRM + SFA plan covers CRM, field tracking, orders, collections and WhatsApp.",
     faqs: [
-      { q: "Does Zoho CRM have built-in field-force GPS tracking?", a: "Not natively. Zoho CRM relies on third-party marketplace extensions (such as Badger Maps, SPOTIO or GPS Team Management) for real-time field tracking. OZZO ships selfie + GPS attendance, live location and geo-tagged visits natively." },
-      { q: "Is OZZO a Zoho CRM alternative for field sales?", a: "Yes — specifically for field teams. If your reps work on the ground and you need tracking, offline orders and collections alongside your CRM, OZZO combines all of it in one system instead of a CRM plus several add-ons." },
-      { q: "When is Zoho CRM the better choice?", a: "If your team is office-based, you want the deepest CRM customization and workflow automation, or you want Zoho's wider suite (Books, Desk, People) from a single vendor, Zoho CRM is a strong pick." },
+      { q: "Does Zoho CRM have field-force GPS tracking?", a: "Yes, through RouteIQ, Zoho's own route planning app. It has check-ins, live tracking and route plans, and it connects to Zoho CRM. OZZO has selfie and GPS attendance, live location and geo-tagged visits in the same app as the CRM." },
+      { q: "Is OZZO a Zoho CRM alternative for field sales?", a: "Yes, if your salesmen book orders and collect payments in the field. OZZO has attendance, visits, offline orders and collections beside the CRM. If you mainly need a CRM with route planning, Zoho may be enough." },
+      { q: "When is Zoho CRM the better choice?", a: "If your team is office-based, you want the deepest customization and automation, or you want accounting, helpdesk and HR from the same vendor." },
     ],
   },
 
@@ -343,36 +353,37 @@ export const comparisons: Comparison[] = [
     competitorCategory: "Enterprise CRM platform",
     metaTitle: "OZZO vs Salesforce — the SME alternative",
     metaDescription:
-      "Salesforce is the most powerful enterprise CRM, but costly and complex for an Indian SME. OZZO is an India-built CRM and field sales platform.",
+      "Salesforce is a powerful CRM with plans from small business to enterprise. OZZO is an India-built CRM and field sales platform for smaller teams.",
     keywords: ["OZZO vs Salesforce", "Salesforce alternative India", "Salesforce alternative for SME", "affordable CRM India", "field sales CRM India", "Salesforce for small business India"],
-    tagline: "Salesforce is the most powerful enterprise CRM. OZZO is the affordable, India-built field-sales platform an SME can run without an admin.",
+    tagline:
+      "Salesforce is a very powerful CRM platform. OZZO is an India-built CRM and field-sales app that a small team can run by itself.",
     verdict:
-      "Salesforce is the most powerful and extensible CRM in the world — the right choice for large enterprises with complex processes and the budget and admin team to run it. For most Indian SMEs, though, the total cost of ownership (often 3–5× the licence), USD pricing, weeks-long implementation and need for a dedicated admin make it heavy to start with. OZZO is India-built for SME field sales: CRM, native field tracking, orders, collections and WhatsApp in one affordable system that goes live in days. Enterprise: Salesforce. Indian SME field team: OZZO.",
+      "Salesforce is one of the most powerful CRM platforms in the world. It has small-business plans with prices in rupees, and its Consumer Goods Cloud adds store visits, route planning and offline orders for large brands. OZZO is made for Indian SME field sales: CRM, attendance, visits, orders, collections and WhatsApp in one system, at a published price. Large company with complex processes: Salesforce. Indian SME field team: OZZO.",
     bestForThem: "Large enterprises with complex, custom processes",
     bestForOzzo: "Indian SMEs & MSMEs with field sales teams",
     theirStrengths: [
-      "The most powerful, extensible CRM platform available, with a vast ecosystem (AppExchange)",
-      "Enterprise-grade customization, automation, analytics and AI (Einstein)",
-      "Deep integrations and a global partner network",
-      "Scales to the largest, most complex sales organizations",
+      "A very powerful CRM platform with a vast app marketplace",
+      "Deep customization, automation, analytics and AI (Agentforce)",
+      "Consumer Goods Cloud for store visits, route planning and offline orders",
+      "A global partner network, and it scales to very large sales teams",
     ],
     ozzoWins: [
-      { title: "Affordable and India-built", body: "No USD pricing, no 3–5× total-cost surprise, no lakhs-scale implementation. Transparent per-user pricing in INR, matched to your team size." },
-      { title: "Live in days, no admin required", body: "Salesforce typically needs a dedicated admin and a multi-week implementation. A small OZZO team sets up customers, products, routes and users themselves, guided by our team." },
-      { title: "Native field sales, not an add-on", body: "Selfie-GPS attendance, geo-tagged visits, beat routes, offline orders and field collections are built in — with Salesforce these are extra clouds, add-ons or custom builds." },
-      { title: "WhatsApp + no accounting bolt-on", body: "A shared WhatsApp inbox with an AI assistant is included, and outstanding and stock keep themselves — capabilities that would be additional projects on Salesforce." },
+      { title: "Field sales in the normal plan", body: "Salesforce offers store visits and offline orders through Consumer Goods Cloud, a separate product for consumer brands. In OZZO, attendance, visits, beat routes, orders and collections come with the SFA plan." },
+      { title: "Simple enough to run yourself", body: "A small team can set up customers, products, routes and users in OZZO, with our team guiding them." },
+      { title: "Selfie-GPS attendance and beat routes", body: "OZZO is built around the salesman's day, from punch-in and visits to orders, payments and expenses." },
+      { title: "Outstanding and WhatsApp included", body: "OZZO works out outstanding and stock from orders and collections. A shared WhatsApp inbox with an AI assistant comes with the CRM plans." },
     ],
     table: [
       { capability: "Leads, deals & pipelines (CRM)", ozzo: "yes", them: "yes" },
-      { capability: "Enterprise customization & automation depth", ozzo: "partial", them: "yes", note: "Salesforce's platform depth and AppExchange are unmatched for complex enterprises." },
-      { capability: "Native field-force GPS & attendance", ozzo: "yes", them: "no", note: "Requires additional clouds/add-ons or custom development on Salesforce." },
-      { capability: "Offline order capture & field collections", ozzo: "yes", them: "no" },
-      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial" },
-      { capability: "Auto outstanding & stock (no accounting bolt-on)", ozzo: "yes", them: "no" },
-      { capability: "Goes live in days without a dedicated admin", ozzo: "yes", them: "no" },
-      { capability: "Transparent INR per-user pricing", ozzo: "yes", them: "no", note: "Salesforce is USD-priced with implementation costs that often run to lakhs." },
+      { capability: "Enterprise customization & automation depth", ozzo: "partial", them: "yes", note: "Salesforce's platform depth and marketplace are a genuine strength." },
+      { capability: "Field-force GPS & attendance", ozzo: "yes", them: "partial", note: "Salesforce offers visit planning and maps in other products. We did not see selfie attendance." },
+      { capability: "Offline order capture & field collections", ozzo: "yes", them: "partial", note: "Available in Consumer Goods Cloud, a separate product for consumer brands." },
+      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial", note: "WhatsApp messaging and AI are available. What you get depends on the product and plan." },
+      { capability: "Auto outstanding & stock (no accounting bolt-on)", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
+      { capability: "Small teams can start without an admin", ozzo: "yes", them: "partial", note: "Salesforce has small-business suites for a quick start. Its larger products usually need setup help." },
+      { capability: "Published per-user pricing in rupees", ozzo: "yes", them: "yes" },
       { capability: "Scales to the largest global enterprises", ozzo: "partial", them: "yes" },
-      dmsPortalRow,
+      { capability: "Distributor & dealer portal at a published per-login price", ozzo: "yes", them: "partial", note: "Salesforce sells partner portals as separate products." },
     ],
     chooseThemIf: [
       "You are a large enterprise with complex, highly custom sales processes",
@@ -380,16 +391,16 @@ export const comparisons: Comparison[] = [
       "You need the deepest platform extensibility and enterprise integrations",
     ],
     chooseOzzoIf: [
-      "You are an Indian SME/MSME that wants to go live in days, not months",
-      "You want native field tracking, orders and collections without add-ons",
-      "You want affordable INR pricing and no dedicated admin overhead",
+      "You are an Indian SME/MSME and want to start in days",
+      "You want attendance, visits, orders and collections in one plan",
+      "You do not have a CRM admin and do not want to hire one",
     ],
     pricingNote:
-      "Independent guides put Salesforce's total cost of ownership at roughly 3–5× the per-seat licence once implementation, admin and add-ons are included, with implementation for an Indian SME often running into lakhs. OZZO is transparent per-user pricing in INR with no implementation project — for a field-sales SME the all-in cost is dramatically lower.",
+      "Salesforce publishes prices in rupees for its small-business and sales plans. Its field product for consumer brands is a separate purchase, so add that, plus any setup work, before you compare. OZZO's per-user rates are on the plans page, and field sales is part of the SFA plan.",
     faqs: [
-      { q: "Is OZZO a good Salesforce alternative for Indian SMEs?", a: "Yes. Salesforce is built for large enterprises; OZZO is built for Indian SMEs and MSMEs. It gives you a CRM plus native field sales and WhatsApp in one affordable, INR-priced system that goes live in days without a dedicated admin." },
-      { q: "Why is Salesforce considered expensive for small businesses?", a: "Independent guides note the total cost of ownership is often 3–5× the licence fee once implementation, USD pricing, add-ons and a required admin are included — which is why many consider it the wrong CRM to start with for Indian SMBs." },
-      { q: "When is Salesforce the better choice?", a: "For large enterprises with complex, highly customized processes, deep integration needs and the budget and team to run it, Salesforce's power and extensibility are unmatched." },
+      { q: "Is OZZO a good Salesforce alternative for Indian SMEs?", a: "Yes, if you have a field team. OZZO gives you a CRM, attendance, visits, orders, collections and WhatsApp in one system that a small team can run itself." },
+      { q: "Can Salesforce manage field sales?", a: "Yes. Its Consumer Goods Cloud has store visits, route planning and offline orders. It is a separate product made for consumer brands, so check the price and setup work for your team size." },
+      { q: "When is Salesforce the better choice?", a: "For large companies with complex processes, deep integration needs, and the budget and team to run it." },
     ],
   },
 
@@ -462,7 +473,7 @@ export const comparisons: Comparison[] = [
     ],
     ozzoWins: [
       { title: "Grows beyond tracking", body: "OZZO adds a full CRM (leads, deals, pipelines), so tracking is one part of a system that also wins and keeps customers — not the whole product." },
-      { title: "Orders, collections & outstanding", body: "Capture orders offline, collect field payments and watch a self-calculating outstanding and stock — the sell-collect flow a pure tracking app doesn't cover." },
+      { title: "Orders, collections & outstanding", body: "Capture orders offline, collect field payments and watch a self-calculating outstanding and stock — which FieldSense does not mention on its website." },
       { title: "WhatsApp CRM included", body: "A shared WhatsApp inbox with templates and an AI assistant on your official number — customer conversations live on the same record as visits and orders." },
       { title: "Distribution & 11 reports + DSR", body: "Trade levels, schemes and price lists for channel sales, plus 11 built-in reports and a per-rep Daily Sales Report to manage by facts." },
     ],
@@ -491,56 +502,57 @@ export const comparisons: Comparison[] = [
     slug: "ozzo-vs-trackolap",
     competitor: "TrackOlap",
     competitorCategory: "Employee monitoring, HR & sales suite",
-    metaTitle: "OZZO vs TrackOlap — focused vs broad suite",
+    metaTitle: "OZZO vs TrackOlap — sales depth or breadth",
     metaDescription:
-      "TrackOlap bundles sales CRM, HR, monitoring and helpdesk. OZZO is a purpose-built field sales platform with deeper orders, collections and distribution.",
+      "TrackOlap covers sales CRM, HR, monitoring and helpdesk. OZZO is a field sales platform with orders, collections, schemes and distributor levels.",
     keywords: ["OZZO vs TrackOlap", "TrackOlap alternative", "TrackOlap alternative India", "field sales vs employee monitoring", "CRM with field sales", "TrackOlap competitor"],
-    tagline: "TrackOlap spans HR, monitoring and sales. OZZO goes deep on field sales — CRM, orders, collections, distribution and WhatsApp.",
+    tagline:
+      "TrackOlap covers HR, monitoring and sales. OZZO goes deep on field sales: orders, collections, schemes and distributors.",
     verdict:
-      "TrackOlap is a broad business-automation suite — sales CRM plus HR/payroll, remote-team monitoring and an IT help desk — useful if you want one vendor across very different functions. OZZO is purpose-built for field sales: a CRM with pipelines, selfie-GPS attendance, offline orders, field collections with auto-outstanding, distributor trade levels and a WhatsApp inbox. Want one tool spanning HR, monitoring and sales: TrackOlap. Want depth in field sales & distribution: OZZO.",
+      "TrackOlap is a broad suite: sales CRM, live tracking, order booking and WhatsApp CRM, plus HR and payroll, staff monitoring and an IT help desk. It suits a company that wants one vendor across very different jobs. OZZO is made for field sales and distribution: CRM, selfie-GPS attendance, offline orders, collections with automatic outstanding, trade schemes, price lists and distributor levels. HR, monitoring and sales together: TrackOlap. Selling through distributors and dealers: OZZO.",
     bestForThem: "Teams wanting HR + monitoring + sales from one vendor",
     bestForOzzo: "Field-sales & distribution teams wanting real depth",
     theirStrengths: [
-      "Genuinely broad — sales CRM, HR/payroll, remote monitoring and IT help desk in one",
-      "Integrated payroll and attendance for HR teams",
-      "Employee-monitoring and productivity analytics for remote/office staff",
-      "Module-based pricing — pay only for the parts you use",
+      "Genuinely broad: sales CRM, HR and payroll, remote monitoring and IT help desk",
+      "Lead and opportunity management, order booking and a WhatsApp CRM",
+      "AI face recognition and geo-fence for attendance",
+      "Prices shown by module on its website, with a 7-day free trial",
     ],
     ozzoWins: [
-      { title: "Built for field sales, not spread thin", body: "OZZO focuses on winning customers and running a field team well — so orders, collections, outstanding, schemes, price lists and distributor levels are first-class, not a light module in a wide suite." },
-      { title: "WhatsApp CRM + AI assistant", body: "A shared WhatsApp inbox with an AI assistant on your official number — customer conversations on the same record as leads, visits and orders." },
-      { title: "Sell-collect-distribute flow", body: "Offline order capture, branded quotations, field collections and self-calculating outstanding, plus distributor/dealer/retailer trade levels — the full channel-sales flow." },
-      { title: "11 reports + DSR made for sales", body: "Sales-focused analytics — orders, sales, payments, visits, ageing — plus a per-rep Daily Sales Report, rather than general workforce dashboards." },
+      { title: "Schemes, price lists and trade levels", body: "OZZO has slab schemes, customer price lists and distributor, dealer and retailer levels built in. We did not see these on TrackOlap's website." },
+      { title: "Collections with automatic outstanding", body: "Every order and payment updates what the customer owes, with ageing reports and credit limits." },
+      { title: "AI for the salesman's typing", body: "OZZO AI fills orders, expenses and other forms from a photo or from speech, and the salesman checks it before saving. It is an optional add-on." },
+      { title: "A portal for your distributors", body: "With the DMS add-on, distributors and dealers log in, place their own orders and see their outstanding." },
     ],
     table: [
       { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "yes" },
-      { capability: "Selfie-GPS attendance & live field tracking", ozzo: "yes", them: "yes" },
-      { capability: "Offline order capture, dispatch & branded PDF", ozzo: "yes", them: "partial" },
-      { capability: "Field payment collection & self-calculating outstanding", ozzo: "yes", them: "no" },
-      { capability: "Distributor / dealer / retailer trade levels, schemes & price lists", ozzo: "yes", them: "no" },
-      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "no" },
-      { capability: "HR: payroll & full HRMS", ozzo: "partial", them: "yes", note: "Payroll and deep HRMS are TrackOlap's territory; OZZO covers attendance, leave, holiday and announcements, not payroll." },
-      { capability: "Remote-employee monitoring & productivity analytics", ozzo: "no", them: "yes", note: "OZZO is a field-sales platform, not a screen/activity-monitoring tool." },
+      { capability: "Selfie-GPS attendance & live field tracking", ozzo: "yes", them: "yes", note: "TrackOlap also has AI face recognition." },
+      { capability: "Offline order capture, dispatch & branded PDF", ozzo: "yes", them: "partial", note: "TrackOlap books orders at the counter. We did not see offline order booking described." },
+      { capability: "Field payment collection & self-calculating outstanding", ozzo: "yes", them: "partial", note: "TrackOlap has payment follow-ups, and loan collection for finance companies. We did not see automatic outstanding." },
+      { capability: "Distributor / dealer / retailer trade levels, schemes & price lists", ozzo: "yes", them: "partial", note: "It covers dealer visits. We did not see schemes or price lists." },
+      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial", note: "TrackOlap has a WhatsApp CRM that saves chats against the lead and sends replies to the right person. We did not see an AI assistant for chats." },
+      { capability: "HR: payroll & full HRMS", ozzo: "partial", them: "yes", note: "OZZO covers attendance, leave, holiday and announcements, not payroll." },
+      { capability: "Remote-employee monitoring & productivity analytics", ozzo: "no", them: "yes", note: "OZZO is a field-sales platform, not a screen-monitoring tool." },
       { capability: "IT help desk / ticketing", ozzo: "no", them: "yes" },
       { capability: "11 built-in sales reports + per-rep DSR", ozzo: "yes", them: "partial" },
       dmsPortalRow,
     ],
     chooseThemIf: [
-      "You want HR/payroll, employee monitoring and sales from a single vendor",
+      "You want HR, payroll, staff monitoring and sales from a single vendor",
       "Employee productivity monitoring is a core requirement",
-      "Your sales needs are light and breadth matters more than depth",
+      "You need leads, orders and WhatsApp, but not trade schemes or distributor levels",
     ],
     chooseOzzoIf: [
-      "Field sales and distribution are your core, and you want real depth there",
-      "You need orders, collections, outstanding, schemes and trade levels",
-      "You want WhatsApp CRM and a real sales pipeline on one record",
+      "You sell through distributors, dealers or retailers",
+      "You need schemes, price lists, collections and automatic outstanding",
+      "You want distributors to log in and place their own orders",
     ],
     pricingNote:
-      "TrackOlap prices by module, so cost depends on how many of its suites (sales, HR, monitoring, help desk) you turn on. OZZO is per-user for a focused field-sales platform. If you specifically need HR/payroll and monitoring too, TrackOlap's breadth may consolidate vendors; if field sales is the job, OZZO's depth is the better value.",
+      "TrackOlap shows its prices by module, so the cost depends on how many modules you use. OZZO also publishes its rates, per user and plan. If you need payroll and staff monitoring too, TrackOlap may replace more than one tool. If selling through a channel is the job, compare the two on schemes, collections and distributor ordering.",
     faqs: [
-      { q: "Is OZZO a good TrackOlap alternative for sales teams?", a: "Yes. TrackOlap is a broad suite covering HR, monitoring and sales; OZZO is purpose-built for field sales and distribution, with deeper orders, collections, trade levels and a WhatsApp CRM." },
-      { q: "Does OZZO do payroll and employee monitoring like TrackOlap?", a: "No — OZZO covers attendance, leave, holiday and announcements, but not payroll or screen/activity monitoring. If those are core needs, TrackOlap's suite is the broader fit." },
-      { q: "When is TrackOlap the better choice?", a: "When you want to consolidate HR/payroll, remote-employee monitoring and a light CRM under one vendor, TrackOlap's breadth is a genuine advantage." },
+      { q: "Is OZZO a good TrackOlap alternative for sales teams?", a: "Yes, mainly for companies that sell through distributors and dealers. Both have CRM, tracking, orders and WhatsApp. OZZO adds schemes, price lists, trade levels and automatic outstanding." },
+      { q: "Does OZZO do payroll and employee monitoring like TrackOlap?", a: "No. OZZO covers attendance, leave, holiday and announcements, but not payroll or screen monitoring. If you need those, TrackOlap is the broader fit." },
+      { q: "When is TrackOlap the better choice?", a: "When you want HR, payroll, staff monitoring, help desk and a sales CRM from one vendor." },
     ],
   },
 
@@ -601,38 +613,38 @@ export const comparisons: Comparison[] = [
     keywords: ["OZZO vs mAssist", "mAssist alternative", "mAssist CRM alternative", "affordable SFA for SME", "all-in-one field sales platform", "mAssist competitor"],
     tagline: "mAssist is enterprise SFA for large distribution networks. OZZO is the affordable all-in-one CRM + field sales platform for SMEs.",
     verdict:
-      "mAssist is an AI-powered sales-force-automation platform built for large FMCG, CPG and pharma enterprises with complex multi-tier distribution — 350+ enterprise customers and 125,000+ daily users. OZZO targets SMEs and MSMEs that want field-sales visibility plus a built-in CRM and WhatsApp inbox in one affordable system, without an enterprise rollout. Large multi-tier distribution: mAssist. Growing SME field team that also wants a CRM and WhatsApp: OZZO.",
+      "mAssist is a sales and distribution platform for large FMCG, pharma and other brands with many distributor levels. It includes field sales, distributor management, van sales, its own CRM and an AI assistant called mAIsy. Its website says 400+ enterprise customers and 125,000+ users. OZZO is for SMEs and MSMEs that want field sales, CRM and a shared WhatsApp inbox at a published price, without a large rollout.",
     bestForThem: "Large FMCG/CPG/pharma enterprises, complex distribution",
-    bestForOzzo: "SMEs & MSMEs wanting CRM + field sales in one",
+    bestForOzzo: "SMEs & MSMEs wanting CRM + field sales at a public price",
     theirStrengths: [
-      "Built for enterprise-scale, multi-tier Indian distribution networks",
-      "AI-driven automated reporting and deviation analysis",
-      "Geo-fencing with face-detection attendance and offline-first design",
-      "ERP / CRM / HRMS integrations for large IT landscapes",
+      "Built for large, multi-level Indian distribution networks",
+      "mAIsy, an AI assistant that answers questions about live sales data",
+      "Geo-fencing with face-detection attendance, and an app that works offline",
+      "Its own CRM, plus links to ERP, Tally and HR systems",
     ],
     ozzoWins: [
-      { title: "CRM + WhatsApp built in", body: "mAssist is SFA that integrates with external CRM/ERP. OZZO ships the CRM (leads, deals, pipelines) and a shared WhatsApp inbox with an AI assistant on the same record — no separate front office to integrate." },
-      { title: "Right-sized for SMEs", body: "OZZO deploys in days and a small team can run it without an enterprise implementation project or a dedicated admin." },
-      { title: "No accounting bolt-on", body: "Outstanding and stock keep themselves as orders and collections happen — no ERP integration required to keep the numbers right." },
-      { title: "Transparent, affordable pricing", body: "Simple per-user pricing matched to team size, with no enterprise contract or minimum commitment." },
+      { title: "A shared WhatsApp inbox", body: "mAssist's CRM sends WhatsApp messages. OZZO gives your team one shared inbox on your official number, with an AI assistant, on the same record as leads, visits and orders." },
+      { title: "Right-sized for SMEs", body: "OZZO can go live in days, and a small team can run it without a full-time admin." },
+      { title: "Photo and voice entry for the salesman", body: "OZZO AI fills orders, expenses and other forms from a photo or from speech, and the salesman checks it before saving. It is an optional add-on." },
+      { title: "A public price", body: "OZZO shows its per-user rates on the plans page. We did not see a price on mAssist's website." },
     ],
-    table: sfaBaseRows,
+    table: massistRows,
     chooseThemIf: [
-      "You are a large FMCG/CPG/pharma brand with complex multi-tier distribution",
-      "You need enterprise AI reporting and deep ERP/HRMS integrations",
-      "You have the scale and team for an enterprise SFA deployment",
+      "You are a large FMCG, consumer or pharma brand with many distributor levels",
+      "You need van sales, distributor stock and ERP links",
+      "You have the scale and team for an enterprise rollout",
     ],
     chooseOzzoIf: [
       "You are an SME/MSME with a field team of 5–200 reps",
-      "You want a built-in CRM and WhatsApp inbox, not just SFA",
-      "You want to go live in days with transparent, affordable pricing",
+      "You want a shared WhatsApp inbox with your CRM and field app",
+      "You want to see the price first and go live in days",
     ],
     pricingNote:
-      "mAssist is an enterprise platform, quoted per deployment and geared to large distribution networks. OZZO uses simple per-user pricing matched to your team size, with no enterprise contract — and because the CRM and WhatsApp layer are included, there's no separate front-office system to buy alongside it.",
+      "We did not see a price on mAssist's website, so ask them for a quote. OZZO publishes its rates per user on the plans page, with no enterprise contract.",
     faqs: [
-      { q: "Is OZZO a good mAssist alternative for smaller companies?", a: "Yes. mAssist is built for large FMCG/CPG/pharma enterprises; OZZO gives SMEs and MSMEs field-sales visibility plus a built-in CRM and WhatsApp inbox in one affordable system, without an enterprise rollout." },
-      { q: "What does OZZO include that mAssist leaves to integrations?", a: "A built-in CRM (leads, deals, pipelines), a shared WhatsApp inbox with an AI assistant, and self-calculating outstanding and stock — so you don't integrate a separate CRM, messaging tool or accounting system." },
-      { q: "When is mAssist the better choice?", a: "For large enterprises running complex, multi-tier distribution that need enterprise AI reporting and deep ERP/HRMS integration, mAssist's scale is a genuine fit." },
+      { q: "Is OZZO a good mAssist alternative for smaller companies?", a: "Yes. mAssist is built for large brands. OZZO gives SMEs and MSMEs field sales, a CRM and a WhatsApp inbox at a published price, without a large rollout." },
+      { q: "Does mAssist have a CRM?", a: "Yes. It has its own CRM and lead management product, with WhatsApp, email and SMS messages. OZZO has leads, deals, pipelines and quotations, plus a shared WhatsApp team inbox." },
+      { q: "When is mAssist the better choice?", a: "For large companies with many distributor levels that need van sales, distributor stock and links to ERP and HR systems." },
     ],
   },
 
@@ -643,54 +655,56 @@ export const comparisons: Comparison[] = [
     competitorCategory: "All-in-one sales & distribution (SFA + CRM + DMS)",
     metaTitle: "OZZO vs Koops — all-in-one platforms",
     metaDescription:
-      "Both are all-in-one platforms for Indian SMEs. Koops leans on DMS and native Tally; OZZO leans on WhatsApp CRM, an AI assistant and workforce depth.",
+      "Both are all-in-one platforms for Indian businesses. Koops is strong on Tally and distributor ordering; OZZO on WhatsApp inbox and AI entry.",
     keywords: ["OZZO vs Koops", "Koops alternative", "Koops alternative India", "all-in-one SFA CRM DMS", "sales distribution software SME", "Koops competitor"],
-    tagline: "Koops and OZZO are both all-in-one for Indian SMEs. Koops leans on DMS + native Tally; OZZO leans on WhatsApp CRM, AI and workforce depth.",
+    tagline:
+      "Koops and OZZO are both all-in-one. Koops is strong on Tally, inventory and van sales. OZZO is strong on WhatsApp chats, AI entry and workforce.",
     verdict:
-      "Koops and OZZO are the closest match on this list — both are all-in-one sales & distribution platforms for Indian SMEs, both go live in days, both avoid heavy implementation. Koops leans into a distributor-management system with dealer self-service ordering and native Tally accounting integration. OZZO leans into a WhatsApp shared inbox with an AI assistant, deep workforce tracking (selfie-GPS attendance, geo-fencing, 11 reports + DSR) and a self-calculating outstanding that removes the need for an accounting bolt-on. This one comes down to emphasis — read both columns closely.",
-    bestForThem: "SMEs wanting DMS dealer self-service + native Tally",
-    bestForOzzo: "SMEs wanting WhatsApp CRM + AI + workforce depth",
+      "Koops and OZZO are the closest match on this list. Both have field sales, CRM with pipelines, a distributor portal, schemes and price lists, and both publish a price. Koops adds two-way Tally sync, inventory, van sales, WhatsApp bot ordering and AI order suggestions. OZZO adds a shared WhatsApp team inbox with an AI assistant, photo and voice entry (an optional add-on), selfie attendance and outstanding that works without accounting software. This one comes down to what matters most to you, so try both.",
+    bestForThem: "Businesses wanting Tally sync, inventory and van sales",
+    bestForOzzo: "Businesses wanting a WhatsApp inbox, AI entry and workforce depth",
     theirStrengths: [
-      "Genuinely all-in-one: SFA + CRM + DMS + inventory in one platform",
-      "Distributor-management system with dealer self-service ordering",
-      "Native Tally integration for businesses that run their books in Tally",
-      "Self-service customization, transparent published pricing and a no-lock-in, live-in-days pitch",
+      "Genuinely all-in-one: field sales, CRM, distributor portal and inventory",
+      "Two-way Tally sync, plus links to SAP and Zoho Books",
+      "Distributors order by web portal, phone app or WhatsApp bot",
+      "Van sales, AI order suggestions, a published starting price and a free start",
     ],
     ozzoWins: [
-      { title: "WhatsApp shared inbox + AI assistant", body: "OZZO includes a shared inbox on your official WhatsApp number with templates and an AI assistant trained on your own knowledge base — customer conversations on the same record as orders and visits." },
-      { title: "Deep workforce visibility", body: "Selfie + GPS attendance, live location, geo-fenced check-ins, a Tracking Health screen, beat routes, leave and holiday — a full field-workforce layer, not just order capture." },
-      { title: "No accounting bolt-on, by design", body: "Rather than integrating Tally, OZZO self-calculates outstanding and stock from every order and collection — the numbers are already right without an accounting sync." },
-      { title: "Reports, price lists & schemes depth", body: "11 built-in reports plus a per-rep Daily Sales Report, a customer-specific price-list engine, trade schemes and multi-unit ordering — breadth to manage by facts." },
+      { title: "A shared WhatsApp inbox with an AI assistant", body: "Koops automates WhatsApp follow-ups and takes orders through a bot. OZZO gives your team one shared inbox, with an AI assistant that answers from your own documents." },
+      { title: "Photo and voice entry", body: "OZZO AI fills orders, expenses and other forms from a photo or from speech, and the salesman checks it before saving. It is an optional add-on." },
+      { title: "Workforce depth", body: "Selfie and GPS attendance, live location, geo-fenced punch, a Tracking Health screen, shifts, leave and holidays." },
+      { title: "Outstanding without accounting software", body: "OZZO works out outstanding and stock from every order and collection. You do not need Tally for the numbers to be right." },
     ],
     table: [
       { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "yes" },
       { capability: "Offline order capture & field collections", ozzo: "yes", them: "yes" },
       { capability: "Distributor / dealer / retailer trade levels & schemes", ozzo: "yes", them: "yes" },
-      { capability: "Customer-specific price lists", ozzo: "yes", them: "partial" },
-      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "no" },
-      { capability: "Selfie-GPS attendance, geo-fencing & workforce tracking", ozzo: "yes", them: "partial", note: "OZZO ships a deep field-workforce layer; Koops centres on sales & distribution." },
-      { capability: "Dealer self-service ordering portal (DMS)", ozzo: "partial", them: "yes", note: "Koops offers dealer self-service ordering; OZZO's ordering is rep- and admin-driven." },
-      { capability: "Native Tally accounting integration", ozzo: "no", them: "yes", note: "Koops integrates Tally; OZZO instead self-calculates outstanding and stock so no accounting sync is needed." },
+      { capability: "Customer-specific price lists", ozzo: "yes", them: "yes" },
+      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial", note: "Koops has WhatsApp follow-ups and bot ordering. We did not see a shared team inbox." },
+      { capability: "GPS attendance, geo-fencing & live location", ozzo: "yes", them: "yes", note: "OZZO also takes a selfie at punch-in. We did not see that on Koops' website." },
+      { capability: "Dealer self-service ordering portal (DMS)", ozzo: "yes", them: "yes", note: "In OZZO this is the DMS add-on." },
+      { capability: "Tally accounting integration", ozzo: "no", them: "yes", note: "Koops syncs with Tally both ways. OZZO works out outstanding and stock by itself." },
+      { capability: "Van sales", ozzo: "no", them: "yes" },
       { capability: "11 built-in reports + per-rep DSR", ozzo: "yes", them: "partial" },
       { capability: "Live in days, no heavy implementation", ozzo: "yes", them: "yes" },
-      dmsPortalRow,
+      { capability: "Published price for the distributor portal", ozzo: "yes", them: "yes", note: "Both publish one. The plans are built differently, so compare them for your number of distributors." },
     ],
     chooseThemIf: [
-      "Dealer self-service ordering (a DMS portal) is important to you",
-      "You run your accounting in Tally and want a native integration",
-      "Distribution management is your primary focus over CRM/WhatsApp",
+      "You run your accounts in Tally and want two-way sync",
+      "You need van sales or a full inventory module",
+      "You want distributors to order through a WhatsApp bot",
     ],
     chooseOzzoIf: [
-      "You want a WhatsApp shared inbox and an AI assistant built in",
-      "You want deep workforce tracking — selfie-GPS attendance, geo-fencing, DSR",
-      "You'd rather outstanding and stock self-calculate than sync to Tally",
+      "You want one shared WhatsApp inbox with an AI assistant",
+      "You want salesmen to fill orders and expenses by photo or voice",
+      "You want deep workforce tracking with selfie attendance",
     ],
     pricingNote:
-      "Both Koops and OZZO are affordable, transparent, no-lock-in platforms aimed at Indian SMEs — this isn't a comparison where one is obviously cheaper. Choose on fit: if a distributor self-service portal and native Tally matter most, look at Koops; if WhatsApp CRM, an AI assistant and deep workforce tracking matter most, OZZO is the stronger fit. The best way to decide is a short demo of each against your workflow.",
+      "Both Koops and OZZO publish prices, but the plans are built differently: Koops shows yearly plans with a set team size, and OZZO charges per user. Work out the yearly cost for your own team on both, including the distributor portal.",
     faqs: [
-      { q: "How is OZZO different from Koops?", a: "Both are all-in-one sales & distribution platforms for Indian SMEs. Koops emphasizes a distributor-management system with dealer self-service ordering and native Tally integration; OZZO emphasizes a WhatsApp shared inbox with an AI assistant, deep workforce tracking, and a self-calculating outstanding that avoids an accounting bolt-on." },
-      { q: "Does OZZO integrate with Tally like Koops?", a: "OZZO takes a different approach: instead of syncing to Tally, it self-calculates outstanding and stock from every order and collection, so the numbers stay right without an accounting integration. If a native Tally integration is essential to you, Koops offers that." },
-      { q: "Which is better for my business?", a: "It depends on emphasis. For dealer self-service ordering and native Tally, consider Koops. For WhatsApp CRM, an AI assistant and deep field-workforce visibility, OZZO is the stronger fit. A short demo of each against your workflow is the fastest way to decide." },
+      { q: "How is OZZO different from Koops?", a: "Both cover field sales, CRM and distributor ordering. Koops adds two-way Tally sync, inventory, van sales and WhatsApp bot ordering. OZZO adds a shared WhatsApp inbox with an AI assistant, photo and voice entry as an add-on, and selfie attendance." },
+      { q: "Does OZZO integrate with Tally like Koops?", a: "No. OZZO works out outstanding and stock from every order and collection instead. If Tally sync is essential to you, Koops offers it." },
+      { q: "Which is better for my business?", a: "For Tally sync, inventory or van sales, consider Koops. For a shared WhatsApp inbox, AI entry and field-workforce depth, consider OZZO. A short demo of each is the fastest way to decide." },
     ],
   },
 
@@ -699,55 +713,56 @@ export const comparisons: Comparison[] = [
     slug: "ozzo-vs-creatio",
     competitor: "Creatio",
     competitorCategory: "Enterprise no-code CRM & BPM platform",
-    metaTitle: "OZZO vs Creatio — the SME alternative",
+    metaTitle: "OZZO vs Creatio — for Indian field teams",
     metaDescription:
-      "Creatio is a powerful enterprise no-code CRM and BPM platform with a high minimum contract. OZZO is an India-built CRM and field sales platform.",
+      "Creatio is a no-code CRM and workflow platform with a field sales add-on. OZZO is an India-built CRM and field sales app that is ready to use.",
     keywords: ["OZZO vs Creatio", "Creatio alternative", "Creatio alternative India", "affordable CRM for SME", "field sales CRM India", "Creatio competitor"],
-    tagline: "Creatio is a powerful enterprise no-code CRM platform. OZZO is the affordable, India-built field-sales platform an SME can run without a big rollout.",
+    tagline:
+      "Creatio is a powerful no-code CRM platform that you shape yourself. OZZO is an India-built field-sales app that is ready to use.",
     verdict:
-      "Creatio is a powerful no-code CRM and business-process-automation platform, best suited to mid-size and large organizations (often 500+ employees) that need deep, custom workflow automation — and it's priced accordingly, with a high minimum annual commitment that puts it out of reach for most small businesses. OZZO is built for Indian SMEs: a CRM with native field-sales tracking, offline orders, collections and a WhatsApp inbox, live in days at transparent per-user pricing. Enterprise no-code platform: Creatio. Affordable SME field-sales system: OZZO.",
+      "Creatio is a no-code CRM and workflow platform with AI agents, made for companies that want to build their own processes. A Field Sales add-on on its marketplace brings visit plans, geo-tagged check-ins and offline orders. OZZO is a ready-made system for Indian SMEs: CRM, selfie-GPS attendance, beat routes, orders, collections, schemes and a WhatsApp inbox, priced in rupees. Building custom workflows across departments: Creatio. A field team that wants to start in days: OZZO.",
     bestForThem: "Mid-to-large orgs needing deep no-code automation",
     bestForOzzo: "Indian SMEs & MSMEs with field-sales teams",
     theirStrengths: [
-      "A powerful no-code / low-code platform for rapid custom app and workflow building",
-      "Deep business-process automation (BPM) and enterprise-grade configurability",
-      "Strong peer-reviewed ratings for usability, automation and support",
+      "A powerful no-code platform for building your own apps and workflows",
+      "AI agents and deep process automation across sales, marketing and service",
+      "A Field Sales add-on with visit plans, geo-tagged check-ins and offline orders",
       "Scales to complex mid-market and enterprise processes",
     ],
     ozzoWins: [
-      { title: "Affordable, no minimum contract", body: "Creatio carries a high minimum annual commitment aimed at larger organizations. OZZO is transparent per-user pricing with no minimum — accessible to a small team from day one." },
-      { title: "India-built for field sales", body: "Native selfie-GPS attendance, geo-tagged visits, beat routes, offline orders and field collections are built in — not a custom build on a general platform." },
-      { title: "Live in days, not a project", body: "No steep initialization phase or specialist configuration — a small team gets going quickly, guided by our team." },
-      { title: "WhatsApp CRM + no accounting bolt-on", body: "A shared WhatsApp inbox with an AI assistant is included, and outstanding and stock keep themselves — capabilities you'd otherwise configure or integrate on a general platform." },
+      { title: "Field sales in the normal plan", body: "In Creatio, field sales is a marketplace add-on on top of a Sales licence. In OZZO, attendance, visits, beat routes, orders and collections come with the SFA plan." },
+      { title: "Made for Indian distribution", body: "Trade levels, slab schemes, customer price lists, collections and automatic outstanding are built in." },
+      { title: "Ready to use", body: "You set up customers, products, routes and users, and start. There is no app to design first." },
+      { title: "A price in rupees", body: "OZZO publishes per-user rates in rupees. The Creatio prices we saw are in US dollars." },
     ],
     table: [
       { capability: "Leads, deals & pipelines (CRM)", ozzo: "yes", them: "yes" },
-      { capability: "No-code / low-code custom app & workflow building", ozzo: "partial", them: "yes", note: "Creatio's no-code platform depth is a genuine strength for complex, custom processes." },
-      { capability: "Native field-force GPS & selfie attendance", ozzo: "yes", them: "no" },
-      { capability: "Offline order capture & field collections", ozzo: "yes", them: "no" },
-      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial" },
-      { capability: "Distributor / dealer / retailer trade levels & schemes", ozzo: "yes", them: "no" },
-      { capability: "Auto outstanding & stock (no accounting bolt-on)", ozzo: "yes", them: "no" },
-      { capability: "Accessible to small teams (no high minimum contract)", ozzo: "yes", them: "no", note: "Creatio's minimum annual commitment targets larger organizations." },
-      { capability: "Live in days without specialist configuration", ozzo: "yes", them: "partial" },
+      { capability: "No-code / low-code custom app & workflow building", ozzo: "partial", them: "yes", note: "Creatio's no-code depth is a genuine strength." },
+      { capability: "GPS visits & selfie attendance", ozzo: "yes", them: "partial", note: "The Field Sales add-on has geo-tagged check-ins. We did not see selfie attendance." },
+      { capability: "Offline order capture & field collections", ozzo: "yes", them: "partial", note: "The Field Sales add-on takes orders offline. We did not see payment collection." },
+      { capability: "WhatsApp shared inbox + AI assistant", ozzo: "yes", them: "partial", note: "Creatio has AI agents. We did not see WhatsApp on the pages we read." },
+      { capability: "Distributor / dealer / retailer trade levels & schemes", ozzo: "yes", them: "partial", note: "The add-on handles prices, discounts and contract terms. We did not see trade levels or slab schemes." },
+      { capability: "Auto outstanding & stock (no accounting bolt-on)", ozzo: "yes", them: "partial", note: "Not mentioned on the pages we read." },
+      { capability: "Published per-user pricing in rupees", ozzo: "yes", them: "partial", note: "Creatio's prices are in US dollars." },
+      { capability: "Ready to use without specialist configuration", ozzo: "yes", them: "partial" },
       dmsPortalRow,
     ],
     chooseThemIf: [
-      "You are a mid-to-large organization needing deep no-code workflow automation",
-      "You have the budget for an enterprise platform and minimum commitment",
-      "Custom BPM across many departments matters more than field-sales depth",
+      "You want to build custom workflows across many departments",
+      "You have a team or partner to design and maintain them",
+      "Process automation matters more to you than field-sales depth",
     ],
     chooseOzzoIf: [
-      "You are an Indian SME/MSME that wants to go live in days affordably",
-      "You need native field tracking, orders and collections out of the box",
-      "You want CRM + field sales + WhatsApp without building it on a platform",
+      "You are an Indian SME/MSME that wants to go live in days",
+      "You need attendance, orders and collections in the normal plan",
+      "You sell through distributors and dealers with schemes and price lists",
     ],
     pricingNote:
-      "Creatio is priced for mid-market and enterprise, with a high minimum annual commitment that independent reviews note prices it out of reach for small businesses. OZZO is transparent per-user pricing with no minimum contract — for an SME field-sales team the all-in cost is far lower, and the field-sales capabilities are built in rather than configured.",
+      "Creatio publishes prices in US dollars, and field sales is a paid add-on on top of a Sales licence. Ask them about the minimum contract. OZZO publishes per-user rates in rupees, and field sales is part of the SFA plan.",
     faqs: [
-      { q: "Is OZZO a good Creatio alternative for SMEs?", a: "Yes. Creatio is a powerful enterprise no-code platform with a high minimum contract aimed at larger organizations; OZZO is an affordable, India-built CRM with native field sales and WhatsApp that a small team can run from day one." },
-      { q: "Why is Creatio less suitable for small businesses?", a: "Independent reviews note Creatio's high minimum annual commitment and enterprise focus (often 500+ employees), plus a steeper initialization phase — which can make it expensive overkill for a typical SME." },
-      { q: "When is Creatio the better choice?", a: "For mid-to-large organizations that need deep, custom no-code workflow automation across departments and have the budget for it, Creatio's platform power is a real strength." },
+      { q: "Is OZZO a good Creatio alternative for SMEs?", a: "Yes, if you want field sales that is ready to use. Creatio is a platform for building your own processes. OZZO comes with attendance, visits, orders, collections and WhatsApp already set up." },
+      { q: "Can Creatio manage field sales?", a: "Yes, through a Field Sales add-on with visit plans, geo-tagged check-ins and offline orders. It needs at least one Sales Creatio licence." },
+      { q: "When is Creatio the better choice?", a: "When you want custom no-code workflows across departments and have the people to build and maintain them." },
     ],
   },
   // ─────────────────────────────────────────── BOTREE
@@ -757,23 +772,23 @@ export const comparisons: Comparison[] = [
     competitorCategory: "Enterprise FMCG distribution management (DMS)",
     metaTitle: "OZZO vs Botree — the SME alternative",
     metaDescription:
-      "Botree is a specialist FMCG distribution suite with distributor stock and claims. OZZO is an ordering portal plus CRM and field sales, priced per login.",
+      "Botree is an FMCG distribution suite with distributor stock, claims and a field app. OZZO is CRM, field sales and an ordering portal at a public price.",
     keywords: ["OZZO vs Botree", "Botree alternative", "Botree Software alternative", "Botree DMS alternative", "distributor management software India", "affordable DMS software"],
     tagline: "Botree is a distribution specialist built for national FMCG networks. OZZO is trade ordering plus CRM and field sales in one system, priced per login.",
     verdict:
-      "Botree Software is a dedicated FMCG distribution management vendor, and its DMS covers the hard half of this category: distributor stock, claims and scheme management, billing, and syncing secondary and inventory data out of distributors' own accounting software, with integrations into SAP, Tally and Busy. OZZO DMS is deliberately narrower — it is a self-service ordering portal that sits on the same database as OZZO's CRM and field-sales product, so a distributor orders on their own price list and sees their own outstanding, and your reps, leads and WhatsApp conversations are in the same system. If distributor stock and claims decide your purchase, buy Botree. If your problem is that orders arrive on WhatsApp and somebody retypes them, OZZO solves that at a published per-login price.",
+      "Botree Software is a dedicated FMCG distribution management vendor, and its DMS covers the hard half of this category: distributor stock, claims and scheme management, billing, and syncing secondary and inventory data out of distributors' own accounting software, such as Tally and Busy. It also has its own field sales app and a retailer app. OZZO DMS is deliberately narrower — it is a self-service ordering portal that sits on the same database as OZZO's CRM and field-sales product, so a distributor orders on their own price list and sees their own outstanding, and your reps, leads and WhatsApp conversations are in the same system. If distributor stock and claims decide your purchase, buy Botree. If your problem is that orders arrive on WhatsApp and somebody retypes them, OZZO solves that at a published per-login price.",
     bestForThem: "National FMCG brands with large distributor networks and a channel team",
     bestForOzzo: "Regional brands with 10–500 trade customers and no channel team",
     theirStrengths: [
-      "Distributor stock and inventory management — the expensive half of this category, and a genuine specialism",
-      "Full claims and scheme management, with trade promotions and claim turnaround as a stated focus",
-      "FlexiDMS captures and syncs secondary and inventory data out of distributors' own accounting software",
-      "Integrations into primary ERP systems including SAP, TallyPrime and Busy",
-      "A dedicated mobile DMS built for rural and Rurban distribution, where connectivity is the constraint",
-      "Years of focus on FMCG distribution specifically, rather than distribution as a side module",
+      "Distributor stock, billing and replenishment, with alerts for low stock",
+      "Claims and scheme management, a stated focus of the product",
+      "FlexiDMS reads secondary sales and stock from distributors' own Tally or Busy",
+      "Its own field sales app, with offline orders and AI product suggestions",
+      "A retailer app in nine languages, and a mobile DMS for rural areas",
+      "Years of focus on FMCG distribution",
     ],
     ozzoWins: [
-      { title: "CRM, field sales and the trade portal on one database", body: "Botree is distribution software. You would still buy a CRM for your own pipeline and an SFA for your own reps, then maintain the integrations. In OZZO a distributor's portal order, a rep's geo-tagged visit, a lead and a WhatsApp conversation are all records in one system, so there is nothing to reconcile between vendors." },
+      { title: "CRM, field sales and the trade portal on one database", body: "Botree covers distributors, retailers and your field team. OZZO also covers leads, deals, quotations and a shared WhatsApp inbox. In OZZO a distributor's portal order, a rep's geo-tagged visit, a lead and a WhatsApp conversation are all records in one system, so there is one customer record." },
       { title: "A published price, per login", body: "Enterprise distribution suites are quoted per deployment. OZZO DMS is ₹10,000 a year for 100 distributor and dealer logins as an add-on to a CRM or SFA plan — a number you can budget against before you take a call." },
       { title: "Nothing for the distributor to install", body: "OZZO DMS is a browser page. Trade adoption is the real risk in this category, and a link with a password gets used where an app that needs installing, updating and password resets often drifts back to WhatsApp." },
       { title: "Live in days, not a rollout", body: "DMS switches on against the customers, price lists and schemes already in your OZZO. There is no master-data project, because the masters are already there." },
@@ -788,17 +803,17 @@ export const comparisons: Comparison[] = [
       { capability: "Claims — damage, scheme, freight, rate difference", ozzo: "no", them: "yes", note: "A real workload on a large network, and absent from OZZO DMS." },
       { capability: "Primary vs secondary stock reconciliation", ozzo: "no", them: "yes", note: "OZZO gives you the orders and dispatches, not a reconciled stock ledger." },
       { capability: "Sync from distributors' own accounting software", ozzo: "no", them: "yes", note: "Botree FlexiDMS is built for exactly this." },
-      { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "no", note: "Botree is distribution software; the front-office CRM is a separate purchase." },
-      { capability: "WhatsApp shared inbox + AI knowledge-base assistant", ozzo: "yes", them: "no" },
-      { capability: "Your own field force — GPS attendance, geo-tagged visits, beats", ozzo: "yes", them: "partial", note: "Botree's focus is the distributor tier; OZZO covers your own reps in the same subscription." },
-      { capability: "Nothing for the distributor to install", ozzo: "yes", them: "partial", note: "Botree ships mobile DMS apps; OZZO DMS is a browser page only." },
+      { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "partial", note: "We did not find a CRM on Botree's website." },
+      { capability: "WhatsApp shared inbox + AI knowledge-base assistant", ozzo: "yes", them: "partial", note: "Botree sends order and scheme updates on WhatsApp. We did not find a shared inbox." },
+      { capability: "Your own field force — GPS attendance, geo-tagged visits, beats", ozzo: "yes", them: "partial", note: "Botree has a field sales app with outlet visits, location checks and offline orders. We did not find GPS attendance described." },
+      { capability: "Nothing for the distributor to install", ozzo: "yes", them: "partial", note: "Botree has mobile and retailer apps as well as its DMS. OZZO DMS is a browser page only." },
       { capability: "Published per-login price", ozzo: "yes", them: "no", note: "Enterprise distribution suites are quoted per deployment. OZZO DMS is ₹10,000 a year for 100 logins, stated publicly." },
     ],
     chooseThemIf: [
       "Distributor stock, replenishment or claims are why you are buying",
       "You need secondary and inventory data pulled out of distributors' own accounting software",
       "You run a national FMCG network with a channel team to operate the system",
-      "You need a deep SAP, Tally or Busy integration at the distributor tier",
+      "Your distributors work in Tally or Busy and you need their data",
     ],
     chooseOzzoIf: [
       "Your actual problem is orders arriving on WhatsApp and being retyped",
@@ -810,7 +825,7 @@ export const comparisons: Comparison[] = [
       "Botree is an enterprise distribution suite, quoted per deployment — the right shape for a national network, and sized accordingly. OZZO DMS is published: ₹10,000 per year for 100 distributor and dealer logins plus GST, as an add-on to a CRM or SFA plan. The two are not really competing on price, because they are not selling the same depth: Botree's stock and claims engine is work OZZO has not built. Compare them on whether you need that engine.",
     faqs: [
       { q: "Is OZZO a Botree alternative?", a: "For trade ordering and visibility, yes. For distributor stock, auto-replenishment and claims, no — OZZO does not ship those, and Botree specialises in them. If your buying decision rests on stock and claims, Botree is the better product and we would say so on a call." },
-      { q: "What does OZZO include that Botree does not?", a: "A built-in CRM with leads, deals and pipelines; a shared WhatsApp inbox with an AI knowledge-base assistant; and a full field-sales product for your own reps — GPS attendance, geo-tagged visits, beat routes, offline order capture and field collections — all on the same database as the distributor portal." },
+      { q: "What does OZZO include that we did not find at Botree?", a: "A built-in CRM with leads, deals and pipelines, and a shared WhatsApp inbox with an AI knowledge-base assistant. Botree has its own field sales app, so compare the two apps on attendance, visits and collections." },
       { q: "Can I start with OZZO and move to a specialist later?", a: "Many regional brands do exactly that: start by removing the retyping and the balance calls, then move to a stock-and-claims suite if the network grows to the point where that is the bottleneck. Starting with ordering costs less and asks almost nothing of your distributors." },
     ],
   },
@@ -826,9 +841,9 @@ export const comparisons: Comparison[] = [
     keywords: ["OZZO vs Marg ERP", "Marg ERP alternative", "Marg alternative India", "Marg ERP 9+ alternative", "distribution software with GST billing", "cloud distributor management software"],
     tagline: "Marg grew out of accounting and billing. OZZO grew out of field sales. They meet in the middle at distribution, from opposite directions.",
     verdict:
-      "Marg ERP is one of India's most widely used distribution and accounting systems, strongest where it started: GST billing, inventory, taxation and the books, with real depth in pharmaceutical distribution. It also has trade-facing ordering — eOrder for salesmen and eRetail, where a retailer orders and can see their distributor-wise outstanding. OZZO comes from the other end: it is a CRM and field-sales platform whose DMS gives your distributors and dealers a browser login to order on their own price list and see what they owe. The honest split is that Marg is the better answer if invoicing and the books must live in the same system, and OZZO is the better answer if what you need is your own field team plus a trade portal, with accounting left to your accountant.",
+      "Marg ERP is one of India's most widely used distribution and accounting systems, strongest where it started: GST billing, inventory, taxation and the books, with real depth in pharmaceutical distribution. It also has eOrder for salesmen, eRetail for retailers, and GPS tracking and staff reporting apps. OZZO comes from the other end: it is a CRM and field-sales platform whose DMS gives your distributors and dealers a browser login to order on their own price list and see what they owe. The honest split is that Marg is the better answer if invoicing and the books must live in the same system, and OZZO is the better answer if what you need is your own field team plus a trade portal, with accounting left to your accountant.",
     bestForThem: "Distributors and businesses wanting billing, GST and inventory in one system",
-    bestForOzzo: "Brands with a field team who want the trade to self-serve",
+    bestForOzzo: "Brands that want CRM, field sales and a trade portal together",
     theirStrengths: [
       "Accounting, GST billing and taxation in the same system as inventory — genuinely one less tool",
       "Very large installed base in Indian distribution, so staff are often already trained on it",
@@ -838,8 +853,8 @@ export const comparisons: Comparison[] = [
       "Multi-location and multi-user support built up over many years in the market",
     ],
     ozzoWins: [
-      { title: "Your own field force is in the product", body: "This is the clearest gap. OZZO ships selfie-and-GPS attendance, live location, geo-tagged visits, beat routes, offline order capture and field payment collection for your own reps, on Android and iPhone. An accounting-led ERP does not try to manage the day of a salesman on a bike." },
-      { title: "A CRM for business you have not won yet", body: "Marg manages what you have billed. OZZO also manages what you are chasing — leads, deals, pipelines, quotations and follow-ups — plus a shared WhatsApp inbox with an AI assistant on the same customer record." },
+      { title: "The salesman's whole day in one app", body: "Marg has separate apps for salesman orders, GPS tracking and pharma staff reporting. OZZO puts selfie-and-GPS attendance, live location, visits, beat routes, offline orders and payment collection in one app, on Android and iPhone." },
+      { title: "A CRM for business you have not won yet", body: "OZZO manages the business you are chasing: leads, deals, pipelines, quotations and follow-ups, plus a shared WhatsApp inbox with an AI assistant on the same customer record. We did not see a sales pipeline on Marg's website." },
       { title: "Cloud-first, and the portal is just a link", body: "OZZO is a browser product end to end: your managers use a dashboard, your reps use an app, your distributors use a web page. There is nothing to install at the distributor's end and no desktop to maintain." },
       { title: "A published per-login price for the trade portal", body: "OZZO DMS is ₹10,000 a year for 100 distributor and dealer logins, added to a CRM or SFA plan. You can size it before you talk to anyone." },
     ],
@@ -850,13 +865,13 @@ export const comparisons: Comparison[] = [
       { capability: "Distributor-wise outstanding visible to the buyer", ozzo: "yes", them: "yes" },
       { capability: "Per-customer price list enforced on the portal order", ozzo: "yes", them: "partial" },
       { capability: "Schemes detected & applied automatically on a portal order", ozzo: "yes", them: "partial" },
-      { capability: "Your own field force — GPS attendance, geo-tagged visits, beats", ozzo: "yes", them: "no", note: "The clearest difference between the two products." },
+      { capability: "Your own field force — GPS attendance, geo-tagged visits, beats", ozzo: "yes", them: "partial", note: "Marg has a GPS tracking app with geo-fence, and SFAXpert for pharma staff with attendance, expenses and daily reports. We did not see beat routes." },
       { capability: "Offline order capture that syncs itself", ozzo: "yes", them: "partial" },
-      { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "no" },
-      { capability: "WhatsApp shared inbox + AI knowledge-base assistant", ozzo: "yes", them: "no" },
-      { capability: "Cloud-native, nothing to install for any user", ozzo: "yes", them: "partial", note: "Marg's flagship is desktop-led, with MargBooks as the cloud product." },
-      { capability: "Distributor godown stock & claims", ozzo: "no", them: "partial", note: "Marg is strong on inventory as an ERP; neither product is a specialist claims engine." },
-      { capability: "Published per-login price for the trade portal", ozzo: "yes", them: "no" },
+      { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "partial", note: "Marg calls SFAXpert a CRM for pharma teams. We did not see leads and deals." },
+      { capability: "WhatsApp shared inbox + AI knowledge-base assistant", ozzo: "yes", them: "partial", note: "Marg sends invoices and payment reminders on WhatsApp. We did not see a shared inbox." },
+      { capability: "Cloud-native, nothing to install for any user", ozzo: "yes", them: "partial", note: "Marg offers its ERP on cloud servers, and MargBooks as a separate online product." },
+      { capability: "Distributor godown stock & claims", ozzo: "no", them: "partial", note: "Marg covers stock, expiry and purchase and sale claims." },
+      { capability: "Published per-login price for the trade portal", ozzo: "yes", them: "partial", note: "Marg publishes its licence prices. We did not see a price per trade login." },
     ],
     chooseThemIf: [
       "Billing, GST and your books must live in the same system as stock",
@@ -865,17 +880,17 @@ export const comparisons: Comparison[] = [
       "You want machine-to-machine ERP ordering with your own customers",
     ],
     chooseOzzoIf: [
-      "You have reps on the road and need attendance, GPS, visits and beats",
+      "You want attendance, visits, beats, orders and payments in one salesman app",
       "You want leads and deals, not only invoices",
       "You want your distributors on a browser link with nothing to install",
       "You are happy keeping accounting in your accountant's software",
     ],
     pricingNote:
-      "The two are priced on different models and we will not state Marg's numbers, because their licensing varies by edition, user count and channel — ask them directly. What is worth comparing is the shape: an accounting-led ERP is typically licensed per installation or edition, while OZZO is per user per month for the platform plus ₹10,000 a year per 100 logins for the DMS add-on, plus GST. Many businesses end up running both, keeping the books in an accounting system and the field team and trade portal in OZZO. That is a legitimate answer, not a failure of either product.",
+      "The two are priced on different models. Marg publishes licence prices by edition, with extra users and companies charged on top. OZZO is per user per month for the platform plus ₹10,000 a year per 100 logins for the DMS add-on, plus GST. Many businesses end up running both, keeping the books in an accounting system and the field team and trade portal in OZZO. That is a legitimate answer, not a failure of either product.",
     faqs: [
       { q: "Can OZZO replace Marg ERP?", a: "Not for accounting. OZZO does not do GST invoicing, taxation or your books, and it is not trying to. It replaces the field-sales and trade-ordering half: your reps' attendance and visits, order capture, collections, outstanding against credit limits, and a distributor portal. Plenty of businesses run both." },
       { q: "Does OZZO integrate with Marg or Tally?", a: "No, and that is a deliberate design choice worth understanding. Outstanding and stock are calculated inside OZZO from your own orders, dispatches and collections, so there is no integration to buy or keep alive. If you need the two systems reconciled to the rupee in one place, an accounting-led ERP is the better single system." },
-      { q: "Marg already has a retailer ordering app. Why would I add OZZO DMS?", a: "If retailer ordering is all you need, that is a fair question and Marg's eRetail may be enough. OZZO DMS is worth it when you also want your own field team in the same system — GPS attendance, geo-tagged visits and beats — plus per-customer price lists and automatic scheme application on the portal order, and a CRM for the business you have not closed yet." },
+      { q: "Marg already has a retailer ordering app. Why would I add OZZO DMS?", a: "If retailer ordering is all you need, that is a fair question and Marg's eRetail may be enough. OZZO DMS is worth it when you also want attendance, visits and beats for your own team in the same system, plus per-customer price lists and automatic scheme application on the portal order, and a CRM for the business you have not closed yet." },
     ],
   },
 
@@ -884,49 +899,50 @@ export const comparisons: Comparison[] = [
     slug: "ozzo-vs-salesdiary",
     competitor: "SalesDiary",
     competitorCategory: "Field sales & distribution platform with DMS",
-    metaTitle: "OZZO vs SalesDiary — CRM in the box",
+    metaTitle: "OZZO vs SalesDiary — how they differ",
     metaDescription:
-      "SalesDiary pairs field sales with a DMS module, van sales and a dealer app. OZZO adds a built-in CRM and WhatsApp inbox, at a published per-login price.",
+      "SalesDiary has field sales, DMS, van sales and project quotes. OZZO has CRM, field sales and a WhatsApp inbox, with public prices for smaller teams.",
     keywords: ["OZZO vs SalesDiary", "SalesDiary alternative", "SalesDiary alternative India", "field sales software with DMS", "distributor management software for SMEs", "secondary sales software India"],
-    tagline: "SalesDiary and OZZO overlap more than most pairs on this site. The differences are the CRM, the WhatsApp inbox, van sales and how each is priced.",
+    tagline:
+      "SalesDiary and OZZO overlap a lot. The differences are van sales, distributor stock, the WhatsApp inbox and how each is priced.",
     verdict:
-      "SalesDiary is an Indian field-sales platform with a genuine distribution side: public listings name Secondary Sales, a Distributor Management (DMS) module, Primary Sales, Van Sales, a Dealer App and a Modern Trade app, and reviewers mention tracking distributor stock. That makes it one of the closer comparisons on this site. The differences that matter are at the edges: OZZO includes a front-office CRM with leads, deals and pipelines and a shared WhatsApp inbox with an AI knowledge-base assistant, and publishes a per-login price for its distributor portal. SalesDiary ships van sales and distributor stock tracking, which OZZO does not. Shortlist both and decide on those four things rather than on the field-sales basics, which both cover.",
-    bestForThem: "Distribution teams needing van sales and distributor stock tracking",
-    bestForOzzo: "Teams wanting CRM, WhatsApp and the trade portal in one system",
+      "SalesDiary is an Indian field-sales and distribution platform. It covers orders, distributor stock, claims, van sales, AI suggestions, a partner app for dealers and retailers, and a project pipeline with quotations. Its website says 100+ enterprises use it. OZZO covers field sales, CRM, a shared WhatsApp inbox and a distributor ordering portal, with published prices. OZZO does not have van sales, distributor stock or claims. If you need those, shortlist SalesDiary. If you want CRM, WhatsApp and field sales for a smaller team, look at OZZO.",
+    bestForThem: "Larger teams needing van sales, distributor stock and claims",
+    bestForOzzo: "Smaller teams wanting CRM, WhatsApp and field sales at a public price",
     theirStrengths: [
-      "A real Distributor Management module rather than ordering bolted onto an SFA",
-      "Van sales — direct selling from a vehicle, which OZZO does not ship at all",
-      "Distributor stock tracking, named by reviewers as something their teams use",
-      "Dedicated Dealer and Modern Trade apps alongside the rep app",
-      "Primary and secondary sales handled as distinct flows",
-      "Established presence across Indian field-sales teams with attendance and route management",
+      "Distributor management with stock, reorder points and claims",
+      "Van sales with billing at the shop and an end-of-day settlement",
+      "AI suggestions for beats and products, and AI shelf checks",
+      "Project pipeline and quotations for building-material companies",
+      "A partner app for dealers and retailers, with WhatsApp alerts",
+      "ERP and SAP integration",
     ],
     ozzoWins: [
-      { title: "A front-office CRM, not only field execution", body: "Leads, deals, visual pipelines, quotations with branded PDFs and follow-up tasks are in OZZO. A distribution-led platform generally assumes the customer already exists and is being served — it does not manage the enquiry that has not become a customer yet." },
-      { title: "A shared WhatsApp inbox with an AI assistant", body: "Conversations on your official WhatsApp Business number land in one team inbox attached to the customer record, with an AI assistant answering routine questions from documents you upload. This is the capability no large Indian SFA or DMS vendor ships in the same product." },
-      { title: "A published per-login price", body: "OZZO DMS is ₹10,000 a year for 100 distributor and dealer logins, as an add-on to a CRM or SFA plan. Distribution platforms in this tier are generally quoted per deployment." },
-      { title: "Nothing for the trade to install", body: "OZZO DMS is a browser page. Where a vendor's trade side is a dealer app, somebody has to get it installed, updated and password-reset across your whole network — and that is where portal adoption usually dies." },
+      { title: "A CRM for every kind of enquiry", body: "SalesDiary has a project pipeline and quotations for project sales. OZZO's CRM handles any lead or deal, with quotations, branded PDFs and follow-up tasks." },
+      { title: "A shared WhatsApp inbox with an AI assistant", body: "Chats on your official WhatsApp Business number land in one team inbox on the customer record, and an AI assistant answers routine questions from your documents. SalesDiary sends WhatsApp alerts. We did not see a shared inbox." },
+      { title: "Published prices", body: "OZZO publishes its per-user rates, and OZZO DMS is ₹10,000 a year for 100 distributor and dealer logins plus GST. We did not see a price on SalesDiary's website." },
+      { title: "Nothing for the trade to install", body: "OZZO DMS is a browser page, so your distributors only need a link and a password." },
     ],
     table: [
       { capability: "GPS attendance, geo-tagged visits & beat routes", ozzo: "yes", them: "yes" },
       { capability: "Offline order capture", ozzo: "yes", them: "yes" },
-      { capability: "Distributor / dealer self-service ordering", ozzo: "yes", them: "yes", note: "SalesDiary ships a Dealer App; OZZO ships a browser portal." },
+      { capability: "Distributor / dealer self-service ordering", ozzo: "yes", them: "yes", note: "SalesDiary has a partner app. OZZO has a browser portal." },
       { capability: "Per-customer price list & credit limit on the order", ozzo: "yes", them: "partial" },
-      { capability: "Schemes applied automatically on a portal order", ozzo: "yes", them: "partial" },
+      { capability: "Schemes applied automatically", ozzo: "yes", them: "yes" },
       { capability: "Primary & secondary sales as distinct flows", ozzo: "yes", them: "yes" },
-      { capability: "Distributor godown stock tracking", ozzo: "no", them: "yes", note: "Named by SalesDiary reviewers as in use. OZZO does not ship it." },
-      { capability: "Van sales — selling direct from a vehicle", ozzo: "no", them: "yes", note: "OZZO does not ship van sales at all." },
-      { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "no" },
-      { capability: "WhatsApp shared inbox + AI knowledge-base assistant", ozzo: "yes", them: "no" },
-      { capability: "Field payment collection & self-calculating outstanding", ozzo: "yes", them: "partial" },
-      { capability: "Nothing for the trade to install", ozzo: "yes", them: "no", note: "Their trade side is an app; OZZO's is a browser page." },
-      { capability: "Published per-login price for the trade portal", ozzo: "yes", them: "no" },
+      { capability: "Distributor godown stock tracking", ozzo: "no", them: "yes", note: "OZZO does not have it." },
+      { capability: "Claims", ozzo: "no", them: "yes", note: "OZZO does not have it." },
+      { capability: "Van sales — selling direct from a vehicle", ozzo: "no", them: "yes", note: "OZZO does not have van sales." },
+      { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "partial", note: "SalesDiary has a project pipeline with leads and quotations, made for project sales." },
+      { capability: "WhatsApp shared inbox + AI knowledge-base assistant", ozzo: "yes", them: "partial", note: "SalesDiary sends WhatsApp alerts. We did not see a shared inbox." },
+      { capability: "Field payment collection & outstanding", ozzo: "yes", them: "yes" },
+      { capability: "Published per-login price for the trade portal", ozzo: "yes", them: "partial", note: "We did not see a price on its website." },
     ],
     chooseThemIf: [
-      "Van sales is part of how you actually sell",
-      "You need distributor godown stock tracked, not just orders and dispatches",
-      "A dedicated Modern Trade flow matters to your business",
-      "Your distribution side is the whole purchase and you have a CRM already",
+      "Van sales is part of how you sell",
+      "You need distributor stock and claims, not just orders and dispatches",
+      "You sell to building projects with special price approvals",
+      "You need ERP or SAP integration",
     ],
     chooseOzzoIf: [
       "You want the CRM and the field app and the trade portal in one subscription",
@@ -935,11 +951,11 @@ export const comparisons: Comparison[] = [
       "You want to budget the portal from a published number",
     ],
     pricingNote:
-      "SalesDiary's pricing is quoted rather than published, so we will not put a number against their name. OZZO publishes its platform rates and prices the DMS add-on at ₹10,000 per year for 100 distributor and dealer logins plus GST. Because these two products overlap heavily on field-sales basics, price transparency and what is bundled are where the real difference shows up: with OZZO the CRM and the WhatsApp inbox are included rather than being separate tools you buy alongside.",
+      "We did not see a price on SalesDiary's website, so ask them for a quote. OZZO publishes its per-user rates, and prices the DMS add-on at ₹10,000 per year for 100 distributor and dealer logins plus GST. Compare the yearly cost of the parts you will really use.",
     faqs: [
-      { q: "Is OZZO a good SalesDiary alternative?", a: "It is one of the closest comparisons on this site, so it depends on four things rather than on the basics. OZZO includes a CRM and a shared WhatsApp inbox, and publishes a per-login portal price. SalesDiary ships van sales and distributor stock tracking, which OZZO does not. Decide on those." },
-      { q: "What does OZZO not do that SalesDiary does?", a: "Van sales and distributor godown stock tracking, both of which SalesDiary covers and OZZO does not. If either is central to how you sell, shortlist them." },
-      { q: "Do both handle secondary sales?", a: "Both capture secondary sales, but differently. OZZO records the sales orders and dispatches a distributor raises for their own shops, which gives you onward selling as it happens. A full reconciled primary-versus-secondary stock view needs distributor stock tracking, which SalesDiary has and OZZO does not." },
+      { q: "Is OZZO a good SalesDiary alternative?", a: "For a smaller team that wants CRM, WhatsApp and field sales at a published price, yes. If you need van sales, distributor stock or claims, SalesDiary covers those and OZZO does not." },
+      { q: "What does OZZO not do that SalesDiary does?", a: "Van sales, distributor stock tracking, claims and AI shelf checks. If any of these is central to how you sell, shortlist SalesDiary." },
+      { q: "Do both handle secondary sales?", a: "Yes. OZZO records the orders and dispatches a distributor raises for their own shops. A full stock view needs distributor stock tracking, which SalesDiary has and OZZO does not." },
     ],
   },
 
@@ -982,7 +998,7 @@ export const comparisons: Comparison[] = [
       { capability: "Trade promotions management", ozzo: "no", them: "yes" },
       { capability: "Distributor godown stock & auto-replenishment", ozzo: "no", them: "yes" },
       { capability: "Tally / ERP integration at the distributor tier", ozzo: "no", them: "yes", note: "A real Bizom strength for multi-brand distributors." },
-      { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "no" },
+      { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "partial", note: "Bizom has lead management for onboarding outlets and distributors. We did not see deals or quotations." },
       { capability: "WhatsApp shared team inbox + AI knowledge-base assistant", ozzo: "yes", them: "partial", note: "Bizom's WhatsApp bot takes retailer orders, which is a different job from a shared CRM inbox with an AI assistant on the customer record." },
       { capability: "Published per-login price", ozzo: "yes", them: "no" },
     ],

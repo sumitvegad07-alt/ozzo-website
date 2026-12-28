@@ -21,7 +21,7 @@ const PATH = "/best-salesman-tracking-apps-india";
 export const metadata = pageMetadata({
   title: `${trackingApps.length} best salesman tracking apps in India (2027)`,
   description:
-    "Compare 8 salesman tracking apps in India: live location, attendance, orders, offline use, price and free trial. Checked on each company's own website.",
+    "Compare 8 salesman tracking apps in India: AI features, live location, attendance, orders, offline use and price. Checked on each company's website.",
   path: PATH,
   keywords: [
     "best salesman tracking app in India",
@@ -30,6 +30,7 @@ export const metadata = pageMetadata({
     "sales team tracking app",
     "field employee tracking app",
     "free salesman tracking app",
+    "AI salesman tracking app",
   ],
 });
 
@@ -118,7 +119,7 @@ export default function BestTrackingAppsPage() {
             role="region"
             aria-label="Comparison of salesman tracking apps"
           >
-            <table className="w-full min-w-[1080px] border-collapse text-left text-[13px]">
+            <table className="w-full min-w-[1260px] border-collapse text-left text-[13px]">
               <thead>
                 <tr className="border-b border-border">
                   <th scope="col" className="sticky left-0 bg-card px-4 py-3 font-bold text-foreground">App</th>

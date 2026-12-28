@@ -113,7 +113,7 @@ export function ComparisonPage({ data }: { data: Comparison }) {
                 <span className="ozzo-gradient-bright">side by side</span>
               </>
             }
-            description="An honest capability map. A dash means partial or add-on support; a cross means it isn't offered."
+            description="An honest capability map. A dash means partial, an add-on, or not mentioned on their website. A cross means it isn't offered. Competitor websites checked on 28 December 2026."
           />
           <Reveal>
             <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">

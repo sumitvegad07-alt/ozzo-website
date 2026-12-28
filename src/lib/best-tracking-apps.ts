@@ -27,6 +27,7 @@ export type TrackingApp = {
   compareSlug?: string;
   isOzzo?: boolean;
   facts: {
+    ai: string;
     live: string;
     attendance: string;
     orders: string;
@@ -39,6 +40,7 @@ export type TrackingApp = {
 };
 
 export const factColumns: { key: keyof TrackingApp["facts"]; label: string }[] = [
+  { key: "ai", label: "AI features" },
   { key: "live", label: "Live location" },
   { key: "attendance", label: "Attendance" },
   { key: "orders", label: "Order booking" },
@@ -58,7 +60,7 @@ export const trackingApps: TrackingApp[] = [
     watchOut:
       "We found no CRM of its own on the pages we read. It connects to outside CRMs such as Zoho CRM, so check the cost of both together.",
     compareSlug: "ozzo-vs-unolo",
-    facts: { live: "Yes", attendance: "Selfie and geo-fence", orders: "Yes", payments: NS, crm: "Connects to other CRMs", offline: "Yes", price: "No amount seen", trial: "7 days" },
+    facts: { ai: "Face recognition for attendance", live: "Yes", attendance: "Selfie and geo-fence", orders: "Yes", payments: NS, crm: "Connects to other CRMs", offline: "Yes", price: "No amount seen", trial: "7 days" },
   },
   {
     name: "Lystloc",
@@ -66,8 +68,8 @@ export const trackingApps: TrackingApp[] = [
     bestFor: "Teams that want location, visit logs and a simple lead CRM from one company",
     good: "Live team location, location-based attendance and real-time visit logs, with a separate CRM product for capturing leads.",
     watchOut:
-      "Order booking and payment collection are not mentioned on the pages we read. Ask before you buy if your salesmen take orders.",
-    facts: { live: "Yes", attendance: "Location-based", orders: NS, payments: NS, crm: "Yes", offline: NS, price: "No amount seen", trial: "7 days" },
+      "Orders sit in its separate CRM product, and we did not see payment collection from customers. Ask for a demo of both if your salesmen take orders.",
+    facts: { ai: "AI in its CRM, route suggestions", live: "Yes", attendance: "Location-based", orders: "In its CRM", payments: NS, crm: "Yes", offline: "Yes", price: "No amount seen", trial: "7 days" },
   },
   {
     name: "FieldSense",
@@ -77,17 +79,17 @@ export const trackingApps: TrackingApp[] = [
     watchOut:
       "Order booking, payment collection and CRM are not mentioned on the pages we read. Its pricing page also lists a one-time setup fee.",
     compareSlug: "ozzo-vs-fieldsense",
-    facts: { live: "Yes", attendance: "Yes", orders: NS, payments: NS, crm: NS, offline: "Yes", price: "Yes", trial: "Free for 10 users" },
+    facts: { ai: NS, live: "Yes", attendance: "Yes", orders: NS, payments: NS, crm: NS, offline: "Yes", price: "Yes", trial: "Free for 10 users" },
   },
   {
     name: "TrackOlap",
     group: "Tracking with HR",
     bestFor: "Companies that want staff monitoring, HR and a sales CRM together",
-    good: "Live location sits beside attendance, a sales CRM and lead management. It suits a company tracking office staff as well as field staff.",
+    good: "Live location sits beside attendance, order booking, a sales CRM and a WhatsApp CRM. It suits a company tracking office staff as well as field staff.",
     watchOut:
-      "Its home page does not mention order booking or payment collection, so ask for both in the demo.",
+      "We did not see trade schemes, price lists or automatic outstanding on its website. Ask about them if you sell through distributors.",
     compareSlug: "ozzo-vs-trackolap",
-    facts: { live: "Yes", attendance: "Yes", orders: NS, payments: NS, crm: "Yes", offline: NS, price: "No amount seen", trial: "Free demo" },
+    facts: { ai: "Face recognition for attendance, work insights", live: "Yes", attendance: "Face and geo-fence", orders: "Yes", payments: "Payment follow-ups", crm: "Yes", offline: "Some features", price: "Yes", trial: "7 days" },
   },
   {
     name: "OZZO",
@@ -97,7 +99,7 @@ export const trackingApps: TrackingApp[] = [
     watchOut:
       "OZZO is a young product, started in 2026, with few public reviews so far. It has no payroll and no AI shelf-photo checking. The CRM comes with the CRM plans, not with the tracking plan.",
     isOzzo: true,
-    facts: { live: "Yes", attendance: "Selfie and geo-fence", orders: "Yes (SFA plan)", payments: "Yes (SFA plan)", crm: "Yes (CRM plans)", offline: "Yes", price: "Yes", trial: "7 days" },
+    facts: { ai: `OZZO AI: fills forms by photo or voice in ${aiLanguages} (add-on)`, live: "Yes", attendance: "Selfie and geo-fence", orders: "Yes (SFA plan)", payments: "Yes (SFA plan)", crm: "Yes (CRM plans)", offline: "Yes", price: "Yes", trial: "7 days" },
   },
   {
     name: "Delta Sales App",
@@ -107,7 +109,7 @@ export const trackingApps: TrackingApp[] = [
     watchOut:
       "You must contact the company for a price, and its website does not mention leads or deals.",
     compareSlug: "ozzo-vs-delta-sales-app",
-    facts: { live: "Yes, during visits", attendance: "Yes", orders: "Yes", payments: "Yes", crm: "Customer management", offline: "Yes", price: "On request", trial: "Yes" },
+    facts: { ai: NS, live: "Yes, during visits", attendance: "Yes", orders: "Yes", payments: "Yes", crm: "Customer management", offline: "Yes", price: "On request", trial: "Yes" },
   },
   {
     name: "Bizom",
@@ -117,7 +119,7 @@ export const trackingApps: TrackingApp[] = [
     watchOut:
       "Its pricing page starts at 100 users and the price is on request, so it is a big step for a small company.",
     compareSlug: "ozzo-vs-bizom",
-    facts: { live: "GPS at visits; background optional", attendance: "Selfie and GPS", orders: "Yes", payments: "Yes", crm: NS, offline: "Yes", price: "On request", trial: NS },
+    facts: { ai: "Order suggestions, shelf photo checks", live: "GPS at visits; background optional", attendance: "Selfie and GPS", orders: "Yes", payments: "Yes", crm: "Lead management", offline: "Yes", price: "On request", trial: NS },
   },
   {
     name: "FieldAssist",
@@ -127,7 +129,7 @@ export const trackingApps: TrackingApp[] = [
     watchOut:
       "The price is on request. The pages we read talk about geo-verified visits rather than all-day live tracking.",
     compareSlug: "ozzo-vs-fieldassist",
-    facts: { live: "Geo-verified visits", attendance: "Yes", orders: "Yes", payments: "Yes", crm: "Lead tracking", offline: "Yes", price: "On request", trial: NS },
+    facts: { ai: "AI assistant, shelf photo checks, forecasts", live: "Geo-verified visits", attendance: "Yes", orders: "Yes", payments: "Yes", crm: "Lead tracking", offline: "Yes", price: "On request", trial: NS },
   },
 ];
 
@@ -150,16 +152,20 @@ export const buyingChecks: { title: string; body: string }[] = [
 
 export const bestAppsFaqs: { q: string; a: string }[] = [
   {
+    q: "Which salesman tracking apps have AI features?",
+    a: `Several do, and the AI does different jobs. OZZO AI fills orders, expenses and other forms from a photo or from speech in ${aiLanguages}, as an optional add-on. TrackOlap and Unolo use face recognition for attendance. Bizom and FieldAssist check shelf photos and suggest orders or products. Lystloc has AI in its CRM.`,
+  },
+  {
     q: "Which is the best salesman tracking app in India?",
     a: "It depends on the job. For location and attendance only, look at Unolo or Lystloc. FieldSense has a free plan for up to 10 users. If salesmen also take orders and collect payments, compare OZZO and Delta Sales App. Large FMCG brands usually compare Bizom and FieldAssist.",
   },
   {
     q: "Is there a free salesman tracking app?",
-    a: "Yes. FieldSense lists a free plan for up to 10 users. Unolo, Lystloc and OZZO each offer a 7-day free trial, and Delta Sales App also has a free trial. Check what stays free after the trial ends.",
+    a: "Yes. FieldSense lists a free plan for up to 10 users. Unolo, Lystloc, TrackOlap and OZZO each offer a 7-day free trial, and Delta Sales App also has a free trial. Check what stays free after the trial ends.",
   },
   {
     q: "How much does a salesman tracking app cost in India?",
-    a: `Many companies share the price only on request. OZZO publishes its rates: ${formatRate("INR", PLAN_RATE.INR.WFA)} per user a month for tracking and attendance, and ${formatRate("INR", PLAN_RATE.INR.SFA)} with orders and payment collection, billed yearly, plus 18% GST.`,
+    a: `Many companies share the price only on request. FieldSense, TrackOlap and OZZO show prices on their websites. OZZO's rates are ${formatRate("INR", PLAN_RATE.INR.WFA)} per user a month for tracking and attendance, and ${formatRate("INR", PLAN_RATE.INR.SFA)} with orders and payment collection, billed yearly, plus 18% GST.`,
   },
   {
     q: "Can an employer track a salesman's location?",
@@ -167,6 +173,6 @@ export const bestAppsFaqs: { q: string; a: string }[] = [
   },
   {
     q: "Do these apps work without internet?",
-    a: "Unolo, FieldSense, OZZO, Delta Sales App, Bizom and FieldAssist say they work offline. We did not find this stated on the Lystloc and TrackOlap pages we read, so ask them directly.",
+    a: "Unolo, Lystloc, FieldSense, OZZO, Delta Sales App, Bizom and FieldAssist say they work offline. TrackOlap mentions offline use for some features, so ask which ones.",
   },
 ];
