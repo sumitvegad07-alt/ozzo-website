@@ -13,7 +13,7 @@
  *    is not part of the AI Bundle, so it is not called AI.
  *  - The WhatsApp AI assistant is a different feature, included in CRM.
  */
-import type { ProductLine } from "./plans";
+import type { PlanId, ProductLine } from "./plans";
 
 export type ClipId =
   | "order-voice"
@@ -92,7 +92,7 @@ export const CLIP_ALT: Record<ClipId, string> = {
 export type AiForm = {
   id: "order" | "expense" | "payment" | "customer" | "lead" | "quotation";
   name: string;
-  /** Lines that must be on for this form to exist in the app. Empty = any plan. */
+  /** Lines that must be on for this form. Empty = every plan the AI Bundle is sold with. */
   needs: ProductLine[];
   plansLabel: string;
   photo: string;
@@ -138,7 +138,7 @@ export const aiForms: AiForm[] = [
     id: "customer",
     name: "Customer",
     needs: [],
-    plansLabel: "Every plan",
+    plansLabel: "WFA and SFA",
     photo: "Shop board, GST certificate",
     voice: "Shop name, area and number",
     clips: [{ id: "customer-photo", mode: "photo", line: "Snap the shop board." }],
@@ -147,7 +147,7 @@ export const aiForms: AiForm[] = [
     id: "lead",
     name: "Lead",
     needs: ["crm"],
-    plansLabel: "CRM",
+    plansLabel: "CRM + WFA, CRM + SFA",
     photo: "Visiting card",
     voice: "Name, company and number",
     clips: [{ id: "lead-photo", mode: "photo", line: "Snap the visiting card." }],
@@ -156,24 +156,68 @@ export const aiForms: AiForm[] = [
     id: "quotation",
     name: "Quotation",
     needs: ["crm"],
-    plansLabel: "CRM",
+    plansLabel: "CRM + WFA, CRM + SFA",
     photo: "Handwritten list, WhatsApp screenshot",
     voice: "Products and quantities",
     clips: [{ id: "quotation-photo", mode: "photo", line: "Snap the customer's message." }],
   },
 ];
 
-/** The AI Bundle is a paid add-on to any plan. Change the price here only. */
+/** Voice and photo limits. A note longer than `secondsPerCredit` uses 2 credits. */
 export const AI_BUNDLE = {
   name: "AI Bundle",
-  priceInr: 2000,
-  entriesPerUserPerMonth: 150,
   maxVoiceSeconds: 60,
-  languages: ["Hindi", "Gujarati", "English"],
+  secondsPerCredit: 30,
 } as const;
 
-export const aiPriceLine = `₹${AI_BUNDLE.priceInr.toLocaleString("en-IN")} per user per year`;
+export type AiPlanRate = {
+  /** Per user, per year, before GST. Billed yearly whichever term the plan is on. */
+  priceInr: number;
+  /** Per user, per month. The company shares the total. Unused credits lapse. */
+  creditsPerMonth: number;
+};
+
+/**
+ * The AI Bundle's price and credits on each plan. Change them here only.
+ *
+ * Founder's decision, 28 December 2026: a rate per plan instead of one flat
+ * ₹2,000, no minimum number of users, and never sold with CRM alone.
+ */
+export const AI_RATES: Record<PlanId, AiPlanRate | null> = {
+  CRM: null,
+  WFA: { priceInr: 750, creditsPerMonth: 100 },
+  CRM_WFA: { priceInr: 1000, creditsPerMonth: 125 },
+  SFA: { priceInr: 1500, creditsPerMonth: 200 },
+  CRM_SFA: { priceInr: 2000, creditsPerMonth: 250 },
+};
+
+/** Extra credits, the same price on every plan with the AI Bundle. Before GST. */
+export const AI_TOP_UPS = [
+  { credits: 500, priceInr: 600 },
+  { credits: 2000, priceInr: 2000 },
+  { credits: 5000, priceInr: 4500 },
+] as const;
+
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const soldPrices = Object.values(AI_RATES).flatMap((r) => (r ? [r.priceInr] : []));
+
+export const aiFromPrice = Math.min(...soldPrices);
+export const aiTopPrice = Math.max(...soldPrices);
+
+export const aiPriceLine = `from ${inr(aiFromPrice)} per user per year`;
+/** The price on the two plans that book orders. */
+export const aiOrderPriceLine = `${inr(AI_RATES.SFA!.priceInr)} per user per year with SFA and ${inr(AI_RATES.CRM_SFA!.priceInr)} with CRM + SFA`;
+/** The price on the two plans that have both CRM and a field team. */
+export const aiCrmPriceLine = `${inr(AI_RATES.CRM_WFA!.priceInr)} per user per year with CRM + WFA and ${inr(AI_RATES.CRM_SFA!.priceInr)} with CRM + SFA`;
+const withCredits = (r: AiPlanRate | null) => `${inr(r!.priceInr)} (${r!.creditsPerMonth} credits a month)`;
+export const aiPlansLine = `Per user per year, before 18% GST: WFA ${withCredits(AI_RATES.WFA)}, CRM + WFA ${withCredits(AI_RATES.CRM_WFA)}, SFA ${withCredits(AI_RATES.SFA)} and CRM + SFA ${withCredits(AI_RATES.CRM_SFA)}.`;
+export const aiCreditLine = `1 photo or 1 voice note of up to ${AI_BUNDLE.secondsPerCredit} seconds is 1 credit`;
+export const aiCreditRules = `${aiCreditLine}. A longer voice note, up to ${AI_BUNDLE.maxVoiceSeconds} seconds, is 2 credits. Credits are shared by the whole company and renew every month. Unused credits do not carry forward.`;
 export const aiLanguages = "Hindi, Gujarati and English";
+
+export const aiTopUpRules =
+  "Top-up credits are used only after the monthly credits finish, and they stay valid as long as your AI Bundle is active.";
+export const aiTopUpLine = `Top-ups, before 18% GST: ${AI_TOP_UPS.map((t) => `${t.credits.toLocaleString("en-IN")} credits for ${inr(t.priceInr)}`).join(", ")}.`;
 
 export const aiFaqs: { q: string; a: string }[] = [
   {
@@ -190,7 +234,19 @@ export const aiFaqs: { q: string; a: string }[] = [
   },
   {
     q: "How much does the AI Bundle cost?",
-    a: `${aiPriceLine}, plus 18% GST, on top of your plan. It includes ${AI_BUNDLE.entriesPerUserPerMonth} photo or voice entries per user every month, shared by the whole company.`,
+    a: `${aiPlansLine} There is no minimum number of users. The AI Bundle is not sold with the CRM-only plan.`,
+  },
+  {
+    q: "How do AI credits work?",
+    a: aiCreditRules,
+  },
+  {
+    q: "What happens when the credits finish?",
+    a: "Your team keeps working. Only photo and voice entry stop until next month or until you buy a top-up. Typing works as usual.",
+  },
+  {
+    q: "Can I buy more AI credits?",
+    a: `Yes. ${aiTopUpLine} The price is the same on every plan with the AI Bundle. ${aiTopUpRules}`,
   },
   {
     q: "Does photo and voice entry work without internet?",
@@ -205,7 +261,7 @@ export const aiFaqs: { q: string; a: string }[] = [
 export const newSfaFaqs: { q: string; a: string }[] = [
   {
     q: "Can a salesman book an order by voice or photo?",
-    a: `Yes, with the AI Bundle. The salesman speaks in ${aiLanguages}, or takes a photo of a handwritten list, and OZZO fills the order. They check it and press Save. The bundle is ${aiPriceLine}.`,
+    a: `Yes, with the AI Bundle. The salesman speaks in ${aiLanguages}, or takes a photo of a handwritten list, and OZZO fills the order. They check it and press Save. The bundle is ${aiOrderPriceLine}.`,
   },
   {
     q: "What is Smart Selling?",

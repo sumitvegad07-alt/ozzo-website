@@ -14,7 +14,7 @@
  */
 
 import { DMS_PRICE_INR, DMS_SEATS } from "./site";
-import { AI_BUNDLE, aiForms, aiPriceLine } from "./ai-features";
+import { AI_RATES, aiCreditRules, aiForms, aiPlansLine } from "./ai-features";
 
 export type PlanId = "CRM" | "WFA" | "CRM_WFA" | "SFA" | "CRM_SFA";
 export type ProductLine = "crm" | "wfa" | "sfa";
@@ -315,14 +315,14 @@ const DMS_ADDON: Partial<Record<PlanId, MatrixValue>> = {
   CRM_SFA: "Add-on",
 };
 
-/** The AI Bundle is sold on top of a plan, so its rows read "Add-on". */
+/** The AI Bundle is sold on top of every plan but CRM, so its rows read "Add-on". */
 export const AI_GROUP_NAME = "AI Bundle (add-on)";
 
 const aiAddOn = (needs: ProductLine[]): Partial<Record<PlanId, MatrixValue>> =>
   Object.fromEntries(
     planOrder.map((id) => [
       id,
-      needs.every((l) => PLAN_LINES[id][l]) ? "Add-on" : false,
+      AI_RATES[id] && needs.every((l) => PLAN_LINES[id][l]) ? "Add-on" : false,
     ]),
   );
 
@@ -573,7 +573,7 @@ export const planFaqs: { q: string; a: string }[] = [
   },
   {
     q: "What does the AI Bundle cost?",
-    a: `${aiPriceLine}, plus 18% GST, on top of any plan. It includes ${AI_BUNDLE.entriesPerUserPerMonth} photo or voice entries per user every month, shared by the whole company. Smart Selling is not part of it: that is free with every SFA plan.`,
+    a: `${aiPlansLine} ${aiCreditRules} There is no minimum number of users, and it is not sold with the CRM-only plan. Smart Selling is not part of it: that is free with every SFA plan.`,
   },
   {
     q: "How are OZZO plans structured?",

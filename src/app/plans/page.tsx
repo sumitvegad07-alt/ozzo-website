@@ -9,8 +9,8 @@ import {
 } from "@/components/ui";
 import { TrialNote } from "@/components/trial-note";
 import { Reveal } from "@/components/reveal";
-import { Clip } from "@/components/clip";
-import { AI_BUNDLE, aiLanguages } from "@/lib/ai-features";
+import { aiCreditRules, aiFromPrice, aiLanguages } from "@/lib/ai-features";
+import { AiRates, AiTopUps } from "@/components/ai-rates";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Icon } from "@/components/icon";
 import { PlansMatrix } from "@/components/plans-matrix";
@@ -336,27 +336,38 @@ export default function PlansPage() {
                 Add AI. <span className="ozzo-gradient-bright">Stop typing.</span>
               </h2>
               <p className="ozzo-display mt-8 text-5xl md:text-6xl">
-                ₹{AI_BUNDLE.priceInr.toLocaleString("en-IN")}
+                From ₹{aiFromPrice.toLocaleString("en-IN")}
               </p>
               <p className="mt-2 text-base text-white/75">
-                per user per year + {GST_RATE_PCT}% GST, on top of any plan
+                per user per year + {GST_RATE_PCT}% GST. No minimum users.
               </p>
               <ul className="mt-8 space-y-3">
                 {[
                   "Orders, quotations, expenses, payments, customers and leads",
                   `By photo or by voice, in ${aiLanguages}`,
-                  `${AI_BUNDLE.entriesPerUserPerMonth} entries per user every month, shared by the company`,
+                  "Your whole team shares the credits, and they renew every month",
+                  "Included credits cost less than 70 paise each, before GST",
+                  "If credits finish, your team can still type as usual",
                 ].map((t) => (
                   <li key={t} className="flex gap-2.5 text-base">
                     <Check className="mt-1 h-4 w-4 shrink-0 text-[#c4b5fd]" strokeWidth={3} /> {t}
                   </li>
                 ))}
               </ul>
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <PrimaryCTA href="/ai">See OZZO AI</PrimaryCTA>
+                <SecondaryCTA href="#calculator">Work out your price</SecondaryCTA>
               </div>
             </div>
-            <Clip id="expense-photo" className="mx-auto max-w-[32rem]" />
+            <div>
+              <AiRates />
+              <p className="mt-4 text-sm leading-relaxed text-white/70">
+                {aiCreditRules} Not available on the CRM-only plan.
+              </p>
+              <div className="mt-6">
+                <AiTopUps />
+              </div>
+            </div>
           </div>
         </Container>
       </section>

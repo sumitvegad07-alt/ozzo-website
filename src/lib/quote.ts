@@ -30,6 +30,7 @@
 
 import { PLAN_RATE, GST_RATE_PCT, planById, type PlanId } from "./plans";
 import { DMS_PRICE_INR, DMS_SEATS } from "./site";
+import { AI_RATES } from "./ai-features";
 
 export type BillingTerm = "quarterly" | "half_yearly" | "yearly";
 
@@ -170,6 +171,66 @@ export const dmsLine = (): DmsLine => {
   return { seats: DMS_SEATS, subtotal, gst, total: subtotal + gst };
 };
 
+export type AiLine = {
+  priceInr: number;
+  /** What the whole company gets every month. */
+  creditsPerMonth: number;
+  subtotal: number;
+  gst: number;
+  total: number;
+};
+
+/**
+ * The AI Bundle for every user of the plan, or null where it is not sold.
+ *
+ * Billed once a year like DMS, whichever term the plan is on. No minimum users.
+ */
+export function aiLine(plan: PlanId, users: number): AiLine | null {
+  const rate = AI_RATES[plan];
+  if (!rate) return null;
+  const subtotal = rate.priceInr * users;
+  const gst = gstOn(subtotal);
+  return {
+    priceInr: rate.priceInr,
+    creditsPerMonth: rate.creditsPerMonth * users,
+    subtotal,
+    gst,
+    total: subtotal + gst,
+  };
+}
+
+export type AddOns = { withDms?: boolean; withAi?: boolean };
+
+export type FirstPayment = {
+  plan: number;
+  ai: AiLine | null;
+  dms: DmsLine | null;
+  gst: number;
+  total: number;
+};
+
+/**
+ * What the customer pays on day one: one term of the plan, plus a full year of
+ * each add-on picked. Later invoices in the same year carry the plan only.
+ */
+export function firstPayment(
+  plan: PlanId,
+  users: number,
+  term: BillingTerm,
+  { withDms = false, withAi = false }: AddOns = {},
+): FirstPayment {
+  const q = quote(plan, users, term);
+  const ai = withAi ? aiLine(plan, users) : null;
+  const dms = withDms ? dmsLine() : null;
+  return {
+    plan: q.subtotal,
+    ai,
+    dms,
+    gst: q.gst + (ai?.gst ?? 0) + (dms?.gst ?? 0),
+    total: q.total + (ai?.total ?? 0) + (dms?.total ?? 0),
+  };
+}
+
 export const formatINR = (amount: number): string =>
   `₹${Math.round(amount).toLocaleString("en-IN")}`;
 
@@ -205,7 +266,7 @@ export function quoteLines(
   plan: PlanId,
   users: number,
   term: BillingTerm,
-  withDms = false,
+  addOns: AddOns = {},
 ): [string, string][] {
   const q = quote(plan, users, term);
   const planName = planById(plan).name;
@@ -218,7 +279,12 @@ export function quoteLines(
       `Each ${TERM_LABEL[term].toLowerCase()} invoice`,
       `${formatINR(q.subtotal)} + ${formatINR(q.gst)} GST = ${formatINR(q.total)}`,
     ],
-    ["Over 12 months", formatINR(q.annualised)],
+    [
+      addOns.withAi || addOns.withDms
+        ? "Plan over 12 months"
+        : "Over 12 months",
+      formatINR(q.annualised),
+    ],
   ];
 
   if (q.annualSaving > 0) {
@@ -228,14 +294,33 @@ export function quoteLines(
     ]);
   }
 
-  if (withDms) {
-    const d = dmsLine();
+  const first = firstPayment(plan, users, term, addOns);
+  if (first.ai) {
+    const a = first.ai;
+    rows.push(
+      [
+        "AI Bundle",
+        `${formatINR(a.subtotal)} + ${formatINR(a.gst)} GST = ${formatINR(a.total)} per year`,
+      ],
+      [
+        "AI credits",
+        `${a.creditsPerMonth.toLocaleString("en-IN")} every month for the team`,
+      ],
+    );
+  }
+
+  if (first.dms) {
+    const d = first.dms;
     rows.push([
       "Distributor portal (DMS)",
       `${formatINR(d.subtotal)} + ${formatINR(d.gst)} GST = ${formatINR(
         d.total,
       )} per year for ${d.seats} logins`,
     ]);
+  }
+
+  if (first.ai || first.dms) {
+    rows.push(["First payment, incl. GST", formatINR(first.total)]);
   }
 
   return rows;
@@ -246,9 +331,9 @@ export const quoteText = (
   plan: PlanId,
   users: number,
   term: BillingTerm,
-  withDms = false,
+  addOns: AddOns = {},
 ): string =>
-  quoteLines(plan, users, term, withDms)
+  quoteLines(plan, users, term, addOns)
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
 
@@ -265,12 +350,12 @@ export const quoteChatText = (
   plan: PlanId,
   users: number,
   term: BillingTerm,
-  withDms = false,
+  addOns: AddOns = {},
 ): string =>
   [
     `Hi OZZO, I just built this quote on your pricing page.`,
     ``,
-    quoteText(plan, users, term, withDms),
+    quoteText(plan, users, term, addOns),
     ``,
     `I'm ${name}. Please confirm and get in touch.`,
   ].join("\n");

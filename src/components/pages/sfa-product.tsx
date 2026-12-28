@@ -14,7 +14,7 @@ import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { ClipBand } from "@/components/clip-band";
 import { AiForms } from "@/components/ai-forms";
-import { aiLanguages, aiPriceLine } from "@/lib/ai-features";
+import { aiLanguages, aiOrderPriceLine } from "@/lib/ai-features";
 import { Icon } from "@/components/icon";
 import { FaqSection } from "@/components/faq-section";
 import { FilmHero } from "@/components/film-hero";
@@ -212,7 +212,7 @@ export function SfaProductPage() {
             </h2>
             <p className="mt-5 max-w-2xl text-lg text-white/70">
               Orders, expenses and payments, in {aiLanguages}. The salesman checks it and
-              presses Save. AI Bundle add-on, {aiPriceLine}.
+              presses Save. AI Bundle add-on, {aiOrderPriceLine}.
             </p>
           </div>
           <AiForms only={["order", "expense", "payment"]} start={1} />

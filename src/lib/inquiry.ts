@@ -69,6 +69,7 @@ export const quoteSchema = z.object({
   users: z.coerce.number().int().min(1, "Enter how many users").max(100_000),
   term: z.enum(["quarterly", "half_yearly", "yearly"]),
   withDms: z.boolean().optional(),
+  withAi: z.boolean().optional(),
   pagePath: z.string().max(300).optional(),
   /**
    * Honeypot. Unlike `inquirySchema`'s, this one accepts a value so the route

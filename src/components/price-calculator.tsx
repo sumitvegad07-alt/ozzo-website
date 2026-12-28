@@ -34,6 +34,7 @@ import {
   Store,
   ArrowRight,
   Calculator,
+  Sparkles,
 } from "lucide-react";
 import { Icon } from "./icon";
 import { WhatsAppGlyph } from "./whatsapp-glyph";
@@ -49,7 +50,9 @@ import {
 } from "@/lib/plans";
 import {
   quoteAllTerms,
+  aiLine,
   dmsLine,
+  firstPayment,
   formatINR,
   quoteLines,
   quoteChatText,
@@ -60,6 +63,7 @@ import { quoteSchema } from "@/lib/inquiry";
 import { waLink } from "@/lib/whatsapp";
 import { trackEvent, trackLead, trackWhatsAppClick } from "@/lib/analytics";
 import { DMS_SEATS } from "@/lib/site";
+import { AI_RATES, AI_TOP_UPS, aiCreditRules } from "@/lib/ai-features";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -76,6 +80,7 @@ export function PriceCalculator() {
   const [plan, setPlan] = useState<PlanId | null>(null);
   const [usersRaw, setUsersRaw] = useState("");
   const [withDms, setWithDms] = useState(false);
+  const [aiTicked, setAiTicked] = useState(false);
   const [term, setTerm] = useState<BillingTerm>("yearly");
 
   const [name, setName] = useState("");
@@ -90,6 +95,7 @@ export function PriceCalculator() {
     users: number;
     term: BillingTerm;
     withDms: boolean;
+    withAi: boolean;
   } | null>(null);
 
   /**
@@ -115,6 +121,10 @@ export function PriceCalculator() {
   const users = Number.parseInt(usersRaw, 10);
   const hasUsers = Number.isFinite(users) && users >= 1;
   const showPrices = plan !== null && hasUsers;
+  const aiRate = plan ? AI_RATES[plan] : null;
+  /** The tick is remembered, but it counts only on a plan the bundle is sold with. */
+  const withAi = aiTicked && aiRate !== null;
+  const ai = plan && hasUsers ? aiLine(plan, users) : null;
 
   const quotes = useMemo(
     () => (showPrices ? quoteAllTerms(plan, users) : []),
@@ -133,8 +143,13 @@ export function PriceCalculator() {
     const key = `${plan}:${users}`;
     if (seen.current === key) return;
     seen.current = key;
-    trackEvent("calculator_quote_view", { plan, users, with_dms: withDms });
-  }, [showPrices, plan, users, withDms]);
+    trackEvent("calculator_quote_view", {
+      plan,
+      users,
+      with_dms: withDms,
+      with_ai: withAi,
+    });
+  }, [showPrices, plan, users, withDms, withAi]);
 
   function choosePlan(id: PlanId) {
     setPlan(id);
@@ -162,6 +177,7 @@ export function PriceCalculator() {
       users,
       term,
       withDms,
+      withAi,
       pagePath: pathname,
       website: String(fd.get("website") || ""), // honeypot
     };
@@ -186,7 +202,7 @@ export function PriceCalculator() {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || "Something went wrong.");
       }
-      setSent({ name, plan, users, term, withDms });
+      setSent({ name, plan, users, term, withDms, withAi });
       setStatus("success");
       /**
        * The conversion, fired only once the API has confirmed the row — so
@@ -204,6 +220,7 @@ export function PriceCalculator() {
         users,
         term,
         with_dms: withDms,
+        with_ai: withAi,
       });
     } catch (err) {
       setStatus("error");
@@ -214,6 +231,10 @@ export function PriceCalculator() {
   }
 
   const activeQuote = quotes.find((q) => q.term === term) ?? null;
+  const hasAddOns = withAi || withDms;
+  const first = showPrices
+    ? firstPayment(plan, users, term, { withDms, withAi })
+    : null;
 
   return (
     <div className="rounded-3xl border border-border bg-card shadow-xl ring-1 ring-primary/15">
@@ -250,8 +271,8 @@ export function PriceCalculator() {
                     : `${planById(plan).name} · ${users} user${
                         users === 1 ? "" : "s"
                       } · ${TERM_LABEL[term].toLowerCase()}${
-                        withDms ? " · + DMS" : ""
-                      }`}
+                        withAi ? " · + AI Bundle" : ""
+                      }${withDms ? " · + DMS" : ""}`}
               </span>
             </span>
           </div>
@@ -262,11 +283,13 @@ export function PriceCalculator() {
                 activeQuote ? "text-white" : "text-white/30",
               )}
             >
-              {activeQuote ? formatINR(activeQuote.total) : "₹ ——"}
+              {first ? formatINR(first.total) : "₹ ——"}
             </span>
             <span className="block text-[11px] text-white/50">
               {activeQuote
-                ? `every ${activeQuote.months} months, incl. GST`
+                ? hasAddOns
+                  ? "first payment, incl. GST"
+                  : `every ${activeQuote.months} months, incl. GST`
                 : "updates as you choose"}
             </span>
           </div>
@@ -526,6 +549,53 @@ export function PriceCalculator() {
               staff.
             </p>
           )}
+
+          {/* The AI Bundle sits here, not in step 2: its price and credits follow the team size. */}
+          {aiRate ? (
+            <label
+              className={cn(
+                "mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors",
+                withAi
+                  ? "border-primary bg-primary/5"
+                  : "border-border bg-card-2 hover:border-primary/40",
+              )}
+            >
+              <input
+                type="checkbox"
+                id="calc-ai"
+                checked={withAi}
+                onChange={(e) => {
+                  setAiTicked(e.target.checked);
+                  trackEvent("calculator_ai_toggle", { on: e.target.checked });
+                }}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--primary)]"
+              />
+              <span className="min-w-0">
+                <span className="flex items-start gap-1.5 text-sm font-bold text-foreground">
+                  <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                  {ai
+                    ? `Add AI Bundle: ${formatINR(ai.subtotal)} a year for ${users} user${users === 1 ? "" : "s"}`
+                    : `Add AI Bundle: ${formatINR(aiRate.priceInr)} per user per year`}
+                </span>
+                <span className="mt-1 block text-sm font-semibold text-foreground">
+                  {ai
+                    ? `Your team gets ${ai.creditsPerMonth.toLocaleString("en-IN")} AI credits every month.`
+                    : `Each user adds ${aiRate.creditsPerMonth} AI credits every month.`}
+                </span>
+                <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">
+                  Take a photo or speak, and OZZO fills the form. {aiCreditRules}{" "}
+                  Plus {GST_RATE_PCT}% GST, billed yearly whichever term you choose.
+                  Need more in a busy month? Top-ups start at{" "}
+                  {formatINR(AI_TOP_UPS[0].priceInr)} for {AI_TOP_UPS[0].credits} credits.
+                </span>
+              </span>
+            </label>
+          ) : (
+            <p className="mt-5 flex items-center gap-2 text-[13px] text-muted-foreground">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" />
+              AI Bundle is available with WFA and SFA plans.
+            </p>
+          )}
         </Step>
       )}
 
@@ -568,7 +638,8 @@ export function PriceCalculator() {
                     {formatINR(q.total)}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    every {q.months} months, all in
+                    every {q.months} months,{" "}
+                    {hasAddOns ? "plan only, incl. GST" : "all in"}
                   </span>
 
                   <dl className="mt-4 space-y-1.5 border-t border-border pt-3 text-[13px]">
@@ -604,19 +675,40 @@ export function PriceCalculator() {
             })}
           </div>
 
-          {withDms && (
-            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-border bg-card-2 px-4 py-3">
-              <p className="flex items-center gap-1.5 text-[13px] font-semibold text-foreground">
-                <Store className="h-3.5 w-3.5 text-primary" />
-                Distributor portal · {dms.seats} logins
+          {hasAddOns && first && activeQuote && (
+            <div className="mt-3 rounded-2xl border border-border bg-card-2 p-5">
+              <p className="text-sm font-bold text-foreground">
+                Your first payment
               </p>
-              <p className="text-[13px] tabular-nums text-muted-foreground">
-                {formatINR(dms.subtotal)} + {formatINR(dms.gst)} GST ={" "}
-                <span className="font-bold text-foreground">
-                  {formatINR(dms.total)}
-                </span>{" "}
-                per year
-              </p>
+              <dl className="mt-3 space-y-2 text-sm">
+                <Row
+                  k={`${planById(plan!).name} plan, ${activeQuote.months} months`}
+                  v={formatINR(first.plan)}
+                />
+                {first.ai && (
+                  <Row
+                    k="AI Bundle, 12 months"
+                    v={formatINR(first.ai.subtotal)}
+                  />
+                )}
+                {first.dms && (
+                  <Row
+                    k={`DMS, 12 months, ${first.dms.seats} logins`}
+                    v={formatINR(first.dms.subtotal)}
+                  />
+                )}
+                <Row k={`GST ${GST_RATE_PCT}%`} v={formatINR(first.gst)} />
+                <div className="border-t border-border pt-2">
+                  <Row k="Total" v={formatINR(first.total)} strong />
+                </div>
+              </dl>
+              {term !== "yearly" && (
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                  After this, you pay {formatINR(activeQuote.total)} every{" "}
+                  {activeQuote.months} months for the plan. Add-ons are paid
+                  once a year.
+                </p>
+              )}
             </div>
           )}
 
@@ -648,7 +740,7 @@ export function PriceCalculator() {
                 Saved, {sent.name.split(" ")[0]}. Here&apos;s your quote.
               </h3>
               <dl className="mt-4 space-y-1.5 rounded-2xl border border-border bg-card p-4 text-left text-[13px]">
-                {quoteLines(sent.plan, sent.users, sent.term, sent.withDms).map(
+                {quoteLines(sent.plan, sent.users, sent.term, sent).map(
                   ([k, v]) => (
                     <div
                       key={k}
@@ -669,7 +761,7 @@ export function PriceCalculator() {
                     sent.plan,
                     sent.users,
                     sent.term,
-                    sent.withDms,
+                    sent,
                   ),
                 )}
                 target="_blank"
@@ -692,11 +784,11 @@ export function PriceCalculator() {
               </h3>
               <p className="mt-1 text-center text-sm text-muted-foreground">
                 {planById(plan!).name} · {users} users ·{" "}
-                {TERM_LABEL[term].toLowerCase()} ·{" "}
+                {TERM_LABEL[term].toLowerCase()}
+                {withAi && " · AI Bundle"}
+                {withDms && " · DMS"} ·{" "}
                 <span className="font-bold text-foreground">
-                  {formatINR(
-                    quotes.find((q) => q.term === term)?.total ?? 0,
-                  )}
+                  {formatINR(first?.total ?? 0)}
                 </span>
               </p>
 

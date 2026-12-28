@@ -39,6 +39,9 @@ export type RouteGroup =
  * only when its content changes, never on every deploy. */
 const AI_LAUNCH = new Date("2026-12-28T00:00:00Z");
 
+/** The day the AI Bundle got a price per plan, credits and top-ups. */
+const AI_PRICES = new Date("2026-12-28T08:00:00Z");
+
 export type SiteRoute = {
   path: string;
   priority: number;
@@ -59,14 +62,14 @@ const staticRoutes: SiteRoute[] = [
   { path: "/products", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "Products overview" },
   // Workforce Automation is a tier of SFA, not a product, so
   // /products/wfa permanently redirects and is not listed here.
-  { path: "/products/crm", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "CRM" },
-  { path: "/products/sfa", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "Sales Force Automation (SFA)" },
+  { path: "/products/crm", lastModified: AI_PRICES, priority: 0.9, freq: "weekly", group: "core", label: "CRM" },
+  { path: "/products/sfa", lastModified: AI_PRICES, priority: 0.9, freq: "weekly", group: "core", label: "Sales Force Automation (SFA)" },
   // The third product. DMS is an ADD-ON to a CRM or SFA plan rather than a
   // standalone purchase, but it is a product page in its own right because
   // "distributor management system" is a search people make by name.
   { path: "/products/dms", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "Distributor Management System (DMS)" },
-  { path: "/ai", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "OZZO AI: voice and photo entry" },
-  { path: "/plans", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "Plans & packages" },
+  { path: "/ai", lastModified: AI_PRICES, priority: 0.9, freq: "weekly", group: "core", label: "OZZO AI: voice and photo entry" },
+  { path: "/plans", lastModified: AI_PRICES, priority: 0.9, freq: "weekly", group: "core", label: "Plans & packages" },
   // Hub for the site's primary target term. The 27 industry pages that
   // mention "salesman location tracking" all link up to this page.
   {

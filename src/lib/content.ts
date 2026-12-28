@@ -13,7 +13,7 @@
  * when the app shipped on iOS there were two places to fix and only one that
  * anybody would notice was wrong. It is gone; this is the only hero counter.
  */
-import { aiLanguages, aiPriceLine } from "./ai-features";
+import { aiLanguages, aiOrderPriceLine } from "./ai-features";
 
 export const productStats: {
   value: number;
@@ -277,7 +277,7 @@ export const faqs = [
   },
   {
     q: "Can my salesman book an order by voice or photo?",
-    a: `Yes, with the AI Bundle add-on. They speak in ${aiLanguages}, or take a photo of a handwritten list, and OZZO fills the order. They check it and press Save. It costs ${aiPriceLine} on top of any plan.`,
+    a: `Yes, with the AI Bundle add-on. They speak in ${aiLanguages}, or take a photo of a handwritten list, and OZZO fills the order. They check it and press Save. It costs ${aiOrderPriceLine}, on top of the plan.`,
   },
   {
     q: "What's the difference between CRM and SFA?",

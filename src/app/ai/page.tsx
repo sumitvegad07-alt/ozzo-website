@@ -6,7 +6,19 @@ import { AiForms } from "@/components/ai-forms";
 import { FaqSection } from "@/components/faq-section";
 import { LeadSection } from "@/components/lead-section";
 import { JsonLd, breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
-import { AI_BUNDLE, aiFaqs, aiForms, aiLanguages, aiPriceLine } from "@/lib/ai-features";
+import {
+  AI_BUNDLE,
+  AI_RATES,
+  aiCreditRules,
+  aiFaqs,
+  aiForms,
+  aiFromPrice,
+  aiLanguages,
+  aiPriceLine,
+  aiTopPrice,
+} from "@/lib/ai-features";
+import { AiRates, AiTopUps } from "@/components/ai-rates";
+import { planById, planOrder } from "@/lib/plans";
 import { SITE_URL, brand } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -39,20 +51,39 @@ export default function AiPage() {
             "@type": "Product",
             "@id": `${SITE_URL}/ai#product`,
             name: `${brand.name} ${AI_BUNDLE.name}`,
-            description: `Fills orders, quotations, expenses, payments, customers and leads from a photo or from speech in ${aiLanguages}, inside the ${brand.mobileAppName} app. An add-on to any OZZO plan.`,
+            description: `Fills orders, quotations, expenses, payments, customers and leads from a photo or from speech in ${aiLanguages}, inside the ${brand.mobileAppName} app. An add-on to the WFA, CRM + WFA, SFA and CRM + SFA plans, priced per user per year.`,
             image: `${SITE_URL}/clips/order-voice.webp`,
             brand: { "@type": "Brand", name: brand.name },
             url: `${SITE_URL}/ai`,
             offers: {
-              "@type": "Offer",
-              price: String(AI_BUNDLE.priceInr),
+              "@type": "AggregateOffer",
+              lowPrice: String(aiFromPrice),
+              highPrice: String(aiTopPrice),
+              offerCount: Object.values(AI_RATES).filter(Boolean).length,
               priceCurrency: "INR",
-              priceSpecification: {
-                "@type": "UnitPriceSpecification",
-                price: String(AI_BUNDLE.priceInr),
-                priceCurrency: "INR",
-                unitText: "user per year",
-              },
+              // The price of each plan, so an engine quotes the right one.
+              offers: planOrder.flatMap((id) => {
+                const rate = AI_RATES[id];
+                if (!rate) return [];
+                return [
+                  {
+                    "@type": "Offer",
+                    name: `${AI_BUNDLE.name} with ${planById(id).name}`,
+                    description: `${rate.creditsPerMonth} AI credits per user every month, shared by the company.`,
+                    price: String(rate.priceInr),
+                    priceCurrency: "INR",
+                    priceSpecification: {
+                      "@type": "UnitPriceSpecification",
+                      price: String(rate.priceInr),
+                      priceCurrency: "INR",
+                      unitText: "user per year",
+                      valueAddedTaxIncluded: false,
+                    },
+                    availability: "https://schema.org/InStock",
+                    url: `${SITE_URL}/ai`,
+                  },
+                ];
+              }),
               availability: "https://schema.org/InStock",
               url: `${SITE_URL}/ai`,
             },
@@ -160,12 +191,22 @@ export default function AiPage() {
         <Container className="relative z-10 text-center">
           <h2 className="text-xl font-bold text-white/80">{AI_BUNDLE.name}</h2>
           <p className="ozzo-display mt-4 text-6xl md:text-8xl">
-            ₹{AI_BUNDLE.priceInr.toLocaleString("en-IN")}
+            From ₹{aiFromPrice.toLocaleString("en-IN")}
           </p>
-          <p className="mt-3 text-lg text-white/75">per user per year, plus 18% GST, on top of any plan</p>
+          <p className="mt-3 text-lg text-white/75">per user per year, plus 18% GST. No minimum users.</p>
+          <div className="mx-auto mt-10 max-w-3xl">
+            <AiRates />
+          </div>
+          <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-white/70">
+            {aiCreditRules} Not available on the CRM-only plan.
+          </p>
+          <div className="mx-auto mt-6 max-w-3xl">
+            <AiTopUps />
+          </div>
           <ul className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-x-8 gap-y-3 text-base font-medium">
             {[
-              `${AI_BUNDLE.entriesPerUserPerMonth} entries per user every month`,
+              "Included credits cost less than 70 paise each, before GST",
+              "Typing still works if credits finish",
               "Shared by the whole company",
               "Switched on by the OZZO team",
             ].map((t) => (
@@ -176,7 +217,7 @@ export default function AiPage() {
           </ul>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <PrimaryCTA href="/book-demo">Book a free demo</PrimaryCTA>
-            <SecondaryCTA href="/plans">See all plans</SecondaryCTA>
+            <SecondaryCTA href="/plans#calculator">Work out your price</SecondaryCTA>
           </div>
         </Container>
       </section>
@@ -184,7 +225,7 @@ export default function AiPage() {
       <FaqSection items={aiFaqs} heading />
       <LeadSection
         title="Try it with your own order."
-        description={`We will call you and show you OZZO AI on your own products. ${aiPriceLine}.`}
+        description={`We will call you and show you OZZO AI on your own products. The price is ${aiPriceLine}.`}
       />
     </>
   );

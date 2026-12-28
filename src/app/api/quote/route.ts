@@ -5,7 +5,7 @@ import { leadDbWarning } from "@/lib/lead-db";
 import { sendLeadAlert } from "@/lib/lead-alert";
 import { sendLeadEmail } from "@/lib/lead-email";
 import { planById } from "@/lib/plans";
-import { TERM_LABEL, quoteText, teamSizeBucket } from "@/lib/quote";
+import { TERM_LABEL, aiLine, quoteText, teamSizeBucket } from "@/lib/quote";
 import type { LeadFields } from "@/lib/whatsapp";
 
 export const runtime = "nodejs";
@@ -62,10 +62,12 @@ export async function POST(request: Request) {
   }
 
   const withDms = Boolean(data.withDms);
-  const summary = quoteText(data.plan, data.users, data.term, withDms);
+  // Never on a plan the AI Bundle is not sold with, whatever the request says.
+  const withAi = Boolean(data.withAi) && aiLine(data.plan, data.users) !== null;
+  const summary = quoteText(data.plan, data.users, data.term, { withDms, withAi });
   const interest = `${planById(data.plan).name} · ${TERM_LABEL[data.term]}${
-    withDms ? " · + DMS portal" : ""
-  }`;
+    withAi ? " · + AI Bundle" : ""
+  }${withDms ? " · + DMS portal" : ""}`;
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

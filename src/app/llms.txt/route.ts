@@ -12,7 +12,7 @@ import {
   productLines,
 } from "@/lib/site";
 import { faqs } from "@/lib/content";
-import { AI_BUNDLE, aiForms, aiLanguages, aiPriceLine } from "@/lib/ai-features";
+import { aiCreditRules, aiForms, aiLanguages, aiPlansLine, aiTopUpLine, aiTopUpRules } from "@/lib/ai-features";
 import { comparisons } from "@/lib/comparisons";
 import { industries } from "@/lib/industries";
 import { sectors } from "@/lib/sectors";
@@ -125,7 +125,9 @@ lines.push(`- The only official domains are ${SITE_URL} (marketing site) and ${b
   lines.push("## OZZO AI (AI Bundle add-on)");
   lines.push(`The AI Bundle fills forms in the ${brand.mobileAppName} app from a photo or from speech in ${aiLanguages} (mixed speech is fine). OZZO fills the form; the person checks it and presses Save. Full page: ${SITE_URL}/ai`);
   for (const f of aiForms) lines.push(`- **${f.name}** (${f.plansLabel}): photo: ${f.photo}. Voice: ${f.voice}.`);
-  lines.push(`- **Price**: ${aiPriceLine} + 18% GST, on top of any plan, with ${AI_BUNDLE.entriesPerUserPerMonth} entries per user per month shared by the company.`);
+  lines.push(`- **Price**: ${aiPlansLine} Billed yearly, no minimum number of users. Not sold with the CRM-only plan.`);
+  lines.push(`- **Credits**: ${aiCreditRules}`);
+  lines.push(`- **Extra credits**: ${aiTopUpLine} Same price on every plan with the AI Bundle. ${aiTopUpRules}`);
   lines.push("- **Limits, stated plainly**: phone app only; reading a photo or recording needs internet; it creates new records and does not edit old ones; prices and discounts always come from the company's own settings.");
   lines.push("");
   lines.push("## Smart Selling, targets and shifts");

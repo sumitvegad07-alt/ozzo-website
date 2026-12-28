@@ -10,7 +10,7 @@ import { TrialNote } from "@/components/trial-note";
 import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { AiForms } from "@/components/ai-forms";
-import { aiPriceLine } from "@/lib/ai-features";
+import { aiCrmPriceLine } from "@/lib/ai-features";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Icon } from "@/components/icon";
 import { RoleTabs } from "@/components/role-tabs";
@@ -199,7 +199,7 @@ export function CrmProductPage() {
             </h2>
             <p className="mt-5 max-w-2xl text-lg text-white/70">
               Leads, quotations and customers from a photo or your voice. You check, you press
-              Save. AI Bundle add-on, {aiPriceLine}.
+              Save. AI Bundle add-on, {aiCrmPriceLine}.
             </p>
           </div>
           <AiForms only={["lead", "quotation", "customer"]} />
