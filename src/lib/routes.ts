@@ -93,7 +93,7 @@ const staticRoutes: SiteRoute[] = [
   // inbox and an AI knowledge-base assistant on the same customer record as
   // the leads, deals and quotations. See docs/SEO-STRATEGY.md section B4.
   { path: "/whatsapp-crm", lastModified: AI_LAUNCH, priority: 0.9, freq: "monthly", group: "core", label: "WhatsApp CRM (category guide)" },
-  { path: "/compare", lastModified: AI_LAUNCH, priority: 0.8, freq: "weekly", group: "core", label: "Compare (OZZO vs alternatives)" },
+  { path: "/compare", priority: 0.8, freq: "weekly", group: "core", label: "Compare (OZZO vs alternatives)" },
   { path: "/alternatives", priority: 0.8, freq: "weekly", group: "core", label: "Alternatives to the tools you are shortlisting" },
   { path: "/industries", priority: 0.8, freq: "weekly", group: "core", label: "Industries" },
   { path: "/blog", priority: 0.7, freq: "weekly", group: "core", label: "Blog" },

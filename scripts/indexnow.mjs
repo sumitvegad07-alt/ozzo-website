@@ -1,6 +1,7 @@
 // Tells Bing, Yandex, Naver, Seznam and Yep that pages changed (indexnow.org).
 // Run it after a deploy is live, with only the pages that really changed:
 //   node scripts/indexnow.mjs /ai /products/sfa
+// In Git Bash put MSYS_NO_PATHCONV=1 in front, or it turns the paths into C:\\... ones.
 // The key is public by design: it only proves we own the site.
 const host = "ozzo.co.in";
 const key = "0bd4c7a847fff7f8f9fbe547b965e3cf";
