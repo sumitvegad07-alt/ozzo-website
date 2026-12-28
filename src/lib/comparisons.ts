@@ -117,6 +117,28 @@ const trackingFirstRows: CompareRow[] = [
   dmsPortalRow,
 ];
 
+/** Swap single rows in a shared table when one vendor differs from the group. */
+const withRows = (base: CompareRow[], changes: CompareRow[]): CompareRow[] => {
+  for (const c of changes)
+    if (!base.some((r) => r.capability === c.capability)) throw new Error(`No compare row: ${c.capability}`);
+  return base.map((r) => changes.find((c) => c.capability === r.capability) ?? r);
+};
+
+/** Read on unolo.com, 28 December 2026. "Not mentioned" is a dash, not a cross. */
+const unoloRows = withRows(trackingFirstRows, [
+  { capability: "Built-in CRM — leads, deals & pipelines", ozzo: "yes", them: "partial", note: "Unolo connects to outside CRMs such as Zoho CRM. Its website does not mention a CRM of its own." },
+  { capability: "Offline order capture, dispatch & branded PDF", ozzo: "yes", them: "yes", note: "Unolo books orders offline and shares branded invoices as PDF. Its website does not mention dispatch." },
+  { capability: "Field payment collection & self-calculating outstanding", ozzo: "yes", them: "partial", note: "Unolo creates invoices. Its website does not mention payment collection or outstanding." },
+  { capability: "Distributor / dealer / retailer trade levels, schemes & price lists", ozzo: "yes", them: "partial", note: "Unolo has product discounts with an upper limit. Its website does not mention trade levels or schemes." },
+]);
+
+/** Read on deltasalesapp.com, 28 December 2026. */
+const deltaRows = withRows(sfaBaseRows, [
+  { capability: "Field payment collection & auto-outstanding", ozzo: "yes", them: "yes", note: "Delta tracks invoices and payments collected, and its customer app shows outstanding balances." },
+  { capability: "Built-in CRM (leads, deals, pipelines)", ozzo: "yes", them: "partial", note: "Delta has customer management for contact details and visits. Its website does not mention leads, deals or a pipeline." },
+  { capability: "Transparent per-user pricing (no enterprise contract)", ozzo: "yes", them: "no", note: "Delta's pricing page asks you to contact them for a price." },
+]).filter((r) => !r.capability.startsWith("AI image recognition")); // not claimed by either
+
 export const comparisons: Comparison[] = [
   // ─────────────────────────────────────────── BIZOM
   {
@@ -376,44 +398,45 @@ export const comparisons: Comparison[] = [
     slug: "ozzo-vs-unolo",
     competitor: "Unolo",
     competitorCategory: "Field-force tracking & attendance",
-    metaTitle: "OZZO vs Unolo — tracking plus orders",
+    metaTitle: "OZZO vs Unolo — CRM and collections",
     metaDescription:
-      "Unolo is a strong, fast field-force tracking and attendance app. OZZO adds a full CRM, offline orders, field collections and WhatsApp on top.",
+      "Unolo is a strong field tracking and attendance app with order booking. OZZO adds a full CRM, payment collection, schemes and a WhatsApp inbox.",
     keywords: ["OZZO vs Unolo", "Unolo alternative", "Unolo alternative India", "field force tracking with CRM", "field sales app with orders", "Unolo competitor"],
-    tagline: "Unolo is excellent at tracking and attendance. OZZO does that too — and adds a full CRM, orders, collections and WhatsApp on one login.",
+    tagline: "Unolo is excellent at tracking and attendance, and it takes orders. OZZO does that too — and adds a full CRM, payment collection and WhatsApp on one login.",
     verdict:
-      "Unolo is a popular, quick-to-deploy field-force tracking app — real-time GPS, geo-verified visits, attendance and expenses, trusted by 1,200+ companies. If live tracking and attendance are all you need, it does that very well. OZZO covers the same field visibility but is a full platform: a CRM with pipelines, offline order capture, field payment collection with self-calculating outstanding, distributor trade levels and a shared WhatsApp inbox — one login for the office and the field. Just tracking: Unolo. Track, sell, collect and manage customers in one place: OZZO.",
-    bestForThem: "Teams that mainly need GPS tracking & attendance",
+      "Unolo is a popular, quick-to-deploy field-force tracking app — real-time GPS, geo-verified visits, attendance, expenses and order booking with invoices, trusted by 1,200+ companies. If tracking, attendance and simple orders are all you need, it does that very well. OZZO covers the same field visibility but is a full platform: a CRM with pipelines, offline order capture, field payment collection with self-calculating outstanding, distributor trade levels and a shared WhatsApp inbox — one login for the office and the field. Tracking with simple orders: Unolo. Track, sell, collect and manage customers in one place: OZZO.",
+    bestForThem: "Teams that mainly need GPS tracking, attendance & simple orders",
     bestForOzzo: "Field teams that also sell, collect & manage customers",
     theirStrengths: [
       "Fast to set up and easy to roll out to a field team",
       "Strong real-time GPS tracking, geo-verified visits (photo + OTP) and precise distance for conveyance claims",
       "Solid attendance, targets and expense-claim workflows",
+      "Order booking that works offline, with branded invoices shared on WhatsApp, email or PDF",
       "Proven adoption — 1,200+ companies and 50,000+ field staff",
     ],
     ozzoWins: [
       { title: "A real CRM, not just tracking", body: "OZZO adds leads, deals and visual pipelines with custom fields — so the same customer a rep visits is the one your office works in the CRM, on one record." },
-      { title: "Sell and collect in the field", body: "Offline order capture, branded quotations, field payment collection and self-calculating outstanding — the full sell-collect flow, beyond visit tracking." },
+      { title: "Sell and collect in the field", body: "Both apps take orders offline. OZZO also makes branded quotations, collects field payments and keeps outstanding up to date by itself — the full sell-collect flow." },
       { title: "WhatsApp shared inbox + AI assistant", body: "Reply to customers from one shared WhatsApp inbox with templates and an AI assistant — included with the CRM line, not a separate tool." },
       { title: "Distribution built in", body: "Distributor / dealer / retailer trade levels, schemes and price lists, with primary/secondary tagging — for teams that sell through a channel, not just visit it." },
     ],
-    table: trackingFirstRows,
+    table: unoloRows,
     chooseThemIf: [
       "Your core need is live GPS tracking and attendance for a field team",
-      "You don't need order capture, collections or a full CRM",
+      "You need simple order booking, but not payment collection or a full CRM",
       "You want the lightest possible tracking rollout",
     ],
     chooseOzzoIf: [
-      "Your reps take orders, collect payments or manage customers, not just check in",
+      "Your reps collect payments and manage leads as well as take orders",
       "You want a CRM and WhatsApp inbox on the same record as field visits",
       "You sell through distributors/dealers and need trade levels, schemes and price lists",
     ],
     pricingNote:
-      "Unolo and OZZO are both transparent, per-user subscriptions. The difference isn't a race to the lowest price — it's scope: with OZZO one per-user subscription also covers the CRM, orders, collections and WhatsApp that you'd otherwise buy as separate tools alongside a tracking app.",
+      "Unolo and OZZO both offer a 7-day free trial. We did not see an amount on Unolo's pricing page when we checked in December 2026, so ask them for a quote. The bigger difference is scope: OZZO can also cover the CRM, payment collection and WhatsApp inbox in one subscription.",
     faqs: [
-      { q: "Is OZZO a good Unolo alternative?", a: "Yes, especially if your field team does more than check in. Unolo is great at GPS tracking and attendance; OZZO covers that and adds a full CRM, offline orders, field collections and a WhatsApp inbox in one system." },
+      { q: "Is OZZO a good Unolo alternative?", a: "Yes, especially if your field team also collects payments or works on leads. Unolo is great at GPS tracking and attendance and it takes orders; OZZO covers that and adds a full CRM, payment collection and a WhatsApp inbox in one system." },
       { q: "Does OZZO do live tracking and attendance like Unolo?", a: "Yes — selfie + GPS attendance, live location, geo-tagged visits and beat routes are all built into the OZZO SALES app on Android and iPhone, alongside the CRM and sales features." },
-      { q: "When is Unolo the better choice?", a: "If all you need is lightweight, fast-to-deploy field tracking and attendance — without CRM, orders or collections — Unolo is a focused, well-adopted option." },
+      { q: "When is Unolo the better choice?", a: "If all you need is lightweight, fast-to-deploy field tracking and attendance with simple order booking — without a CRM or payment collection — Unolo is a focused, well-adopted option." },
     ],
   },
 
@@ -526,31 +549,31 @@ export const comparisons: Comparison[] = [
     slug: "ozzo-vs-delta-sales-app",
     competitor: "Delta Sales App",
     competitorCategory: "Field sales automation for distributors",
-    metaTitle: "OZZO vs Delta Sales App — CRM included",
+    metaTitle: "OZZO vs Delta Sales App — leads added",
     metaDescription:
-      "Delta Sales App is a well-adopted field-sales app for distributors. OZZO adds a full CRM and WhatsApp inbox to the same order and collection flow.",
+      "Delta Sales App is a well-adopted field-sales app for distributors. OZZO adds leads, deals and a WhatsApp inbox to the same order and collection flow.",
     keywords: ["OZZO vs Delta Sales App", "Delta Sales App alternative", "Delta Sales App alternative India", "field sales app for distributors", "CRM with field sales", "Delta Sales competitor"],
-    tagline: "Delta Sales App is a solid field-sales app for distributors. OZZO covers the same ground and adds a full CRM and WhatsApp inbox.",
+    tagline: "Delta Sales App is a solid field-sales app for distributors. OZZO covers the same ground and adds leads, deals and a WhatsApp inbox.",
     verdict:
-      "Delta Sales App is a well-adopted field-sales automation app for manufacturers, wholesalers and distributors — order capture, GPS tracking, beat planning, attendance, payment collection and stock, used by 100,000+ reps across several countries. OZZO covers the same field-sales essentials and adds a full front-office CRM (leads, deals, pipelines) and a shared WhatsApp inbox with an AI assistant on the same customer record. Focused distributor field-sales app: Delta. One platform for CRM + field sales + WhatsApp: OZZO.",
+      "Delta Sales App is a well-adopted field-sales automation app for manufacturers, wholesalers and distributors — order capture, GPS tracking, beat planning, attendance, payment collection, customer management and stock, used by 100,000+ reps across several countries. OZZO covers the same field-sales essentials and adds a full front-office CRM (leads, deals, pipelines) and a shared WhatsApp inbox with an AI assistant on the same customer record. Focused distributor field-sales app: Delta. One platform for CRM + field sales + WhatsApp: OZZO.",
     bestForThem: "Distributors/manufacturers wanting a focused field-sales app",
     bestForOzzo: "Teams wanting CRM + field sales + WhatsApp in one",
     theirStrengths: [
       "Purpose-built for distributor/manufacturer field sales, with strong order management",
       "Well-adopted and established — 100,000+ reps across multiple countries",
       "Solid beat planning, GPS tracking, attendance and payment-collection monitoring",
-      "Stock taking and daily work logs for field teams",
+      "Customer management, stock taking and daily work logs for field teams",
     ],
     ozzoWins: [
-      { title: "A full CRM on the same record", body: "Delta focuses on field sales; OZZO adds leads, deals and pipelines so the front office and the field share one customer record and one login." },
+      { title: "A full CRM on the same record", body: "Delta keeps customer details and visits; OZZO adds leads, deals and pipelines so the front office and the field share one customer record and one login." },
       { title: "WhatsApp shared inbox + AI assistant", body: "Reply to customers from a shared WhatsApp inbox with templates and an AI assistant — customer conversations alongside orders and visits." },
       { title: "Self-calculating outstanding & no accounting bolt-on", body: "Every order and collection updates outstanding and stock automatically, with credit limits on the counter — no separate accounting tool to reconcile." },
       { title: "Broader platform depth", body: "37 modules, 11 reports + a per-rep DSR, price-list engine, schemes, geo-fencing and granular roles with data-scoping — room to grow into." },
     ],
-    table: sfaBaseRows,
+    table: deltaRows,
     chooseThemIf: [
       "You want a focused, proven field-sales app for a distributor/manufacturer setup",
-      "Your core need is orders, tracking, attendance and collections — not a CRM",
+      "Your core need is orders, tracking, attendance and collections — not leads and deals",
       "You don't need a WhatsApp shared inbox or front-office pipelines",
     ],
     chooseOzzoIf: [
@@ -559,11 +582,11 @@ export const comparisons: Comparison[] = [
       "You want broader platform depth — reports, schemes, price lists, roles",
     ],
     pricingNote:
-      "Both are per-user subscriptions aimed at field teams. Rather than compete on the lowest per-seat price, OZZO includes the CRM and WhatsApp layer in the same subscription — so you're not adding a separate CRM or messaging tool alongside your field-sales app.",
+      "Both are per-user subscriptions aimed at field teams. Delta shares its price on request, while OZZO publishes every rate. OZZO's CRM + SFA plan includes leads, deals and the WhatsApp inbox, so there is no separate tool to add for those.",
     faqs: [
-      { q: "Is OZZO a good Delta Sales App alternative?", a: "Yes. Delta Sales App is a strong, focused field-sales app for distributors; OZZO covers the same order, tracking and collection flow and adds a full CRM and a WhatsApp inbox in one platform." },
+      { q: "Is OZZO a good Delta Sales App alternative?", a: "Yes. Delta Sales App is a strong, focused field-sales app for distributors; OZZO covers the same order, tracking and collection flow and adds leads, deals and a WhatsApp inbox in one platform." },
       { q: "Does OZZO handle distributors and secondary sales like Delta?", a: "Yes — classify customers into distributor/dealer/retailer trade levels with automatic primary/secondary tagging, outstanding at each level, plus schemes, price lists and multi-unit ordering." },
-      { q: "When is Delta Sales App the better choice?", a: "If you want a focused, well-adopted field-sales app and don't need a front-office CRM or WhatsApp inbox, Delta Sales App is a proven, straightforward option." },
+      { q: "When is Delta Sales App the better choice?", a: "If you want a focused, well-adopted field-sales app and don't need lead and deal pipelines or a WhatsApp inbox, Delta Sales App is a proven, straightforward option." },
     ],
   },
 

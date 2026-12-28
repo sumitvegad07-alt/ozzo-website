@@ -30,6 +30,7 @@ import {
   dmsTiers,
   dmsCategoryFaqs,
 } from "@/lib/dms-category";
+import { AiNote } from "@/components/ai-note";
 
 /**
  * The category pillar for "distributor management software" — a phrase this
@@ -403,6 +404,8 @@ export default function DistributorManagementSoftwarePage() {
           </div>
         </Container>
       </section>
+
+      <AiNote />
 
       <FaqSection items={dmsCategoryFaqs} />
 

@@ -19,6 +19,7 @@ import { fmcgModules, fmcgFaqs } from "@/lib/fmcg-page";
 import { TradeChain } from "@/components/trade-chain";
 import { CurrencyScript } from "@/components/pricing-shell";
 import { cn } from "@/lib/utils";
+import { AiNote } from "@/components/ai-note";
 
 /**
  * Title and description target commercial intent on purpose.
@@ -418,6 +419,8 @@ export default function FmcgSoftwarePage() {
           </div>
         </Container>
       </section>
+
+      <AiNote />
 
       <FaqSection items={fmcgFaqs} />
 

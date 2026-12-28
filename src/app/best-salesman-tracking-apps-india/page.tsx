@@ -14,6 +14,7 @@ import {
   quickPicks,
   trackingApps,
 } from "@/lib/best-tracking-apps";
+import { AiNote } from "@/components/ai-note";
 
 const PATH = "/best-salesman-tracking-apps-india";
 
@@ -233,6 +234,8 @@ export default function BestTrackingAppsPage() {
           </div>
         </Container>
       </section>
+
+      <AiNote />
 
       <FaqSection items={bestAppsFaqs} />
     </>

@@ -32,6 +32,7 @@ import {
   dmsFitNotFor,
   dmsFaqs,
 } from "@/lib/dms-page";
+import { AiNote } from "@/components/ai-note";
 
 export const metadata = pageMetadata({
   title: dmsMeta.metaTitle,
@@ -372,6 +373,8 @@ export default function DmsProductPage() {
           </div>
         </Container>
       </section>
+
+      <AiNote />
 
       <FaqSection items={dmsFaqs} />
 

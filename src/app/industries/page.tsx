@@ -6,6 +6,7 @@ import { Icon } from "@/components/icon";
 import { pageMetadata, JsonLd, breadcrumbSchema } from "@/lib/seo";
 import { industriesBySector } from "@/lib/industries";
 import { sectors } from "@/lib/sectors";
+import { AiNote } from "@/components/ai-note";
 
 export const metadata = pageMetadata({
   title: "Field sales software, by industry",
@@ -119,6 +120,7 @@ export default function IndustriesHubPage() {
           </div>
         </Container>
       </section>
+      <AiNote className="pb-20" />
     </>
   );
 }

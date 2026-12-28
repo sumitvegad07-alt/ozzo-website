@@ -22,6 +22,7 @@ import {
   trackingLimits,
   trackingFaqs,
 } from "@/lib/salesman-tracking-page";
+import { AiNote } from "@/components/ai-note";
 
 export const metadata = pageMetadata({
   title: "Salesman Location Tracking Software in India",
@@ -535,6 +536,8 @@ export default function SalesmanLocationTrackingPage() {
         </Container>
       </section>
       </Fold>
+
+      <AiNote />
 
       <FaqSection items={trackingFaqs} />
 

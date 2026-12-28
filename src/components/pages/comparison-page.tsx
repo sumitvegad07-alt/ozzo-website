@@ -14,6 +14,7 @@ import { brand } from "@/lib/site";
 import { pricingIsPublic } from "@/lib/plans";
 import { siblingComparisons } from "@/lib/comparisons";
 import type { Comparison, CompareValue } from "@/lib/comparisons";
+import { AiNote } from "@/components/ai-note";
 
 function Cell({ value }: { value: CompareValue }) {
   if (value === "yes")
@@ -294,6 +295,8 @@ export function ComparisonPage({ data }: { data: Comparison }) {
           </Reveal>
         </Container>
       </section>
+
+      <AiNote />
 
       <FaqSection
         items={data.faqs}

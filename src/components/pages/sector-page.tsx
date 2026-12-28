@@ -16,6 +16,7 @@ import { brand } from "@/lib/site";
 import { guidesForSector, readingForSector } from "@/lib/industry-links";
 import type { Sector } from "@/lib/sectors";
 import type { Industry } from "@/lib/industries";
+import { AiNote } from "@/components/ai-note";
 
 const ACCENT = "linear-gradient(100deg,#5ea1ff 0%,#a855f7 48%,#ec5fe6 100%)";
 
@@ -259,6 +260,8 @@ export function SectorPage({
           </Container>
         </section>
       )}
+
+      <AiNote />
 
       <FaqSection items={data.faqs} />
 

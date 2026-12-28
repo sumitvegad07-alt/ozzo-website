@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Container, Eyebrow, PrimaryCTA, SecondaryCTA } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { AiNote } from "@/components/ai-note";
 import {
   pageMetadata,
   JsonLd,
@@ -212,6 +213,7 @@ export default function AboutPage() {
           </div>
         </Container>
       </section>
+      <AiNote className="pb-16 md:pb-20" />
 
       {/* ─────────────── Where we are ─────────────── */}
       <section className="border-t border-border bg-card-2 py-16 md:py-20">

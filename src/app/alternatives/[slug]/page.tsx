@@ -16,6 +16,7 @@ import { alternativesPages, getAlternativesPage } from "@/lib/alternatives";
 import { formatRate, fromRate } from "@/lib/plans";
 import { CurrencyScript } from "@/components/pricing-shell";
 import { cn } from "@/lib/utils";
+import { AiNote } from "@/components/ai-note";
 
 export function generateStaticParams() {
   return alternativesPages.map((p) => ({ slug: p.slug }));
@@ -237,6 +238,8 @@ export default async function AlternativesPage({
           </div>
         </Container>
       </section>
+
+      <AiNote />
 
       <FaqSection items={page.faqs} />
     </>

@@ -6,6 +6,7 @@ import { FaqSection } from "@/components/faq-section";
 import { pageMetadata, JsonLd, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { alternativesPages } from "@/lib/alternatives";
 import { comparisons } from "@/lib/comparisons";
+import { AiNote } from "@/components/ai-note";
 
 export const metadata = pageMetadata({
   title: "Alternatives to popular field sales software",
@@ -225,6 +226,8 @@ export default function AlternativesHubPage() {
           </p>
         </Container>
       </section>
+
+      <AiNote />
 
       <FaqSection items={faqs} />
     </>

@@ -30,6 +30,7 @@ import { JsonLd, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { brand } from "@/lib/site";
 import { IndustryCockpit } from "@/components/pages/industry-visuals";
 import type { Industry } from "@/lib/industries";
+import { AiNote } from "@/components/ai-note";
 
 const ACCENT = "linear-gradient(100deg,#5ea1ff 0%,#a855f7 48%,#ec5fe6 100%)";
 
@@ -528,6 +529,8 @@ export function IndustryPage({
           </Container>
         </section>
       )}
+
+      <AiNote />
 
       <FaqSection items={data.faqs} />
 

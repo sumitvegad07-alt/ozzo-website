@@ -1,3 +1,4 @@
+import { aiLanguages, aiPriceLine } from "./ai-features";
 import { PLAN_RATE, formatRate } from "./plans";
 
 /**
@@ -92,7 +93,7 @@ export const trackingApps: TrackingApp[] = [
     name: "OZZO",
     group: "Tracking with sales",
     bestFor: "Small and mid-sized Indian companies whose salesmen also take orders and collect payments",
-    good: `Selfie and GPS attendance, live location, geo-tagged visits and beat routes. The SFA plan adds offline orders and payment collection. Prices are public: tracking is ${formatRate("INR", PLAN_RATE.INR.WFA)} and the full SFA plan ${formatRate("INR", PLAN_RATE.INR.SFA)} per user a month, billed yearly, plus 18% GST.`,
+    good: `Selfie and GPS attendance, live location, geo-tagged visits and beat routes. The SFA plan adds offline orders and payment collection. OZZO AI fills orders, expenses and other forms from a photo or from speech in ${aiLanguages}; it is an optional add-on ${aiPriceLine}, plus GST. Prices are public: tracking is ${formatRate("INR", PLAN_RATE.INR.WFA)} and the full SFA plan ${formatRate("INR", PLAN_RATE.INR.SFA)} per user a month, billed yearly, plus 18% GST.`,
     watchOut:
       "OZZO is a young product, started in 2026, with few public reviews so far. It has no payroll and no AI shelf-photo checking. The CRM comes with the CRM plans, not with the tracking plan.",
     isOzzo: true,
@@ -101,10 +102,10 @@ export const trackingApps: TrackingApp[] = [
   {
     name: "Delta Sales App",
     group: "Tracking with sales",
-    bestFor: "Manufacturers, wholesalers and distributors with an Android team",
+    bestFor: "Manufacturers, wholesalers and distributors whose salesmen book orders",
     good: "Covers location during visits, attendance, beat plans, orders, payment collection and customer management, and it works offline.",
     watchOut:
-      "Its website marks the iPhone app as “coming soon”, and you must contact the company for a price.",
+      "You must contact the company for a price, and its website does not mention leads or deals.",
     compareSlug: "ozzo-vs-delta-sales-app",
     facts: { live: "Yes, during visits", attendance: "Yes", orders: "Yes", payments: "Yes", crm: "Customer management", offline: "Yes", price: "On request", trial: "Yes" },
   },
@@ -135,7 +136,7 @@ export const quickPicks: { need: string; answer: string }[] = [
   { need: "Up to 10 people and no budget", answer: "FieldSense (free plan)" },
   { need: "Tracking, HR and staff monitoring", answer: "TrackOlap" },
   { need: "Tracking, orders, payments and a public price", answer: "OZZO" },
-  { need: "Distributor team on Android phones", answer: "Delta Sales App or OZZO" },
+  { need: "Distributor team that books orders", answer: "Delta Sales App or OZZO" },
   { need: "Large FMCG brand, 100+ field users", answer: "Bizom or FieldAssist" },
 ];
 

@@ -11,6 +11,7 @@ import {
 import { getPost, getAllPosts, formatBlogDate, type BlogBlock } from "@/lib/blog";
 import { LeadSection } from "@/components/lead-section";
 import imageSizes from "@/content/blog-image-sizes.json";
+import { AiNote } from "@/components/ai-note";
 
 type Params = { slug: string };
 
@@ -279,6 +280,8 @@ export default async function BlogPostPage({
           )}
         </Container>
       </article>
+
+      <AiNote />
 
       {post.leadForm && <LeadSection {...post.leadForm} />}
 

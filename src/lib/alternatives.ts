@@ -26,6 +26,8 @@
  *      website is not our exit path.
  */
 
+import { aiLanguages } from "./ai-features";
+
 export type AltPick = {
   name: string;
   category: string;
@@ -65,12 +67,15 @@ export type AlternativesPage = {
  * believed. Distributor stock, replenishment and claims are exactly what the
  * specialist DMS vendors in these lists ship and OZZO does not.
  */
+/** Same facts as /ai. Built from ai-features.ts so the languages cannot drift. */
+const OZZO_AI = `OZZO AI fills orders, expenses and other forms from a photo or from speech in ${aiLanguages} (optional add-on).`;
+
 const OZZO_PICK: AltPick = {
   name: "OZZO",
   category: "All-in-one CRM + field sales + distributor portal for SMEs",
   bestFor: "Indian SMEs and MSMEs that want field sales, CRM, WhatsApp and a trade portal in one system",
   strength:
-    "Attendance, GPS, visits, beat routes, offline orders, collections and auto-outstanding, plus a CRM and a shared WhatsApp inbox on the same customer record. An optional DMS add-on gives distributors and dealers their own browser login to order on their own price list and see their outstanding. Rates are published: from ₹100 per user per month, and ₹10,000 a year per 100 distributor logins.",
+    `Attendance, GPS, visits, beat routes, offline orders, collections and auto-outstanding, plus a CRM and a shared WhatsApp inbox on the same customer record. ${OZZO_AI} An optional DMS add-on gives distributors and dealers their own browser login to order on their own price list and see their outstanding. Rates are published: from ₹100 per user per month, and ₹10,000 a year per 100 distributor logins.`,
   watchOut:
     // The trailing "(Platform is no longer a watch-out: the app ships on both
     // Android and iPhone.)" was an editor's note to themselves when the iOS app
@@ -152,23 +157,23 @@ export const alternativesPages: AlternativesPage[] = [
         strength:
           "Does field sales for distribution well without enterprise overhead.",
         watchOut:
-          "Field-sales focused, so a separate CRM is still needed for the front office.",
+          "Its customer module keeps contact details and visits. Its website does not mention leads, deals or a sales pipeline.",
         compareSlug: "ozzo-vs-delta-sales-app",
       },
       {
         name: "Unolo",
         category: "Field-force tracking & attendance",
         bestFor: "Teams whose actual problem is GPS tracking and attendance",
-        strength: "Fast, simple and cheap for tracking a field team.",
+        strength: "Fast and simple for tracking a field team, with order booking available.",
         watchOut:
-          "Tracking-first. If you need order capture, schemes and collections, this is not a like-for-like replacement.",
+          "Tracking-first. It takes orders and makes invoices, but its website does not mention trade schemes, payment collection or a CRM of its own.",
         compareSlug: "ozzo-vs-unolo",
       },
     ],
     faqs: [
       {
         q: "What is the best FieldAssist alternative for a small FMCG brand?",
-        a: "For an SME, the realistic shortlist is OZZO, Delta Sales App or Unolo, depending on how much you need. Unolo if the problem is purely tracking attendance and GPS. Delta Sales App if you need focused field sales for a distributor network. OZZO if you want field sales plus a CRM and WhatsApp inbox on one customer record, with published pricing from ₹100 per user per month.",
+        a: "For an SME, the realistic shortlist is OZZO, Delta Sales App or Unolo, depending on how much you need. Unolo if the problem is mainly attendance and GPS, with simple order booking. Delta Sales App if you need focused field sales for a distributor network. OZZO if you want field sales plus a CRM and WhatsApp inbox on one customer record, with published pricing from ₹100 per user per month.",
       },
       {
         q: "Is there a cheaper alternative to FieldAssist?",
@@ -176,7 +181,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Which FieldAssist alternative includes a CRM?",
-        a: "Most do not. FieldAssist, Bizom, BeatRoute and Delta Sales App are sales-force-automation tools, so the front-office CRM is a separate purchase. OZZO includes leads, deals, pipelines, quotations and a shared WhatsApp inbox in the same system as the field app.",
+        a: "It depends what you mean by CRM. Delta Sales App has customer management, but its website does not mention leads, deals or a pipeline. BeatRoute lists CRM and lead management. OZZO includes leads, deals, pipelines, quotations and a shared WhatsApp inbox in the same system as the field app.",
       },
       {
         q: "Do any alternatives do AI shelf-image recognition?",
@@ -191,7 +196,7 @@ export const alternativesPages: AlternativesPage[] = [
     compareSlug: "ozzo-vs-unolo",
     metaTitle: "Unolo alternatives for Indian field teams",
     metaDescription:
-      "Five Unolo alternatives compared. Unolo tracks attendance and GPS well - here is what to use when you also need order capture, collections or a CRM.",
+      "Five Unolo alternatives compared. Unolo tracks attendance and GPS well - here is what to use when you also need collections, schemes or a CRM.",
     keywords: [
       "Unolo alternatives",
       "Unolo competitors",
@@ -201,11 +206,11 @@ export const alternativesPages: AlternativesPage[] = [
       "field sales app with order booking",
     ],
     summary:
-      "Unolo is a fast, affordable field-force tracking and attendance app, and for teams whose problem really is \"where are my reps\", it does the job. Most teams start looking for an alternative at the point the job grows: they also need the rep to take an order, apply a scheme, collect a payment or update a lead. That is a different category of product, so the alternatives below are grouped by how far past tracking you need to go.",
+      "Unolo is a fast, affordable field-force tracking and attendance app, and for teams whose problem really is \"where are my reps\", it does the job. Most teams start looking for an alternative at the point the job grows: they also need the rep to apply a scheme, collect a payment or update a lead. Unolo does take orders and create invoices, but its website does not mention payment collection or a CRM of its own. The alternatives below are grouped by how far past tracking you need to go.",
     whyLook: [
       {
-        title: "You need orders, not just locations",
-        body: "Knowing a rep visited a shop is useful. Capturing what the shop ordered, at the right price with the right scheme, offline, is what actually moves revenue.",
+        title: "You need schemes and price lists, not just orders",
+        body: "Unolo books orders and lets you limit discounts. If you sell through distributors and dealers, you may also need slab schemes, free goods and a separate price list for each trade level.",
       },
       {
         title: "Collections and outstanding are handled on paper",
@@ -223,7 +228,7 @@ export const alternativesPages: AlternativesPage[] = [
         bestFor: "Small teams that want easy tracking, with a free tier to start",
         strength: "Simple to roll out and inexpensive to trial.",
         watchOut:
-          "Like Unolo, it is tracking-first — the same ceiling applies once you need orders.",
+          "Tracking-first. Its website does not mention order booking, which Unolo does offer.",
         compareSlug: "ozzo-vs-fieldsense",
       },
       {
@@ -242,7 +247,8 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field sales automation for distributors",
         bestFor: "Distributor-led businesses that have outgrown tracking",
         strength: "Purpose-built for field sales in a distribution network.",
-        watchOut: "No front-office CRM, so leads and deals live elsewhere.",
+        watchOut:
+          "Its customer module keeps contact details and visits. Its website does not mention leads, deals or a sales pipeline.",
         compareSlug: "ozzo-vs-delta-sales-app",
       },
       {
@@ -257,8 +263,8 @@ export const alternativesPages: AlternativesPage[] = [
     ],
     faqs: [
       {
-        q: "What is the best Unolo alternative that also takes orders?",
-        a: "OZZO and Delta Sales App both add offline order capture to field tracking. OZZO additionally includes field payment collection with self-calculating outstanding, plus a CRM and shared WhatsApp inbox on the same record, so the front office and the field share one customer.",
+        q: "What is the best Unolo alternative that also collects payments?",
+        a: "OZZO and Delta Sales App both cover offline orders and payment collection. Unolo takes orders too, but its website does not mention payment collection. OZZO also has leads, deals and a shared WhatsApp inbox on the same customer record; Delta has customer management but does not mention leads or deals.",
       },
       {
         q: "Is there a free alternative to Unolo?",
@@ -266,7 +272,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Do I need a separate CRM alongside a field-tracking app?",
-        a: "With a tracking-only tool, usually yes — leads, deals and quotations have nowhere to live. That means two subscriptions and two customer records that drift apart. A platform that includes both avoids it; OZZO is the option here that does.",
+        a: "With a tracking-first tool, usually yes — leads, deals and quotations have nowhere to live. That means two subscriptions and two customer records that drift apart. A platform that includes both avoids it; OZZO is the option here that does.",
       },
     ],
   },
@@ -287,11 +293,11 @@ export const alternativesPages: AlternativesPage[] = [
       "sales force automation for manufacturers",
     ],
     summary:
-      "Delta Sales App is a focused field-sales tool for distributors and manufacturers, and it does that job without enterprise overhead. Teams tend to look elsewhere when they want the front office in the same system, when they need deeper distribution and scheme handling, or when tracking alone would do. Those three directions lead to different products, and all three are covered below.",
+      "Delta Sales App is a focused field-sales tool for distributors and manufacturers, and it does that job without enterprise overhead. It includes customer management. Teams tend to look elsewhere when they want leads, deals and quotations in the same system, when they need deeper distribution and scheme handling, or when tracking alone would do. Those three directions lead to different products, and all three are covered below.",
     whyLook: [
       {
-        title: "You want the CRM in the same place",
-        body: "Field-sales apps cover the beat. Enquiries, deals, quotations and customer conversations usually sit in a separate tool, which splits the customer record in two.",
+        title: "You want leads and deals in the same place",
+        body: "Delta keeps customer details and visits. Its website does not mention leads, deals or a sales pipeline, so those may need a separate tool, which splits the customer record in two.",
       },
       {
         title: "Your trade schemes and price lists are complicated",
@@ -317,9 +323,10 @@ export const alternativesPages: AlternativesPage[] = [
       {
         name: "Unolo",
         category: "Field-force tracking & attendance",
-        bestFor: "Teams whose requirement stops at attendance and GPS",
-        strength: "Cheapest way to answer \"where was my rep today\".",
-        watchOut: "No order capture, schemes or collections.",
+        bestFor: "Teams that mainly need attendance and GPS",
+        strength: "A focused way to answer \"where was my rep today\", with order booking available.",
+        watchOut:
+          "Takes orders and invoices, but its website does not mention payment collection or a CRM of its own.",
         compareSlug: "ozzo-vs-unolo",
       },
       {
@@ -343,7 +350,7 @@ export const alternativesPages: AlternativesPage[] = [
     faqs: [
       {
         q: "What is the best Delta Sales App alternative with a built-in CRM?",
-        a: "OZZO and Koops both combine field sales with a CRM in one system. OZZO adds a shared WhatsApp inbox with an AI assistant on the same customer record; Koops leans towards distributor self-service and native Tally integration. Which fits depends on whether your bottleneck is customer conversations or distributor ordering.",
+        a: "Delta has its own customer management, so this matters if you also need leads and deals. OZZO and Koops both combine field sales with a CRM in one system. OZZO adds a shared WhatsApp inbox with an AI assistant on the same customer record; Koops leans towards distributor self-service and native Tally integration. Which fits depends on whether your bottleneck is customer conversations or distributor ordering.",
       },
       {
         q: "Which alternative handles trade schemes and price lists best?",
@@ -419,14 +426,15 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field sales automation for distributors",
         bestFor: "Distributors and manufacturers below enterprise scale",
         strength: "Focused field sales without an implementation project.",
-        watchOut: "Field sales only — the CRM is a separate purchase.",
+        watchOut:
+          "Its customer module keeps contact details and visits. Its website does not mention leads, deals or a sales pipeline.",
         compareSlug: "ozzo-vs-delta-sales-app",
       },
     ],
     faqs: [
       {
         q: "What is a good Bizom alternative for a small or regional brand?",
-        a: "Bizom is built for enterprise distribution, so the honest answer for a regional brand is usually a different tier of product entirely. OZZO and Delta Sales App both cover field attendance, visits, beat routes and order capture at published SME pricing, without an enterprise rollout. You give up image-recognition audits and demand forecasting.",
+        a: "Bizom is built for enterprise distribution, so the honest answer for a regional brand is usually a different tier of product entirely. OZZO and Delta Sales App both cover field attendance, visits, beat routes and order capture without an enterprise rollout. OZZO publishes its prices; Delta shares them on request. You give up image-recognition audits and demand forecasting.",
       },
       {
         q: "Which Bizom alternative is closest on features?",
@@ -477,7 +485,8 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field-force tracking & attendance",
         bestFor: "Teams that want tracking without the HR and monitoring layers",
         strength: "Lean, quick to deploy and inexpensive.",
-        watchOut: "No order capture, schemes or collections.",
+        watchOut:
+          "Takes orders and invoices, but its website does not mention payment collection or a CRM of its own.",
         compareSlug: "ozzo-vs-unolo",
       },
       {
@@ -493,14 +502,15 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field sales automation for distributors",
         bestFor: "Distribution businesses where the field team books orders",
         strength: "Sales-led rather than monitoring-led.",
-        watchOut: "Front-office CRM is a separate system.",
+        watchOut:
+          "Its customer module keeps contact details and visits. Its website does not mention leads, deals or a sales pipeline.",
         compareSlug: "ozzo-vs-delta-sales-app",
       },
     ],
     faqs: [
       {
         q: "What is the best TrackOlap alternative for a field sales team?",
-        a: "If the team sells rather than services, a sales-led platform usually fits better than a monitoring-led one. OZZO and Delta Sales App both centre on order capture; OZZO also adds collections with self-calculating outstanding and a CRM with a shared WhatsApp inbox.",
+        a: "If the team sells rather than services, a sales-led platform usually fits better than a monitoring-led one. OZZO and Delta Sales App both cover orders and payment collection; OZZO also adds leads, deals and a shared WhatsApp inbox.",
       },
       {
         q: "Is there a lighter alternative to TrackOlap?",
@@ -508,7 +518,7 @@ export const alternativesPages: AlternativesPage[] = [
       },
       {
         q: "Do these alternatives include attendance and GPS?",
-        a: "Yes, all four do. The difference is what sits on top: Unolo and FieldSense stop at tracking, Delta Sales App adds order capture, and OZZO adds order capture, field payment collection, automatic outstanding and a CRM on the same record.",
+        a: "Yes, all four do. The difference is what sits on top: Unolo adds order booking, Delta Sales App adds orders, payment collection and customer management, and OZZO adds orders, payment collection, automatic outstanding and a CRM with leads and deals. FieldSense does not mention order booking on its website.",
       },
     ],
   },
@@ -582,7 +592,8 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field sales automation for distributors",
         bestFor: "Distribution businesses whose reps book the orders",
         strength: "Sales-led and straightforward to roll out.",
-        watchOut: "Front-office CRM is a separate system.",
+        watchOut:
+          "Its customer module keeps contact details and visits. Its website does not mention leads, deals or a sales pipeline.",
         compareSlug: "ozzo-vs-delta-sales-app",
       },
     ],
@@ -640,7 +651,8 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field-force tracking & attendance",
         bestFor: "Teams that want the same job done, leanly",
         strength: "Quick to deploy and inexpensive.",
-        watchOut: "Same ceiling: no order capture, schemes or collections.",
+        watchOut:
+          "Takes orders and invoices, but its website does not mention payment collection or a CRM of its own.",
         compareSlug: "ozzo-vs-unolo",
       },
       {
@@ -648,7 +660,8 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field sales automation for distributors",
         bestFor: "Distributors whose reps book orders on the beat",
         strength: "Sales-led rather than tracking-led.",
-        watchOut: "Front-office CRM is a separate system.",
+        watchOut:
+          "Its customer module keeps contact details and visits. Its website does not mention leads, deals or a sales pipeline.",
         compareSlug: "ozzo-vs-delta-sales-app",
       },
       {
@@ -723,7 +736,8 @@ export const alternativesPages: AlternativesPage[] = [
         category: "Field sales automation for distributors",
         bestFor: "Single-tier distribution with field order booking",
         strength: "Right-sized for a distributor rather than a brand.",
-        watchOut: "Front-office CRM is a separate system.",
+        watchOut:
+          "Its customer module keeps contact details and visits. Its website does not mention leads, deals or a sales pipeline.",
         compareSlug: "ozzo-vs-delta-sales-app",
       },
       {
