@@ -4,7 +4,7 @@ import { join } from "path";
 import { brand } from "@/lib/site";
 
 export const runtime = "nodejs";
-export const alt = `${brand.name} — ${brand.tagline}`;
+export const alt = "OZZO: the AI SFA that fills itself";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -12,6 +12,11 @@ export const contentType = "image/png";
 // gradient, so the dark-background variant fits.
 const logoSrc = `data:image/png;base64,${readFileSync(
   join(process.cwd(), "public/brand/logo-dark.png"),
+).toString("base64")}`;
+
+// The glowing orb from the opening of the home film.
+const orbSrc = `data:image/jpeg;base64,${readFileSync(
+  join(process.cwd(), "public/brand/og-ai.jpg"),
 ).toString("base64")}`;
 
 export default function OpengraphImage() {
@@ -24,8 +29,8 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background:
-            "radial-gradient(1000px 500px at 20% 0%, #2b1b52 0%, #0f0f14 55%)",
+          backgroundImage: `url(${orbSrc})`,
+          backgroundSize: "1200px 630px",
           padding: 80,
           fontFamily: "sans-serif",
         }}
@@ -39,22 +44,21 @@ export default function OpengraphImage() {
           <div
             style={{
               color: "white",
-              fontSize: 68,
+              fontSize: 82,
               fontWeight: 800,
               lineHeight: 1.1,
-              maxWidth: 900,
+              maxWidth: 640,
             }}
           >
-            Run the whole field day on one app
+            The AI SFA that fills itself
           </div>
-          <div style={{ color: "#a0a0b0", fontSize: 30, maxWidth: 860 }}>
-            CRM + Sales Force Automation — one platform, web dashboard + mobile
-            app.
+          <div style={{ color: "#a0a0b0", fontSize: 30, maxWidth: 560 }}>
+            Speak it or snap it. OZZO fills the form.
           </div>
         </div>
 
         <div style={{ display: "flex", gap: 16 }}>
-          {["CRM", "Sales Force Automation", "Web + Mobile"].map((t) => (
+          {["AI", "SFA", "CRM", "DMS"].map((t) => (
             <div
               key={t}
               style={{

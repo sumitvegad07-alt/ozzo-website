@@ -63,10 +63,12 @@ export const FOUNDER_ID = SITE_URL + "/#founder";
  * text. Setting it here means it cannot be lost again.
  */
 export const OG_IMAGE = {
-  url: `${SITE_URL}/opengraph-image`,
+  // ?v= makes WhatsApp, LinkedIn and Facebook fetch a new picture. Raise it
+  // whenever the picture changes.
+  url: `${SITE_URL}/opengraph-image?v=2`,
   width: 1200,
   height: 630,
-  alt: `${brand.name} — ${brand.tagline}`,
+  alt: "OZZO: the AI SFA that fills itself",
 };
 
 /** Build per-page metadata with sensible OG/Twitter/canonical defaults. */

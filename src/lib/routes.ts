@@ -35,6 +35,10 @@ export type RouteGroup =
   | "sector"
   | "industry";
 
+/** The day these pages were really rewritten for OZZO AI. Change a page's date
+ * only when its content changes, never on every deploy. */
+const AI_LAUNCH = new Date("2026-12-28T00:00:00Z");
+
 export type SiteRoute = {
   path: string;
   priority: number;
@@ -51,35 +55,35 @@ export type SiteRoute = {
 };
 
 const staticRoutes: SiteRoute[] = [
-  { path: "/", priority: 1, freq: "weekly", group: "core", label: "Home" },
-  { path: "/products", priority: 0.9, freq: "weekly", group: "core", label: "Products overview" },
+  { path: "/", lastModified: AI_LAUNCH, priority: 1, freq: "weekly", group: "core", label: "Home" },
+  { path: "/products", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "Products overview" },
   // Workforce Automation is a tier of SFA, not a product, so
   // /products/wfa permanently redirects and is not listed here.
-  { path: "/products/crm", priority: 0.9, freq: "weekly", group: "core", label: "CRM" },
-  { path: "/products/sfa", priority: 0.9, freq: "weekly", group: "core", label: "Sales Force Automation (SFA)" },
+  { path: "/products/crm", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "CRM" },
+  { path: "/products/sfa", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "Sales Force Automation (SFA)" },
   // The third product. DMS is an ADD-ON to a CRM or SFA plan rather than a
   // standalone purchase, but it is a product page in its own right because
   // "distributor management system" is a search people make by name.
-  { path: "/products/dms", priority: 0.9, freq: "weekly", group: "core", label: "Distributor Management System (DMS)" },
-  { path: "/ai", priority: 0.9, freq: "weekly", group: "core", label: "OZZO AI: voice and photo entry" },
-  { path: "/plans", priority: 0.9, freq: "weekly", group: "core", label: "Plans & packages" },
+  { path: "/products/dms", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "Distributor Management System (DMS)" },
+  { path: "/ai", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "OZZO AI: voice and photo entry" },
+  { path: "/plans", lastModified: AI_LAUNCH, priority: 0.9, freq: "weekly", group: "core", label: "Plans & packages" },
   // Hub for the site's primary target term. The 27 industry pages that
   // mention "salesman location tracking" all link up to this page.
   {
-    path: "/salesman-location-tracking-software",
+    path: "/salesman-location-tracking-software", lastModified: AI_LAUNCH,
     priority: 0.9,
     freq: "monthly",
     group: "core",
     label: "Salesman location tracking software",
   },
   // Category pillar for the site's strongest non-brand search theme.
-  { path: "/fmcg-software", priority: 0.9, freq: "monthly", group: "core", label: "FMCG software (category guide)" },
+  { path: "/fmcg-software", lastModified: AI_LAUNCH, priority: 0.9, freq: "monthly", group: "core", label: "FMCG software (category guide)" },
   // Category pillar for "distributor management software" — a phrase this site
   // declared as a target keyword in layout.tsx, on /fmcg-software and on 16
   // industry and sector pages while NO page owned it. Same failure, and same
   // fix, as /fmcg-software and /whatsapp-crm below.
   {
-    path: "/distributor-management-software",
+    path: "/distributor-management-software", lastModified: AI_LAUNCH,
     priority: 0.9,
     freq: "monthly",
     group: "core",
@@ -88,15 +92,15 @@ const staticRoutes: SiteRoute[] = [
   // The one category no large Indian SFA vendor can claim — a shared WhatsApp
   // inbox and an AI knowledge-base assistant on the same customer record as
   // the leads, deals and quotations. See docs/SEO-STRATEGY.md section B4.
-  { path: "/whatsapp-crm", priority: 0.9, freq: "monthly", group: "core", label: "WhatsApp CRM (category guide)" },
-  { path: "/compare", priority: 0.8, freq: "weekly", group: "core", label: "Compare (OZZO vs alternatives)" },
+  { path: "/whatsapp-crm", lastModified: AI_LAUNCH, priority: 0.9, freq: "monthly", group: "core", label: "WhatsApp CRM (category guide)" },
+  { path: "/compare", lastModified: AI_LAUNCH, priority: 0.8, freq: "weekly", group: "core", label: "Compare (OZZO vs alternatives)" },
   { path: "/alternatives", priority: 0.8, freq: "weekly", group: "core", label: "Alternatives to the tools you are shortlisting" },
   { path: "/industries", priority: 0.8, freq: "weekly", group: "core", label: "Industries" },
   { path: "/blog", priority: 0.7, freq: "weekly", group: "core", label: "Blog" },
   { path: "/book-demo", priority: 0.8, freq: "monthly", group: "core", label: "Book a demo" },
   { path: "/about", priority: 0.7, freq: "monthly", group: "core", label: "About OZZO and its founder" },
   { path: "/contact", priority: 0.7, freq: "monthly", group: "core", label: "Contact" },
-  { path: "/privacy", priority: 0.3, freq: "yearly", group: "legal", label: "Privacy Policy" },
+  { path: "/privacy", lastModified: AI_LAUNCH, priority: 0.3, freq: "yearly", group: "legal", label: "Privacy Policy" },
   { path: "/terms", priority: 0.3, freq: "yearly", group: "legal", label: "Terms of Service" },
   // Footer-linked on every page, so it was always crawlable — it was simply
   // missing from the sitemap until the 2026-10-25 audit.
