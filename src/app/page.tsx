@@ -47,7 +47,15 @@ export default function HomePage() {
       />
 
       {/* ─────────────── Hero ─────────────── */}
-      <FilmHero />
+      <FilmHero
+        film="home"
+        category="Sales force automation for field teams"
+        headline={
+          <>
+            The AI SFA that <span className="ozzo-gradient-bright">fills itself</span>
+          </>
+        }
+      />
 
       {/* ─────────────── AI entry ─────────────── */}
       <section id="ai" className="relative overflow-hidden bg-ink py-20 text-white md:py-28">

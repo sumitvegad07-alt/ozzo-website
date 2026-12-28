@@ -2,25 +2,22 @@ import Link from "next/link";
 import {
   Check,
   ArrowRight,
-  Bot,
   Sparkles,
-  MessageCircle,
   X,
 } from "lucide-react";
-import { Container, SectionHeading, PrimaryCTA, SecondaryCTA, Eyebrow } from "@/components/ui";
+import { Container, SectionHeading, PrimaryCTA, Eyebrow } from "@/components/ui";
 import { TrialNote } from "@/components/trial-note";
 import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { AiForms } from "@/components/ai-forms";
 import { aiPriceLine } from "@/lib/ai-features";
-import { Parallax } from "@/components/motion/parallax";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Icon } from "@/components/icon";
 import { RoleTabs } from "@/components/role-tabs";
 import { FaqSection } from "@/components/faq-section";
-import { RevenueOpsFlow } from "@/components/motion/revenue-ops-flow";
-import { CustomerTimeline } from "@/components/motion/customer-timeline";
-import { WhatsAppThread } from "@/components/motion/whatsapp-thread";
+import { FilmHero } from "@/components/film-hero";
+import { Fold, PageIntro } from "@/components/page-parts";
+import { ClipBand } from "@/components/clip-band";
 import {
   JsonLd,
   breadcrumbSchema,
@@ -31,71 +28,12 @@ import { productLines, includedInEveryPlan } from "@/lib/site";
 import {
   crmProblems,
   crmCapabilities,
-  crmFieldForce,
   crmRoles,
   crmComparison,
   crmFaqs,
 } from "@/lib/crm-page";
 
 const crmLine = productLines.find((p) => p.slug === "crm")!;
-
-/* ─────────────────────────── Hero dashboard mock ─────────────────────────── */
-
-function PipelineCard({ name, value, tag, accent = false }: { name: string; value: string; tag: string; accent?: boolean }) {
-  return (
-    <div className={`rounded-xl border p-2.5 shadow-sm ${accent ? "border-primary/30 bg-primary-soft" : "border-border bg-card"}`}>
-      <p className="truncate text-[11px] font-bold text-foreground">{name}</p>
-      <p className="mt-0.5 text-[10px] text-muted-foreground">{tag}</p>
-      <p className="mt-1.5 text-[11px] font-extrabold text-foreground">{value}</p>
-    </div>
-  );
-}
-
-function CrmDashboardVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-lg">
-      <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-primary/20 via-primary/5 to-transparent blur-2xl" />
-      <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-2xl shadow-black/[0.1]">
-        <div className="flex items-center gap-2 border-b border-border bg-card-2 px-4 py-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-destructive/60" />
-          <span className="h-2.5 w-2.5 rounded-full bg-warning/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-success/60" />
-          <span className="ml-3 flex-1 truncate rounded-md bg-card px-3 py-1 text-[11px] font-medium text-muted-foreground">OZZO · Sales pipeline</span>
-        </div>
-        <div className="grid grid-cols-4 gap-2 p-4">
-          {[{ h: "New", n: 8 }, { h: "Contacted", n: 5 }, { h: "Quoted", n: 3 }, { h: "Won", n: 2 }].map((col) => (
-            <div key={col.h} className="min-w-0">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">{col.h}</span>
-                <span className="rounded-full bg-muted px-1.5 text-[9px] font-bold text-muted-foreground">{col.n}</span>
-              </div>
-              <div className="space-y-2">
-                {col.h === "New" && (<><PipelineCard name="Vertex Electricals" value="₹2.4L" tag="Website" accent /><PipelineCard name="Ganesh Stores" value="₹68k" tag="WhatsApp" /></>)}
-                {col.h === "Contacted" && <PipelineCard name="Meera Traders" value="₹1.1L" tag="Referral" />}
-                {col.h === "Quoted" && <PipelineCard name="Anand Hardware" value="₹3.2L" tag="Field" accent />}
-                {col.h === "Won" && <PipelineCard name="Skyline Infra" value="₹5.0L" tag="Repeat" />}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="absolute -bottom-6 -left-4 w-60 rounded-2xl border border-border bg-card p-3 shadow-xl shadow-black/[0.1] animate-float">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-success/15 text-success"><MessageCircle className="h-4 w-4" /></span>
-          <span className="text-[11px] font-bold text-foreground">WhatsApp · shared inbox</span>
-        </div>
-        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-primary/20 bg-primary-soft px-2 py-1.5">
-          <Bot className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
-          <p className="text-[10px] leading-snug text-foreground"><span className="font-semibold text-primary">AI</span> replied to “lead time?”</p>
-        </div>
-      </div>
-      <div className="absolute -right-3 top-8 rounded-2xl border border-border bg-card px-3 py-2 shadow-xl shadow-black/[0.1] animate-float" style={{ animationDelay: "1.4s" }}>
-        <p className="ozzo-eyebrow text-[9px] text-muted-foreground">Quotation</p>
-        <p className="text-sm font-extrabold text-foreground">PDF · v2 sent</p>
-      </div>
-    </div>
-  );
-}
 
 /* ─────────────────────────── Reports dashboard mock ─────────────────────────── */
 
@@ -169,226 +107,116 @@ export function CrmProductPage() {
         ]}
       />
 
-      {/* ─────────── SECTION 1 · Hero ─────────── */}
-      <section className="relative overflow-hidden bg-ink pt-32 pb-16 text-white md:pt-40 md:pb-20">
-        <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
-        <Parallax speed={80} className="pointer-events-none absolute -left-24 -top-24">
-          <div className="h-[480px] w-[480px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
-        </Parallax>
-        <Parallax speed={100} className="pointer-events-none absolute right-0 -top-16">
-          <div className="h-[520px] w-[520px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
-        </Parallax>
+      <FilmHero
+        film="crm"
+        category="CRM software with a shared WhatsApp inbox"
+        categoryIsHeading
+        headline={
+          <>
+            Every customer. <span className="ozzo-gradient-bright block">One record.</span>
+          </>
+        }
+      />
+
+      <PageIntro
+        links={
+          <>
+            <PrimaryCTA href="/plans">See plans and prices</PrimaryCTA>
+            <TrialNote className="text-white/75" />
+          </>
+        }
+      >
+        OZZO CRM keeps every enquiry, WhatsApp chat, deal, quotation and visit on one customer record. Your team works from one inbox and one pipeline, on the web, Android and iPhone.
+      </PageIntro>
+
+      <ClipBand
+        id="leads"
+        clip="leads"
+        flip
+        title="Every enquiry has an owner."
+        line="A new lead comes in, with its source, and goes to one person."
+        points={["Your own sources, statuses and fields", "Follow-up set as a task"]}
+      />
+
+      <ClipBand
+        id="pipeline"
+        clip="pipeline"
+        dark
+        title={<>
+            See every deal <span className="ozzo-gradient-bright">move.</span>
+          </>}
+        line="Drag a deal from new to won. Everyone sees where it stands."
+        points={["As many pipelines as you need", "Products and value on each deal"]}
+      />
+
+      <ClipBand
+        id="inbox"
+        clip="inbox"
+        flip
+        title="One WhatsApp number. Whole team."
+        line="Every chat lands in one shared inbox, on your official number."
+        points={["Nobody’s phone holds your customers", "Ready replies for common messages"]}
+      />
+
+      <ClipBand
+        id="assistant"
+        clip="assistant"
+        dark
+        title={<>
+            It answers <span className="ozzo-gradient-bright">from your papers.</span>
+          </>}
+        line="Upload your price list and terms. The AI assistant answers the common questions."
+        points={["Included with CRM", "Your team can take over any chat"]}
+      />
+
+      <ClipBand
+        id="quotation"
+        clip="quotation"
+        flip
+        title="Quote ready in minutes."
+        line="Pick the products. The total and the tax add up by themselves."
+        points={["PDF on your own letterhead", "Every version kept"]}
+      />
+
+      <ClipBand
+        id="timeline"
+        clip="timeline"
+        dark
+        title={<>
+            The whole story, <span className="ozzo-gradient-bright">in one place.</span>
+          </>}
+        line="Chats, calls, visits, quotations and orders on one timeline."
+        points={["A new person can take over at once", "Visits carry time and place"]}
+      />
+
+      {/* ─────────── AI entry ─────────── */}
+      <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
+        <div className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[680px] -translate-x-1/2 rounded-full bg-primary/25 blur-[130px]" />
         <Container className="relative z-10">
-          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
-              <Reveal><Eyebrow>OZZO CRM, customer relationship management</Eyebrow></Reveal>
-              <Reveal delay={80}>
-                <h1 className="ozzo-display mt-4 max-w-2xl text-5xl text-white sm:text-6xl xl:text-7xl">
-                  Every customer. <span className="ozzo-gradient-bright">One record.</span>
-                </h1>
-              </Reveal>
-              <Reveal delay={160}>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
-                  Capture every enquiry, work it on WhatsApp with an AI assistant, and
-                  quote in minutes — then send your reps to the right customers with
-                  selfie attendance and GPS-tracked visits that land on the same record.
-                  CRM and field force, one login.
-                </p>
-              </Reveal>
-              <Reveal delay={240}>
-                <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                  <PrimaryCTA href="/book-demo">Book a free demo</PrimaryCTA>
-                  <SecondaryCTA href="#engine">See it work</SecondaryCTA>
-                </div>
-                <TrialNote className="mt-4 text-white/75" />
-              </Reveal>
-              <Reveal delay={320}>
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {["Shared WhatsApp inbox", "WhatsApp AI assistant", "Branded quotations", "GPS field visits"].map((c) => (
-                    <span key={c} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#a855f7]" />{c}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
-            <Reveal delay={200} variant="scale"><CrmDashboardVisual /></Reveal>
+          <div className="mb-12 max-w-4xl">
+            <h2 className="ozzo-display text-4xl text-white md:text-6xl">
+              Snap the card. <span className="ozzo-gradient-bright">The lead is filled.</span>
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg text-white/70">
+              Leads, quotations and customers from a photo or your voice. You check, you press
+              Save. AI Bundle add-on, {aiPriceLine}.
+            </p>
           </div>
+          <AiForms only={["lead", "quotation", "customer"]} />
+          <Link href="/ai" className="mt-10 inline-flex items-center gap-2 text-base font-bold text-white hover:underline">
+            See everything OZZO AI does <ArrowRight className="h-4 w-4" />
+          </Link>
         </Container>
       </section>
 
-      {/* ─────────── SECTION 2 · Problems ─────────── */}
-      <section className="py-20 md:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow="The problem"
-            title="Sales doesn't leak on price. It leaks on process."
-            description="Five gaps quietly cost field-sales teams deals every single month. OZZO CRM closes each one by design."
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {crmProblems.map((p, i) => (
-              <Reveal key={p.title} delay={i * 60}>
-                <TiltCard className="rounded-3xl" max={6}>
-                  <div className="group h-full rounded-3xl border border-border bg-card p-7 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/[0.05]">
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive"><Icon name={p.icon} className="h-6 w-6" /></div>
-                    <h3 className="mb-2 text-lg font-bold text-foreground">{p.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            ))}
-            <Reveal delay={crmProblems.length * 60}>
-              <div className="flex h-full flex-col justify-center rounded-3xl border border-primary/20 bg-primary-soft p-7">
-                <p className="ozzo-eyebrow text-primary">The fix</p>
-                <p className="mt-3 text-lg font-bold leading-snug text-foreground">One system where every lead has an owner, a next step, and a full history.</p>
-                <Link href="#engine" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">See the flow <ArrowRight className="h-4 w-4" /></Link>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      {/* ─────────── SECTION 3 · CRM + field flow (animated) ─────────── */}
-      <section id="engine" className="scroll-mt-24 border-y border-border bg-card-2 py-24 md:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow="Office to field, one flow"
-            title="From first lead to a won customer"
-            description="Not lead management in a silo. Capture the enquiry, work it on WhatsApp, send a rep to visit — GPS-verified — quote, and win. Every step on the same record, front office and field team together."
-          />
-          <Reveal><RevenueOpsFlow /></Reveal>
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            Every stage is a shipped module — Leads, WhatsApp &amp; AI, geo-tagged field
-            visits, Quotations and Customers — on the web dashboard and the mobile app
-            for Android and iPhone.
-          </p>
-        </Container>
-      </section>
-
-      {/* ─────────── SECTION 4 · WhatsApp + AI (animated thread) ─────────── */}
-      <section className="py-24 md:py-28">
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-            <Reveal variant="left">
-              <Eyebrow>WhatsApp CRM</Eyebrow>
-              <h2 className="ozzo-display mt-4 text-3xl text-foreground md:text-[2.5rem] md:leading-[1.1]">Every conversation in one inbox — with AI on the routine questions.</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                Chats on your official WhatsApp number land in one shared team inbox,
-                attached to the right lead — not stuck on a personal phone. Templates keep
-                replies fast, and an AI assistant answers routine questions from your own
-                knowledge base.
-              </p>
-              <ul className="mt-7 space-y-3.5">
-                {[
-                  "Shared team inbox with reactions & unread indicators",
-                  "Message templates for fast, consistent replies",
-                  "AI assistant answers from documents you upload — only from what you give it",
-                  "Every message on the customer's timeline",
-                ].map((p) => (
-                  <li key={p} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><Check className="h-3 w-3" strokeWidth={3} /></span>
-                    <span className="text-[15px] leading-relaxed text-foreground">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal variant="right" delay={100}><WhatsAppThread /></Reveal>
-          </div>
-        </Container>
-      </section>
-
-      {/* ─────────── SECTION 5 · Customer timeline (animated) ─────────── */}
-      <section className="border-y border-border bg-card-2 py-24 md:py-28">
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-            <Reveal variant="right" delay={100} className="lg:order-2"><CustomerTimeline /></Reveal>
-            <Reveal variant="left" className="lg:order-1">
-              <Eyebrow>One customer record</Eyebrow>
-              <h2 className="ozzo-display mt-4 text-3xl text-foreground md:text-[2.5rem] md:leading-[1.1]">Every touch, in order, on one timeline.</h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                Calls, messages, field visits, deals and quotes all land on the same
-                customer record — so anyone who opens it sees the whole story, not their
-                slice of it. Nothing lives only in one person&apos;s head or on their phone.
-              </p>
-              <ul className="mt-7 space-y-3.5">
-                {[
-                  "Leads, deals, tasks and activities on one feed",
-                  "Geo-tagged field visits on the same record",
-                  "Branded quotations with a full version trail",
-                  "The database belongs to the business — not the rep who leaves",
-                ].map((p) => (
-                  <li key={p} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary"><Check className="h-3 w-3" strokeWidth={3} /></span>
-                    <span className="text-[15px] leading-relaxed text-foreground">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      {/* ─────────── SECTION 5b · Field force (WFA) ─────────── */}
-      <section id="field" className="scroll-mt-24 py-24 md:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow="Field force, built in · WFA"
-            title="Your reps in the field — on the same CRM"
-            description="Add CRM + WFA and your customer database gets a field team. Attendance, live location, geo-tagged visits, routes and expenses — every visit landing on the same customer record your office works from."
-          />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {crmFieldForce.map((c, i) => (
-              <Reveal key={c.title} delay={i * 50}>
-                <TiltCard className="rounded-3xl" max={6}>
-                  <div className="h-full rounded-3xl border border-border bg-card p-7 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/[0.05]">
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary">
-                      <Icon name={c.icon} className="h-6 w-6" />
-                    </div>
-                    <h3 className="mb-2 text-lg font-bold text-foreground">{c.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{c.body}</p>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-          <p className="mt-8 text-center text-sm text-muted-foreground">
-            Add the field team on the <span className="font-semibold text-foreground">CRM + Field</span> plan — office and field on one login.{" "}
-            <Link href="/plans" className="font-semibold text-primary hover:underline">Compare plans →</Link>
-          </p>
-        </Container>
-      </section>
-
-      {/* ─────────── SECTION 6 · Capabilities ─────────── */}
-      <section className="border-y border-border bg-card-2 py-24 md:py-28">
-        <Container>
-          <SectionHeading
-            eyebrow="Core capabilities"
-            title="Everything the sale needs — nothing it doesn't"
-            description="Only what actually ships in OZZO today. No feature theatre, no modules you'll never switch on."
-          />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {crmCapabilities.map((c, i) => (
-              <Reveal key={c.title} delay={i * 50}>
-                <TiltCard className="rounded-3xl" max={6}>
-                  <div className="h-full rounded-3xl border border-border bg-card p-8 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/[0.05]">
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary"><Icon name={c.icon} className="h-6 w-6" /></div>
-                    <h3 className="mb-2 text-lg font-bold text-foreground">{c.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{c.body}</p>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ─────────── SECTION 7 · Role tabs ─────────── */}
-      <section className="py-24 md:py-28">
-        <Container>
-          <SectionHeading eyebrow="Built for every seat" title="One CRM, three points of view" description="The same shared record does a different job for each person who opens it." />
-          <RoleTabs roles={crmRoles} />
-        </Container>
-      </section>
+      <ClipBand
+        id="field"
+        clip="live-field"
+        flip
+        title="Add your field team to the same CRM."
+        line="With WFA, visits and attendance land on the same customer record."
+        points={["Selfie and GPS attendance", "Live location and visits"]}
+      />
 
       {/* ─────────── SECTION 8 · Reports ─────────── */}
       <section className="border-y border-border bg-card-2 py-24 md:py-28">
@@ -421,26 +249,76 @@ export function CrmProductPage() {
         </Container>
       </section>
 
-      {/* ─────────── AI entry ─────────── */}
-      <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[380px] w-[680px] -translate-x-1/2 rounded-full bg-primary/25 blur-[130px]" />
-        <Container className="relative z-10">
-          <div className="mb-12 max-w-4xl">
-            <h2 className="ozzo-display text-4xl text-white md:text-6xl">
-              Snap the card. <span className="ozzo-gradient-bright">The lead is filled.</span>
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg text-white/70">
-              Leads, quotations and customers from a photo or your voice. You check, you press
-              Save. AI Bundle add-on, {aiPriceLine}.
-            </p>
+      <Fold title="Why sales slip away">
+      {/* ─────────── SECTION 2 · Problems ─────────── */}
+      <section className="py-20 md:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="The problem"
+            title="Sales doesn't leak on price. It leaks on process."
+            description="Five gaps quietly cost field-sales teams deals every single month. OZZO CRM closes each one by design."
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {crmProblems.map((p, i) => (
+              <Reveal key={p.title} delay={i * 60}>
+                <TiltCard className="rounded-3xl" max={6}>
+                  <div className="group h-full rounded-3xl border border-border bg-card p-7 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/[0.05]">
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive"><Icon name={p.icon} className="h-6 w-6" /></div>
+                    <h3 className="mb-2 text-lg font-bold text-foreground">{p.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+                  </div>
+                </TiltCard>
+              </Reveal>
+            ))}
+            <Reveal delay={crmProblems.length * 60}>
+              <div className="flex h-full flex-col justify-center rounded-3xl border border-primary/20 bg-primary-soft p-7">
+                <p className="ozzo-eyebrow text-primary">The fix</p>
+                <p className="mt-3 text-lg font-bold leading-snug text-foreground">One system where every lead has an owner, a next step, and a full history.</p>
+                <Link href="#leads" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">See the flow <ArrowRight className="h-4 w-4" /></Link>
+              </div>
+            </Reveal>
           </div>
-          <AiForms only={["lead", "quotation", "customer"]} />
-          <Link href="/ai" className="mt-10 inline-flex items-center gap-2 text-base font-bold text-white hover:underline">
-            See everything OZZO AI does <ArrowRight className="h-4 w-4" />
-          </Link>
         </Container>
       </section>
+      </Fold>
 
+      <Fold title="Everything inside CRM">
+      {/* ─────────── SECTION 6 · Capabilities ─────────── */}
+      <section className="border-y border-border bg-card-2 py-24 md:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="Core capabilities"
+            title="Everything the sale needs — nothing it doesn't"
+            description="Only what actually ships in OZZO today. No feature theatre, no modules you'll never switch on."
+          />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {crmCapabilities.map((c, i) => (
+              <Reveal key={c.title} delay={i * 50}>
+                <TiltCard className="rounded-3xl" max={6}>
+                  <div className="h-full rounded-3xl border border-border bg-card p-8 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/[0.05]">
+                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary"><Icon name={c.icon} className="h-6 w-6" /></div>
+                    <h3 className="mb-2 text-lg font-bold text-foreground">{c.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{c.body}</p>
+                  </div>
+                </TiltCard>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+      </Fold>
+
+      <Fold title="For owner, manager and salesman">
+      {/* ─────────── SECTION 7 · Role tabs ─────────── */}
+      <section className="py-24 md:py-28">
+        <Container>
+          <SectionHeading eyebrow="Built for every seat" title="One CRM, three points of view" description="The same shared record does a different job for each person who opens it." />
+          <RoleTabs roles={crmRoles} />
+        </Container>
+      </section>
+      </Fold>
+
+      <Fold title="Excel, other CRM or OZZO">
       {/* ─────────── SECTION 10 · Comparison ─────────── */}
       <section className="py-24 md:py-28">
         <Container>
@@ -473,6 +351,7 @@ export function CrmProductPage() {
           </Reveal>
         </Container>
       </section>
+      </Fold>
 
       {/* ─────────── SECTION 11 · FAQ ─────────── */}
       <section className="border-y border-border bg-card-2"><FaqSection items={crmFaqs} heading /></section>

@@ -310,3 +310,27 @@ html:not([data-ozzo-currency="USD"]) [data-price][data-c="INR"],
 html[data-ozzo-currency="USD"] [data-price][data-c="USD"] {
   display: block;
 }
+
+/* Pages that open with a film: the menu waits outside the picture. When it
+   comes back is decided in site-navbar.tsx. */
+.site-header {
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+body:has([data-film-hero]) .site-header:not([data-shown]):not(:focus-within) {
+  transform: translateY(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}
+
+/* On a phone the cookie notice would sit on the film's button and sound
+   switch, so they move up while it is open. */
+@media (max-width: 639px) {
+  html[data-cookie-notice="open"] .film-text {
+    padding-bottom: 10.5rem;
+  }
+}

@@ -38,7 +38,18 @@ export type ClipId =
   | "nearest"
   | "secondary-sales"
   | "expenses"
-  | "products";
+  | "products"
+  | "leads"
+  | "pipeline"
+  | "quotation"
+  | "timeline"
+  | "inbox"
+  | "assistant"
+  | "chat-deal"
+  | "dms-order"
+  | "dms-customers"
+  | "dms-dispatch"
+  | "dms-balance";
 
 /** Read out by screen readers. */
 export const CLIP_ALT: Record<ClipId, string> = {
@@ -65,6 +76,17 @@ export const CLIP_ALT: Record<ClipId, string> = {
   "secondary-sales": "Orders sort themselves into primary sales to the distributor and secondary sales to the shop",
   expenses: "Start and end kilometres work out the travel amount while other expenses are approved",
   products: "SFA, CRM and DMS take turns, each with its own screen on the phone",
+  leads: "New leads arrive with their source and each one is given to a person",
+  pipeline: "A deal card moves across the board from new to won while the phone shows its value",
+  quotation: "Two products add up with tax on a quotation, and the PDF is ready",
+  timeline: "A chat, call, visit, quotation and order line up on one customer timeline",
+  inbox: "Customer messages land in one shared inbox and each gets a person who will reply",
+  assistant: "A customer asks two questions and the assistant answers from the company price list",
+  "chat-deal": "A customer message becomes a deal with a person, a follow-up and a quotation",
+  "dms-order": "A distributor adds products on a laptop, the scheme adds free boxes and the order is placed",
+  "dms-customers": "A distributor sees only their own shops",
+  "dms-dispatch": "Four pending shop orders are dispatched one after another",
+  "dms-balance": "Payments come in and the outstanding and credit used go down",
 };
 
 export type AiForm = {

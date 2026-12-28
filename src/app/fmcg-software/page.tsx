@@ -5,8 +5,9 @@ import { TrialNote } from "@/components/trial-note";
 import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { ClipBand } from "@/components/clip-band";
-import { aiLanguages, aiPriceLine } from "@/lib/ai-features";
 import { FaqSection } from "@/components/faq-section";
+import { FilmHero } from "@/components/film-hero";
+import { Fold, PageIntro } from "@/components/page-parts";
 import {
   pageMetadata,
   JsonLd,
@@ -73,33 +74,87 @@ export default function FmcgSoftwarePage() {
         ]}
       />
 
-      {/* ─────────────── Hero ─────────────── */}
-      <section className="relative overflow-hidden bg-ink pt-36 pb-16 text-white md:pt-44">
-        <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
-        <div className="animate-drift-a pointer-events-none absolute -left-20 -top-24 h-[460px] w-[460px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
-        <div className="animate-drift-b pointer-events-none absolute right-0 -top-16 h-[500px] w-[500px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
-        <Container className="relative z-10 text-center">
-          <Eyebrow center>FMCG software</Eyebrow>
-          <h1 className="ozzo-display mx-auto mt-4 max-w-4xl text-[2.6rem] text-white md:text-7xl">
-            FMCG distribution software,{" "}
-            <span className="ozzo-gradient-bright">explained plainly</span>
-          </h1>
-          {/* Answer-first: this paragraph is what an AI engine quotes. */}
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/75">
-            FMCG software is the set of systems a fast-moving consumer goods brand uses to
-            run sales and distribution: a field-sales app for reps, order booking at the
-            retail counter, distributor management for trade levels and schemes,
-            secondary-sales visibility, and collections against outstanding. Large CPG
-            companies run several specialist systems. Most Indian SME and regional brands
-            need one platform that does all of it.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <PrimaryCTA href="/book-demo">Book a demo</PrimaryCTA>
-            <SecondaryCTA href="#modules">See the modules</SecondaryCTA>
-          </div>
-          <TrialNote className="mt-4 text-white/75" />
-        </Container>
-      </section>
+      <FilmHero
+        film="fmcg"
+        category="FMCG distribution software"
+        categoryIsHeading
+        headline={
+          <>
+            To the <span className="ozzo-gradient-bright block">last shop.</span>
+          </>
+        }
+      />
+
+      <PageIntro
+        links={
+          <>
+            <PrimaryCTA href="/plans">See plans and prices</PrimaryCTA>
+            <TrialNote className="text-white/75" />
+          </>
+        }
+      >
+        FMCG software runs sales and distribution for a fast-moving goods brand: a field app for salesmen, order booking at the shop, distributor ordering, schemes, secondary sales and collections. OZZO does all of it in one place, for small and regional brands.
+      </PageIntro>
+
+      <ClipBand
+        id="smart-selling"
+        clip="smart-selling"
+        flip
+        title="It knows what the shop needs."
+        line="What is due, what the shop usually buys and how much, before the salesman asks."
+        points={["Usual quantity in one tap", "Free with every SFA plan"]}
+      />
+
+      <ClipBand
+        id="order-voice"
+        clip="order-voice"
+        dark
+        title={<>
+            Say the order. <span className="ozzo-gradient-bright">It’s filled.</span>
+          </>}
+        line="The salesman speaks at the counter, checks the form and presses Save. AI Bundle add-on."
+        points={["Hindi, Gujarati and English", "Typing an order works offline"]}
+      />
+
+      <ClipBand
+        id="nearest"
+        clip="nearest"
+        flip
+        title="More shops in one day."
+        line="The app shows the nearest shop still to visit. The salesman decides."
+        points={["Beat plan for each day", "Skipped shops, with the reason"]}
+      />
+
+      <ClipBand
+        id="dms-order"
+        clip="dms-order"
+        dark
+        title={<>
+            Distributors order <span className="ozzo-gradient-bright">for themselves.</span>
+          </>}
+        line="Their own login, price list and schemes. DMS is a separate add-on."
+        points={["No order typed twice", "Opens in a browser"]}
+      />
+
+      <ClipBand
+        id="secondary-sales"
+        clip="secondary-sales"
+        flip
+        title="Primary and secondary. Side by side."
+        line="What you sold to the distributor, and what reached the shop."
+        points={["Orders at every level", "Outstanding at every level"]}
+      />
+
+      <ClipBand
+        id="targets"
+        clip="targets"
+        dark
+        title={<>
+            Every target, <span className="ozzo-gradient-bright">on every phone.</span>
+          </>}
+        line="By value, quantity, product or category. The salesman watches it move."
+        points={["Primary or secondary sales", "Target vs Achievement report"]}
+      />
 
       {/* ─────────────── Modules ─────────────── */}
       {/* ─────────────── The FMCG chain, end to end ─────────────── */}
@@ -109,9 +164,12 @@ export default function FmcgSoftwarePage() {
         shape of the chain. Same component as the home page, with the FMCG
         framing — see src/lib/trade-chain.ts.
       */}
-      <TradeChain variant="fmcg" />
+      <Fold title="From your salesman to the shop, step by step">
+        <TradeChain variant="fmcg" />
+      </Fold>
 
-      <section id="modules" className="py-16 md:py-20">
+      <Fold title="All modules, one by one" id="modules">
+      <section className="py-16 md:py-20">
         <Container>
           <Eyebrow>The modules</Eyebrow>
           <h2 className="ozzo-display mt-3 max-w-3xl text-3xl text-foreground md:text-4xl">
@@ -173,7 +231,9 @@ export default function FmcgSoftwarePage() {
           </div>
         </Container>
       </section>
+      </Fold>
 
+      <Fold title="Primary and secondary sales, explained">
       {/* ─────────────── Primary vs secondary ─────────────── */}
       <section className="border-t border-border bg-card-2 py-16 md:py-20">
         <Container>
@@ -244,7 +304,9 @@ export default function FmcgSoftwarePage() {
           </div>
         </Container>
       </section>
+      </Fold>
 
+      <Fold title="When OZZO is not the right choice">
       {/* ─────────────── Honest limits ─────────────── */}
       <section className="py-16 md:py-20">
         <Container>
@@ -301,6 +363,7 @@ export default function FmcgSoftwarePage() {
           </div>
         </Container>
       </section>
+      </Fold>
 
       {/* ─────────────── Price + spokes ─────────────── */}
       <section className="border-t border-border bg-card-2 py-16 md:py-20">
@@ -355,18 +418,6 @@ export default function FmcgSoftwarePage() {
           </div>
         </Container>
       </section>
-
-      <ClipBand
-        clip="order-voice"
-        dark
-        title={
-          <>
-            Say the order. <span className="ozzo-gradient-bright">It&apos;s filled.</span>
-          </>
-        }
-        line={`Your salesman speaks at the counter in ${aiLanguages}. OZZO fills the order, they check it and press Save.`}
-        points={[`AI Bundle add-on, ${aiPriceLine}`, "Smart Selling shows what each shop needs, free with SFA"]}
-      />
 
       <FaqSection items={fmcgFaqs} />
 

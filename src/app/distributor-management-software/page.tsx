@@ -10,6 +10,9 @@ import {
 import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
 import { FaqSection } from "@/components/faq-section";
+import { FilmHero } from "@/components/film-hero";
+import { Fold, PageIntro } from "@/components/page-parts";
+import { ClipBand } from "@/components/clip-band";
 import {
   pageMetadata,
   JsonLd,
@@ -64,42 +67,59 @@ export default function DistributorManagementSoftwarePage() {
         ]}
       />
 
-      {/* ─────────────── Hero ─────────────── */}
-      <section className="relative overflow-hidden bg-ink pt-36 pb-16 text-white md:pt-44">
-        <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
-        <div className="animate-drift-a pointer-events-none absolute -left-20 -top-24 h-[460px] w-[460px] rounded-full bg-[#0ea5e9]/25 blur-[140px]" />
-        <div className="animate-drift-b pointer-events-none absolute right-0 -top-16 h-[500px] w-[500px] rounded-full bg-[#6366f1]/30 blur-[150px]" />
-        <Container className="relative z-10 text-center">
-          <Eyebrow center>Distributor management software</Eyebrow>
-          <h1 className="ozzo-display mx-auto mt-4 max-w-4xl text-[2.6rem] text-white md:text-7xl">
-            Distributor management software{" "}
-            <span className="ozzo-gradient-bright">for Indian brands</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/75">
-            Give your distributors and dealers their own login, so they place
-            their own orders and see their own balance. This page covers the
-            features to look for, what the software costs in India, and the
-            questions to ask before you buy.
-          </p>
-          <p className="mx-auto mt-5 max-w-3xl text-base font-bold text-white">
-            OZZO DMS: {dms.priceLine}, plus {GST_RATE_PCT}% GST, as an add-on to
-            a CRM or SFA plan.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
+      <FilmHero
+        film="dms"
+        category="Distributor management software for Indian brands"
+        categoryIsHeading
+        headline={
+          <>
+            Orders without <span className="ozzo-gradient-bright block">the calls.</span>
+          </>
+        }
+      />
+
+      <PageIntro
+        links={
+          <>
             <PrimaryCTA href="#enquire">Get a demo and price</PrimaryCTA>
             <SecondaryCTA href="/products/dms">See OZZO DMS</SecondaryCTA>
-          </div>
-          <p className="mt-6 text-sm text-white/65">
-            New to the term?{" "}
-            <Link
-              href="/blog/what-is-a-distributor-management-system-dms"
-              className="font-semibold text-white underline"
-            >
-              Read what a DMS is
+            <Link href="/blog/what-is-a-distributor-management-system-dms" className="text-sm font-semibold text-white underline">
+              What is a DMS?
             </Link>
-          </p>
-        </Container>
-      </section>
+          </>
+        }
+      >
+        Distributor management software lets your distributors and dealers place their own orders and see their own balance. OZZO DMS costs {dms.priceLine}, plus {GST_RATE_PCT}% GST, as an add-on to a CRM or SFA plan.
+      </PageIntro>
+
+      <ClipBand
+        id="dms-order"
+        clip="dms-order"
+        flip
+        title="They order for themselves."
+        line="On their own price list, with schemes and credit limit checked by the system."
+        points={["Nothing to install", "No order typed twice"]}
+      />
+
+      <ClipBand
+        id="dms-dispatch"
+        clip="dms-dispatch"
+        dark
+        title={<>
+            Know what <span className="ozzo-gradient-bright">moves onward.</span>
+          </>}
+        line="See what your distributor sells and sends to the shops."
+        points={["Pending and dispatched, shop by shop", "Secondary sales as they happen"]}
+      />
+
+      <ClipBand
+        id="dms-balance"
+        clip="dms-balance"
+        flip
+        title="Balance without a phone call."
+        line="Outstanding, payments and credit on their own screen."
+        points={["Payment history", "Who collected what"]}
+      />
 
       {/* ─────────────── Features ─────────────── */}
       <section id="features" className="py-24">
@@ -175,6 +195,7 @@ export default function DistributorManagementSoftwarePage() {
         </Container>
       </section>
 
+      <Fold title="Do you need one?">
       {/* ─────────────── Do you need one ─────────────── */}
       <section className="border-y border-border bg-card-2 py-24">
         <Container>
@@ -202,7 +223,9 @@ export default function DistributorManagementSoftwarePage() {
           </div>
         </Container>
       </section>
+      </Fold>
 
+      <Fold title="Three kinds of DMS">
       {/* ─────────────── Market tiers ─────────────── */}
       <section className="py-24">
         <Container>
@@ -253,6 +276,7 @@ export default function DistributorManagementSoftwarePage() {
           </div>
         </Container>
       </section>
+      </Fold>
 
       {/* ─────────────── Buyer checklist ─────────────── */}
       <section className="border-y border-border bg-ink py-24 text-white">
@@ -290,6 +314,7 @@ export default function DistributorManagementSoftwarePage() {
         </Container>
       </section>
 
+      <Fold title="Where OZZO fits">
       {/* ─────────────── Where OZZO sits ─────────────── */}
       <section className="py-24">
         <Container className="max-w-3xl">
@@ -331,6 +356,7 @@ export default function DistributorManagementSoftwarePage() {
           </Reveal>
         </Container>
       </section>
+      </Fold>
 
       {/* ─────────────── Related reading ─────────────── */}
       <section className="border-t border-border bg-card-2 py-20">

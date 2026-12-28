@@ -14,6 +14,7 @@ export function SiteNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [shown, setShown] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -28,6 +29,64 @@ export function SiteNavbar() {
     setProductsOpen(false);
   }, [pathname]);
 
+  /**
+   * On a page that opens with a film, the menu stays out of the picture until
+   * the visitor reaches the third section. Before that it comes when the mouse
+   * goes to the top of the screen, when the keyboard moves into it, or for a
+   * few seconds after a tap on a touch screen. The hiding itself is CSS
+   * (globals.css), so the menu never flashes over the film while loading.
+   */
+  useEffect(() => {
+    const film = document.querySelector("[data-film-hero]");
+    if (!film) {
+      setShown(true);
+      return;
+    }
+    const third = film.nextElementSibling?.nextElementSibling ?? null;
+    let past = false;
+    let near = false;
+    let tapped = 0;
+    const update = () => setShown(past || near || tapped > 0);
+    const onScroll = () => {
+      const line = window.innerHeight * 0.5;
+      past = third ? third.getBoundingClientRect().top <= line : film.getBoundingClientRect().bottom <= line;
+      update();
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      // Leaves again a little lower than it arrived, so it does not flicker.
+      near = e.clientY < (near ? 140 : 90);
+      update();
+    };
+    const onLeave = () => {
+      near = false;
+      update();
+    };
+    const onTap = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") return;
+      window.clearTimeout(tapped);
+      tapped = window.setTimeout(() => {
+        tapped = 0;
+        update();
+      }, 4000);
+      update();
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    window.addEventListener("pointerup", onTap);
+    return () => {
+      window.clearTimeout(tapped);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("pointerup", onTap);
+    };
+  }, [pathname]);
+
   const productsActive = pathname.startsWith("/products");
 
   function openProducts() {
@@ -39,7 +98,10 @@ export function SiteNavbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 md:pt-4">
+    <header
+      data-shown={shown || open || productsOpen ? "" : undefined}
+      className="site-header fixed inset-x-0 top-0 z-50 px-4 pt-3 md:pt-4"
+    >
       <nav
         className={cn(
           "mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 md:px-5",

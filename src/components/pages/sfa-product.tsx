@@ -12,18 +12,15 @@ import { Container, SectionHeading, PrimaryCTA, SecondaryCTA } from "@/component
 import { TrialNote } from "@/components/trial-note";
 import { LeadSection } from "@/components/lead-section";
 import { Reveal } from "@/components/reveal";
-import { TiltCard } from "@/components/motion/tilt-card";
-import { Clip } from "@/components/clip";
 import { ClipBand } from "@/components/clip-band";
 import { AiForms } from "@/components/ai-forms";
 import { aiLanguages, aiPriceLine } from "@/lib/ai-features";
 import { Icon } from "@/components/icon";
 import { FaqSection } from "@/components/faq-section";
-import { BeatItinerary } from "@/components/motion/beat-itinerary";
-import { LiveActivityFeed } from "@/components/motion/live-activity-feed";
+import { FilmHero } from "@/components/film-hero";
+import { PageIntro } from "@/components/page-parts";
 import { OrderGuards } from "@/components/motion/order-guards";
 import { SchemeCalc } from "@/components/motion/scheme-calc";
-import { TradeNetwork } from "@/components/motion/trade-network";
 import {
   JsonLd,
   breadcrumbSchema,
@@ -33,7 +30,6 @@ import {
 } from "@/lib/seo";
 import { brand, includedInEveryPlan } from "@/lib/site";
 import {
-  sfaManagerViews,
   sfaStories,
   sfaReports,
   sfaMobile,
@@ -185,31 +181,27 @@ export function SfaProductPage() {
         ]}
       />
 
-      {/* ─────────── Hero ─────────── */}
-      <section className="relative overflow-hidden bg-ink pt-32 pb-20 text-white md:pt-40 md:pb-28">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-[480px] w-[480px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
-        <div className="pointer-events-none absolute right-0 -top-16 h-[520px] w-[520px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
-        <Container className="relative z-10">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div>
-              <p className="text-base font-semibold text-white/75">OZZO SFA, sales force automation software</p>
-              <h1 className="ozzo-display mt-4 text-5xl text-white sm:text-6xl xl:text-7xl">
-                Your salesman sells. <span className="ozzo-gradient-bright">OZZO does the typing.</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-                Orders by voice or photo. Smart order suggestions. Targets, shifts, live
-                location and collections in one app.
-              </p>
-              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                <PrimaryCTA href="/book-demo">Book a free demo</PrimaryCTA>
-                <SecondaryCTA href="/plans">See plans and prices</SecondaryCTA>
-              </div>
-              <TrialNote className="mt-4 text-white/75" />
-            </div>
-            <Clip id="order-voice" className="mx-auto max-w-[34rem]" />
-          </div>
-        </Container>
-      </section>
+      <FilmHero
+        film="sfa"
+        category="Sales force automation software (SFA)"
+        categoryIsHeading
+        headline={
+          <>
+            Just <span className="ozzo-gradient-bright block">sell.</span>
+          </>
+        }
+      />
+
+      <PageIntro
+        links={
+          <>
+            <PrimaryCTA href="/plans">See plans and prices</PrimaryCTA>
+            <TrialNote className="text-white/75" />
+          </>
+        }
+      >
+        OZZO SFA is one phone app for your field team: attendance, routes, visits, orders, collections and targets. The salesman speaks or takes a photo, and OZZO fills the form. You watch the day live from the office.
+      </PageIntro>
 
       {/* ─────────── AI entry ─────────── */}
       <section id="ai-entry" className="relative scroll-mt-20 overflow-hidden border-t border-white/10 bg-ink py-20 text-white md:py-28">
@@ -277,51 +269,45 @@ export function SfaProductPage() {
         ]}
       />
 
-      {/* ─────────── SECTION 3 · Route compliance DEMO ─────────── */}
-      <section className="py-24 md:py-28">
-        <Container>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-            <Reveal variant="left">
-              <DemoHead
-                title="No planned visit gets missed."
-                body="The salesman works the route in order. Every stop is marked visited or skipped, and a skip needs a reason."
-                points={[
-                  "Planned visits against actual visits",
-                  "You see it live on the web",
-                ]}
-              />
-            </Reveal>
-            <Reveal variant="right" delay={100}><BeatItinerary /></Reveal>
-          </div>
-        </Container>
-      </section>
+      <ClipBand
+        id="route-plan"
+        clip="route-plan"
+        dark
+        title={<>
+            Plan the week. <span className="ozzo-gradient-bright">Done.</span>
+          </>}
+        line="Give each salesman a route for each day. It repeats every week by itself."
+        points={["Weekly routes, or one date only", "Shops in the order you want"]}
+      />
 
-      {/* ─────────── SECTION 4 · Manager visibility + live feed ─────────── */}
-      <section className="border-y border-border bg-card-2 py-24 md:py-28">
-        <Container>
-          <SectionHeading
-            title="Watch the day as it happens."
-          />
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-            <div className="grid gap-5 sm:grid-cols-2">
-              {sfaManagerViews.map((v, i) => (
-                <Reveal key={v.title} delay={i * 60}>
-                  <TiltCard className="rounded-3xl" max={6}>
-                    <div className="h-full rounded-3xl border border-border bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-black/[0.05]">
-                      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-soft text-primary">
-                        <Icon name={v.icon} className="h-5 w-5" />
-                      </div>
-                      <h3 className="mb-1.5 text-base font-bold text-foreground">{v.title}</h3>
-                      <p className="text-[13px] leading-relaxed text-muted-foreground">{v.body}</p>
-                    </div>
-                  </TiltCard>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal variant="right" delay={100}><LiveActivityFeed /></Reveal>
-          </div>
-        </Container>
-      </section>
+      <ClipBand
+        id="plan-actual"
+        clip="plan-actual"
+        flip
+        title="No planned visit gets missed."
+        line="Every stop is marked visited or skipped, and a skip needs a reason."
+        points={["Planned visits against actual visits", "You see it live on the web"]}
+      />
+
+      <ClipBand
+        id="live-field"
+        clip="live-field"
+        dark
+        title={<>
+            Watch the day <span className="ozzo-gradient-bright">as it happens.</span>
+          </>}
+        line="Every person on one map, with distance, visits, orders and phone battery."
+        points={["Live location through the shift", "Selfie and GPS attendance"]}
+      />
+
+      <ClipBand
+        id="nearest"
+        clip="nearest"
+        flip
+        title="The nearest shop comes first."
+        line="The app shows the closest customer still to visit. The salesman decides."
+        points={["Uses where the salesman is now", "Your planned order stays safe"]}
+      />
 
       {/* ─────────── SECTION 5 · Order guardrails DEMO ─────────── */}
       <section className="py-24 md:py-28">
@@ -362,16 +348,25 @@ export function SfaProductPage() {
         </Container>
       </section>
 
-      {/* ─────────── SECTION 7 · Trade network DEMO (secondary sales) ─────────── */}
-      <section className="py-24 md:py-28">
-        <Container>
-          <SectionHeading
-            title="See what happens after you sell to the distributor."
-            description="Primary and secondary sales, with outstanding at every level."
-          />
-          <Reveal><TradeNetwork /></Reveal>
-        </Container>
-      </section>
+      <ClipBand
+        id="secondary-sales"
+        clip="secondary-sales"
+        dark
+        title={<>
+            After the distributor, <span className="ozzo-gradient-bright">see the shop.</span>
+          </>}
+        line="Primary and secondary sales, with outstanding at every level."
+        points={["Company to distributor", "Distributor to shop"]}
+      />
+
+      <ClipBand
+        id="expenses"
+        clip="expenses"
+        flip
+        title="Every expense, with proof."
+        line="Travel, petrol, food and hotel, with the bill and the kilometre photos."
+        points={["Kilometres turn into the amount", "Approve or reject many at once"]}
+      />
 
       {/* ─────────── SECTION 8 · Depth: the rest, in stories ─────────── */}
       <section className="border-y border-border bg-card-2 py-24 md:py-28">

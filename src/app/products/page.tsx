@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import {
   Container,
-  SectionHeading,
   PrimaryCTA,
   SecondaryCTA,
   Eyebrow,
@@ -22,6 +21,8 @@ import { aiPriceLine } from "@/lib/ai-features";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { Icon } from "@/components/icon";
 import { FaqSection } from "@/components/faq-section";
+import { FilmHero } from "@/components/film-hero";
+import { Fold, PageIntro } from "@/components/page-parts";
 import {
   pageMetadata,
   JsonLd,
@@ -94,33 +95,75 @@ export default function ProductsPage() {
         ]}
       />
 
-      {/* Header */}
-      <section className="relative overflow-hidden bg-ink pt-36 pb-20 text-white md:pt-44">
-        <div className="ozzo-grid pointer-events-none absolute inset-0 text-white/[0.05]" />
-        <div className="animate-drift-a pointer-events-none absolute -left-20 -top-24 h-[460px] w-[460px] rounded-full bg-[#2563eb]/25 blur-[140px]" />
-        <div className="animate-drift-b pointer-events-none absolute right-0 -top-16 h-[500px] w-[500px] rounded-full bg-[#7c3aed]/30 blur-[150px]" />
-        <Container className="relative z-10 text-center">
-          <Eyebrow center>The OZZO platform</Eyebrow>
-          <h1 className="ozzo-display mx-auto mt-4 max-w-4xl text-5xl text-white md:text-7xl">
-            Three products. <span className="ozzo-gradient-bright">One customer record.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/65">
-            CRM to win customers, SFA to run your field team, and DMS so your
-            distributors order for themselves. Use one, or all of them together.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <FilmHero
+        film="all"
+        category="CRM, sales force automation and distributor ordering"
+        
+        headline={
+          <>
+            Three products. <span className="ozzo-gradient-bright block">One record.</span>
+          </>
+        }
+      />
+
+      <PageIntro
+        links={
+          <>
             {productLines.map((p) => (
               <a
                 key={p.slug}
                 href={`#${p.slug}`}
-                className="rounded-full border border-white/15 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-white/90 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-white/40"
+                className="rounded-full border border-white/20 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-white/90 transition-colors hover:border-white/50"
               >
-                {p.name} — {p.sub}
+                {p.name}: {p.sub}
               </a>
             ))}
-          </div>
-        </Container>
-      </section>
+          </>
+        }
+      >
+        CRM wins the customer, SFA runs your field team, and DMS lets your distributors order for themselves. Use one, or all three together on the same customer record.
+      </PageIntro>
+
+      <ClipBand
+        id="crm"
+        clip="pipeline"
+        flip
+        title="CRM. Win the customer."
+        line="Leads, deals, quotations and one WhatsApp inbox for the team."
+        points={["See every deal move", "One customer record"]}
+      >
+        <Link href="/products/crm" className="mt-8 inline-flex items-center gap-2 text-base font-bold hover:underline">
+          See OZZO CRM <ArrowRight className="h-4 w-4" />
+        </Link>
+      </ClipBand>
+
+      <ClipBand
+        id="sfa"
+        clip="live-field"
+        dark
+        title={<>
+            SFA. <span className="ozzo-gradient-bright">Run the field.</span>
+          </>}
+        line="Attendance, routes, visits, orders, collections and targets on the phone."
+        points={["Live map of the team", "Orders by voice or photo"]}
+      >
+        <Link href="/products/sfa" className="mt-8 inline-flex items-center gap-2 text-base font-bold hover:underline">
+          See OZZO SFA <ArrowRight className="h-4 w-4" />
+        </Link>
+      </ClipBand>
+
+      <ClipBand
+        id="dms"
+        clip="dms-order"
+        flip
+        title="DMS. They order themselves."
+        line="Your distributors get their own login, price list and schemes."
+        points={["No order typed twice", "Opens in a browser"]}
+      >
+        <Link href="/products/dms" className="mt-8 inline-flex items-center gap-2 text-base font-bold hover:underline">
+          See OZZO DMS <ArrowRight className="h-4 w-4" />
+        </Link>
+      </ClipBand>
 
       <ClipBand
         clip="customer-photo"
@@ -137,11 +180,12 @@ export default function ProductsPage() {
         </div>
       </ClipBand>
 
+      <Fold title="Everything in each product">
       {/* Product line deep-dives */}
       {productLines.map((line, idx) => (
         <section
           key={line.slug}
-          id={line.slug}
+          id={`${line.slug}-details`}
           className={`scroll-mt-28 py-20 md:py-24 ${
             idx % 2 === 1 ? "border-y border-border bg-card-2" : ""
           }`}
@@ -220,6 +264,7 @@ export default function ProductsPage() {
           </Container>
         </section>
       ))}
+      </Fold>
 
       {/* Included in every plan */}
       <section className="py-20">
