@@ -101,7 +101,7 @@ export default function ProductsPage() {
         
         headline={
           <>
-            Three products. <span className="ozzo-gradient-bright block">One record.</span>
+            Three products. <br /><span className="ozzo-gradient-bright">One record.</span>
           </>
         }
       />

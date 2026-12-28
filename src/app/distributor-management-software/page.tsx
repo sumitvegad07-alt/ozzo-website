@@ -73,7 +73,7 @@ export default function DistributorManagementSoftwarePage() {
         categoryIsHeading
         headline={
           <>
-            Orders without <span className="ozzo-gradient-bright block">the calls.</span>
+            Orders without <br /><span className="ozzo-gradient-bright">the calls.</span>
           </>
         }
       />

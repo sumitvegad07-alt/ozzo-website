@@ -187,7 +187,7 @@ export function SfaProductPage() {
         categoryIsHeading
         headline={
           <>
-            Just <span className="ozzo-gradient-bright block">sell.</span>
+            Just <br /><span className="ozzo-gradient-bright">sell.</span>
           </>
         }
       />

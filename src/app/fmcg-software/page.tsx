@@ -80,7 +80,7 @@ export default function FmcgSoftwarePage() {
         categoryIsHeading
         headline={
           <>
-            To the <span className="ozzo-gradient-bright block">last shop.</span>
+            To the <br /><span className="ozzo-gradient-bright">last shop.</span>
           </>
         }
       />

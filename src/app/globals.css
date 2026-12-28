@@ -328,9 +328,10 @@ body:has([data-film-hero]) .site-header:not([data-shown]):not(:focus-within) {
 }
 
 /* On a phone the cookie notice would sit on the film's button and sound
-   switch, so they move up while it is open. */
+   switch, so they move up while it is open. A transform, because a change of
+   padding counts as a layout shift in Google's page experience score. */
 @media (max-width: 639px) {
   html[data-cookie-notice="open"] .film-text {
-    padding-bottom: 10.5rem;
+    transform: translateY(-7rem);
   }
 }

@@ -63,7 +63,7 @@ export default function DmsProductPage() {
         categoryIsHeading
         headline={
           <>
-            They order. <span className="ozzo-gradient-bright block">You don’t type.</span>
+            They order. <br /><span className="ozzo-gradient-bright">You don’t type.</span>
           </>
         }
       />

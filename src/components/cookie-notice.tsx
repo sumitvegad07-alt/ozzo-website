@@ -74,8 +74,11 @@ export function CookieNotice() {
       className="fixed inset-x-0 bottom-0 z-[90] border-t border-border bg-card/95 p-4 shadow-2xl shadow-black/10 backdrop-blur-sm"
     >
       <div className="mx-auto flex max-w-5xl flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          We use cookies to count visits and see which pages are read.{" "}
+        {/* Two short paragraphs on a phone: as one block this was the largest text
+            on screen, so Google timed the page by the cookie notice. */}
+        <div className="text-xs leading-relaxed text-muted-foreground sm:flex sm:flex-wrap sm:gap-x-1 sm:text-sm">
+          <p>We use cookies to count visits and see which pages are read.</p>
+          <p>
           <Link
             href="/cookie-policy"
             className="font-semibold text-foreground underline underline-offset-4 hover:text-primary"
@@ -83,7 +86,8 @@ export function CookieNotice() {
             Read our Cookie Policy
           </Link>
           .
-        </p>
+          </p>
+        </div>
         <button
           type="button"
           onClick={dismiss}

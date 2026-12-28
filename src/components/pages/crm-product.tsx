@@ -113,7 +113,7 @@ export function CrmProductPage() {
         categoryIsHeading
         headline={
           <>
-            Every customer. <span className="ozzo-gradient-bright block">One record.</span>
+            Every customer. <br /><span className="ozzo-gradient-bright">One record.</span>
           </>
         }
       />

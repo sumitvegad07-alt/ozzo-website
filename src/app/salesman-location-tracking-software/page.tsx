@@ -68,7 +68,7 @@ export default function SalesmanLocationTrackingPage() {
         categoryIsHeading
         headline={
           <>
-            Know the field. <span className="ozzo-gradient-bright block">Live.</span>
+            Know the field. <br /><span className="ozzo-gradient-bright">Live.</span>
           </>
         }
       />

@@ -78,7 +78,7 @@ export default function WhatsappCrmPage() {
         categoryIsHeading
         headline={
           <>
-            One WhatsApp. <span className="ozzo-gradient-bright block">Whole team.</span>
+            One WhatsApp. <br /><span className="ozzo-gradient-bright">Whole team.</span>
           </>
         }
       />
