@@ -44,15 +44,15 @@ export default function OpengraphImage() {
           <div
             style={{
               color: "white",
-              fontSize: 82,
+              fontSize: 72,
               fontWeight: 800,
               lineHeight: 1.1,
-              maxWidth: 520,
+              maxWidth: 530,
             }}
           >
             The AI SFA that fills itself
           </div>
-          <div style={{ color: "#a0a0b0", fontSize: 30, maxWidth: 560 }}>
+          <div style={{ color: "#a0a0b0", fontSize: 28, maxWidth: 560 }}>
             Speak it or snap it. OZZO fills the form.
           </div>
         </div>
