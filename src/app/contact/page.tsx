@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Phone,
@@ -6,11 +7,12 @@ import {
   Clock,
   MapPin,
   ArrowRight,
+  Star,
 } from "lucide-react";
 import { Container, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { pageMetadata, JsonLd, breadcrumbSchema } from "@/lib/seo";
-import { SITE_URL, brand, contact } from "@/lib/site";
+import { SITE_URL, brand, contact, googleReview } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact us — talk to the OZZO team",
@@ -148,6 +150,42 @@ export default function ContactPage() {
                   .join(", ")}
               </span>
             )}
+          </div>
+
+          {/* Google review. The QR is hidden on phones: nobody can scan the
+              screen they are holding, and the button does the same job. */}
+          <div id="review" className="mx-auto mt-14 max-w-4xl scroll-mt-28">
+            <div className="flex flex-col items-center gap-8 rounded-[2rem] border border-white/12 bg-white/[0.05] p-8 text-center backdrop-blur md:flex-row md:justify-between md:p-12 md:text-left">
+              <div>
+                <h2 className="ozzo-display text-2xl text-white md:text-3xl">
+                  Already using OZZO? <span className="ozzo-gradient-bright">Review us on Google</span>
+                </h2>
+                <p className="mt-3 max-w-lg text-white/65">
+                  Tell other businesses what you use OZZO for, what you like and
+                  what we can improve. Your honest words help them, and help us.
+                </p>
+                <a
+                  href={googleReview.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary-hover"
+                >
+                  <Star className="h-4 w-4 fill-current" /> Write a Google review
+                </a>
+              </div>
+              <div className="hidden shrink-0 text-center md:block">
+                <div className="rounded-2xl bg-white p-2">
+                  <Image
+                    src={googleReview.qrSrc}
+                    alt="QR code that opens the Google review page for OZZO Technologies"
+                    width={168}
+                    height={168}
+                    unoptimized
+                  />
+                </div>
+                <p className="mt-3 text-xs text-white/60">Scan with your phone</p>
+              </div>
+            </div>
           </div>
 
           {/* Book a demo banner */}

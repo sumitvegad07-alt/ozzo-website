@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, MessageCircle, Play, MapPin } from "lucide-react";
-import { brand, contact, productHunt, productLines } from "@/lib/site";
+import { Mail, Phone, MessageCircle, Play, MapPin, Star } from "lucide-react";
+import { brand, contact, googleReview, productHunt, productLines } from "@/lib/site";
 
 /**
  * The Apple logo, inline.
@@ -194,6 +194,18 @@ export function SiteFooter() {
               {brand.mobileAppName} — check in, capture visits and update leads
               from the field. Free on Android and iPhone.
             </p>
+            <a
+              href={googleReview.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex w-full max-w-[15rem] items-center gap-3 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 transition-colors hover:border-[#a855f7]/50"
+            >
+              <Star className="h-6 w-6 shrink-0 fill-current text-[#fbbf24]" />
+              <span className="leading-tight">
+                <span className="block text-[10px] uppercase tracking-wide text-white/50">Review us on</span>
+                <span className="block text-sm font-bold text-white">Google</span>
+              </span>
+            </a>
             {/* A plain <img>: next/image refuses remote SVGs, and proxying it
                 would freeze the vote count. Lazy, so it costs nothing until
                 someone scrolls to the footer. */}

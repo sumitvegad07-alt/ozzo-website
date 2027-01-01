@@ -212,6 +212,20 @@ export const productHunt = {
 };
 
 /**
+ * The Google Business Profile, verified 2027-01-01.
+ *
+ * `reviewUrl` opens the star-rating box directly. The QR image holds this exact
+ * link, so if the link ever changes the image must be made again.
+ *
+ * Ask every visitor the same way. Never show this only to happy customers and
+ * never offer a reward: Google removes reviews collected like that.
+ */
+export const googleReview = {
+  url: "https://search.google.com/local/writereview?placeid=ChIJJcdQjv5LUgARqhZJLbFGbuM",
+  qrSrc: "/brand/google-review-qr.svg",
+};
+
+/**
  * The person behind OZZO.
  *
  * Two reasons this is data rather than prose in one page: it feeds `Person`
